@@ -1,0 +1,892 @@
+[
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "Is Java Platform Independent? If yes, how?",
+    "answer": "Yes, Java is a platform-independent language. Unlike many programming languages, the Java compiler (javac) compiles a program into bytecode (a .class file). This bytecode is not tied to any specific hardware or operating system but requires a Java Virtual Machine (JVM) to execute.Although the JVM itself is platform-dependent, bytecode generated on one system can run on any other system that has a compatible JVM installed. This is what makes Java platform independent. JVM converts the bytecode into machine-specific instructions at runtime."
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "What is a JVM?",
+    "answer": "JVM stands for Java Virtual Machine, which is a Java interpreter. It is responsible for loading, verifying, and executing the bytecode created in Java. The JVM reads the bytecode and converts into machine-level instructions that system understands. Although it is platform dependent, which means the software of JVM is different for different Operating Systems, it plays a vital role in making Java platform Independent."
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "What is JIT?",
+    "answer": "JIT stands for (Just-in-Time) compiler is a part of JRE(Java Runtime Environment), it is used for better performance of the Java applications during run-time. The use of JIT is mentioned in step by step process mentioned below:1. Source code is compiled with javac to form bytecode2. Bytecode is further passed on to JVM 3. JIT is a part of JVM, JIT is responsible for compiling bytecode into native machine code at run time.\nThe JIT compiler is enabled throughout, while it gets activated when a method is invoked. For a compiled method, the JVM directly calls the compiled code, instead of interpreting it.As JVM calls the compiled code that increases the performance and speed of the execution."
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "Difference between JVM, JRE and JDK.",
+    "answer": "JVM: JVM also known as Java Virtual Machine is a part of JRE. JVM is a type of interpreter responsible for converting bytecode into machine-readable code. JVM itself is platform dependent but it interprets the bytecode which is the platform-independent reason why Java is platform-independent. JRE: JRE stands for Java Runtime Environment, it is an installation package that provides an environment to run the Java program or application on any machine. It includes JVM and necessary libraries/files needed for execution. It does not contain development tools.JDK: JDK stands for Java Development Kit which provides the environment to develop and execute Java programs. JDK is a package that includes two things Development Tools to provide an environment to develop your Java programs and, JRE to execute Java programs or applications."
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "What are Memory storages available with JVM?",
+    "answer": "JVM consists of a few memory storages as mentioned below:1. Method Area: Stores class-level data such as class structure, method data, static variables, and constant pool. It is shared among all threads.\n2. Heap Memory: Used to store objects and instance variables. It is the largest memory area and is shared across all threads. Garbage Collection happens here.\n3. Stack Memory: Each thread has its own stack. It stores method calls, local variables, and references. It follows LIFO (Last In, First Out).\n4. PC (Program Counter) Register: Each thread has its own PC register. It keeps track of the current instruction being executed.\n5. Native Method Stack: Used for executing native methods (methods written in languages like C or C++)."
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "What is class Loader?",
+    "answer": "A Class Loader in Java is a part of the Java Virtual Machine (JVM) responsible for loading Java classes into memory at runtime.\nKey Responsibilities of Class Loader:Loading: Reads class bytecode (.class file) from disk, network, or other sources.Linking: Verifies bytecode (security check) and Prepares static fieldsInitialization: Executes static blocks and Initializes static variables"
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "Explain public static void main(String args[]) in Java.",
+    "answer": "Main_function : Unlike any other programming language like C, C++, etc. In Java, we declared the main function as a public static void main (String args[]). The meanings of the terms are mentioned below:\npublic: the public is the access modifier responsible for mentioning who can access the element or the method and what is the limit.  It is responsible for making the main function globally available. It is made public so that JVM can invoke it from outside the class as it is not present in the current class.\nstatic: static is a keyword used so that we can use the element without initiating the class so to avoid the unnecessary allocation of the memory.\nvoid: void is a keyword and is used to specify that a method doesn’t return anything. As the main function doesn't return anything we use void.\nmain: main represents that the function declared is the main function. It helps JVM to identify that the declared function is the main function.\nString args[]: It stores Java command-line arguments and is an array of type java.lang.String class."
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "What will happen if we don’t declare the main method as static?",
+    "answer": "The main method in Java is declared as public static void main(String[] args) because the JVM needs to call it without creating an object. If the main method is not static, it becomes an instance method, and the JVM cannot call it directly since no object exists at the start of execution. The code will compile successfully, but at runtime, the JVM will throw an error like: Error: Main method is not static in class Example, please define the main method as:public static void main(String[] args)"
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "What are Packages in Java?",
+    "answer": "Packages in Java can be defined as the grouping of related types of classes, interfaces and other files etc together. They help organize the code properly and avoid naming conflicts between classes. A package works like a folder in a computer system. It makes large applications easier to manage, understand, and maintain.\nPackages are used in Java in order to prevent naming conflicts, To provide access protection, and make searching/locating and usage of classes, interfaces, etc easier. It improve code reusability and maintenance.\nThere are various advantages of defining packages in Java.Packages avoid name clashes. ◆ The Package provides easier access control. ◆ We can also have the hidden classes that are not visible outside and are used by the package. ◆ It is easier to locate the related classes.\nThere are two types of packages in Java : User-defined packages, Build In packages"
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "Why is Java not 100% Object-Oriented?",
+    "answer": "Because it contains primitive data types (int, boolean, char, etc.) which are not objects."
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "What is the use of the System.out.println() method?",
+    "answer": "It is used to print output to the console. System -> class - out -> static PrintStream object - println() -> method to print a message"
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "What is Comments in Java?",
+    "answer": "Used to explain code and ignored by the compiler.Single-line -> //  --- Multi-line -> /* ... */ --- Documentation -> /** ... */"
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "Explain try and catch keywords in java?",
+    "answer": "In try block we define all exception causing code. In java try and catch forms a unit. A catch block catches the exception thrown by preceding try block. Catch block cannot catch an exception thrown by another try block. If there is no exception causing code in our program or exception is not raised in our code jvm ignores the try catch block. Syntax : Try { } Catch(Exception e) { }"
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "Can we have try block without catch block?",
+    "answer": "Each try block requires at least one catch block or finally block. A try block without catch or finally will result in compiler error. We can skip either of catch or finally block but not both. A try block cannot exist alone because its purpose is to handle exceptions. exceptions generated inside the try block would not be handled properly, and Java would not know what action to take after an exception occurs. That is why Java gives a compilation error if a try block is written alone."
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "Can we have multiple catch block for a try block?",
+    "answer": "In some cases our code may throw more than one exception. In such case we can specify two or more catch clauses, each catch handling different type of exception. When an exception is thrown jvm checks each catch statement in order and the first one which matches the type of exception is executed and remaining catch blocks are skipped. Try with multiple catch blocks is highly recommended in java. If try with multiple catch blocks are present the order of catch blocks is very important and the order should be from child to parent."
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "Explain importance of finally block in java?",
+    "answer": "Finally block is used for cleaning up of resources such as closing database connections, files, networks, sockets etc. if try block executes with no exceptions then finally is called after try block without executing catch block. If there is exception thrown in try block finally block executes immediately after catch block. If an exception is thrown, finally block will be executed even if the no catch block handles the exception."
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "Can we have any code between try and catch blocks?",
+    "answer": "We shouldn’t declare any code between try and catch block. Catch block should immediately start after try block. because the catch block is directly associated with that try block for exception handling. If we place any statement between them, Java will give a compilation error.\ntry{ //code } System.out.println(“one line of code”); // illegal catch(Exception e){ // }"
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "Can we have any code between try and finally blocks?",
+    "answer": "We shouldn’t declare any code between try and finally block. finally block should immediately start after catch block. If there is no catch block it should immediately start after try block, because it is part of the same exception-handling structure..\ntry{ //code } System.out.println(“one line of code”); // illegal finally{ // }"
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "Can we catch more than one exception in single catch block?",
+    "answer": "From Java 7, we can catch more than one exception with single catch block. This type of handling reduces the code duplication.\nNote : When we catch more than one exception in single catch block , catch parameter is implicity final. We cannot assign any value to catch parameter.\nEx : catch(ArrayIndexOutOfBoundsException || ArithmeticException e) { } In the above example e is final we cannot assign any value or modify e in catch statement."
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "What are checked Exceptions?",
+    "answer": "Checked exceptions are the exceptions that are checked by the Java compiler at compile time. They are called checked exceptions because the compiler checks whether the exception is handled or not during compilation.\n1) All the subclasses of Throwable class except error, Runtime Exception and its subclasses are checked exceptions.\n2) Checked exception should be thrown with keyword throws or should be provided try catch block, else the program would not compile. We do get compilation error.\nExamples : 1) IOException, 2) SQlException, 3) FileNotFoundException, 4) InvocationTargetException, 5) CloneNotSupportedException 6) ClassNotFoundException 7) InstantiationException"
+  },
+  {
+    "topic": "Java - Basics and Program Flow",
+    "question": "What are unchecked exceptions in java?",
+    "answer": "Unchecked exceptions are the exceptions that are not checked by the Java compiler at compile time. These exceptions occur during program execution because of logical or programming mistakes. The compiler does not force the developer to handle them using try-catch or throws.\nAll subclasses of RuntimeException are called unchecked exceptions. These are unchecked exceptions because compiler does not checks if a method handles or throws exceptions.\nProgram compiles even if we do not catch the exception or throws the exception.\nIf an exception occurs in the program, program terminates . It is difficult to handle these exceptions because there may be many places causing exceptions.\nExample : 1) Arithmetic Exception, 3) ArrayIndexOutOfBoundsException, 4) ClassCastException, 5) IndexOutOfBoundException, 6) NullPointerException, 7) NumberFormatException, 8) StringIndexOutOfBounds, 9) UnsupportedOperationException"
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is an object-oriented paradigm and What are the main concepts of OOP in Java?",
+    "answer": "An object-oriented paradigm is a programming approach where programs are designed using objects and classes. In this approach, data and methods are combined into a single unit called an object.\nThe object-oriented paradigm is based on using objects as the main entities. These objects can use features like encapsulation, inheritance, and polymorphism to build structured programs. Object-Oriented Programming (OOP) helps developers create modular, reusable, secure, and easy-to-maintain applications."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is the difference between an object-oriented programming language and an object-based programming language?",
+    "answer": "An object-oriented programming language supports all major OOP concepts such as inheritance, polymorphism, abstraction, and encapsulation, whereas an object-based programming language supports only objects and encapsulation but does not fully support all OOP features.\nAn object-oriented programming language allows inheritance, which means one class can acquire the properties and methods of another class, whereas an object-based programming language does not fully support inheritance.\nAn object-oriented programming language supports polymorphism, which allows one method to behave differently in different situations, whereas an object-based programming language provides limited or no support for polymorphism.\nAn object-oriented programming language mainly works with classes and objects, whereas an object-based programming language mainly focuses on objects.\nObject-oriented programming languages are more suitable for large and complex applications because they provide better reusability and scalability, whereas object-based programming languages are generally used for smaller or less complex applications.\nExamples of object-oriented programming languages are Java, C++, and C#, whereas examples of object-based programming languages are traditional JavaScript and VBScript.OOP supports all the built-in objects. OOBP doesn’t support all the built-in objects Examples: Java, C#, etc Examples: Java script, visual basics, etc."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What are Classes in Java?",
+    "answer": "In Java, Classes are the collection of objects sharing similar characteristics and attributes. Classes represent the blueprint or template used to create.  Classes are not real-world entities but help us to create objects which are real-world entities. A class is declared using the class keyword. and It contains Fields / Variables (data of an object), Methods (operations/functions), Constructors, Nested classes, Blocks (static & instance)"
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is an object?",
+    "answer": "The object is a real-life entity that has certain properties and methods associated with it. The object is also defined as the instance of a class. An object can be declared using a new keyword."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What are the different ways to create objects in Java?",
+    "answer": "Methods to create objects in Java are mentioned below:Using new keywordUsing new instanceUsing clone() methodUsing deserializationUsing the newInstance() method of the Constructor class"
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "How is the ‘new’ operator different from the ‘newInstance()’ operator in Java?",
+    "answer": "1. new Operator : The new operator is used to create an object directly at compile time. Type is known beforehand. Example: Car c = new Car();  // using new\n2. newInstance() method: newInstance() is used to create an object dynamically at runtime using reflection. Type is decided dynamically. Throws exceptions (e.g., InstantiationException). Example: Car c = Car.class.newInstance();  // using newInstance()\nThe new operator directly calls the constructor of the class, whereas newInstance() creates the object through the Class class or reflection API.\nThe new operator is simple and easy to use, whereas newInstance() is mainly used in frameworks, libraries, and advanced Java applications where dynamic object creation is required."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is the difference between static (class) method and instance method?",
+    "answer": "Static method is associated with a class rather than an object. The instance method is associated with an object rather than a class.\nStatic methods can be called using the class name only without creating an instance of a class. The instance methods can be called on a specific instance of a class using the object reference.\nStatic methods do not have access to this keyword. Instance methods have access to this keyword.\nA static method can directly access only static variables and static methods, whereas an instance method can access both static and non-static members.\nStatic methods can’t be overridden (resolved at compile-time by reference type). While instance methods can be overridden (resolved at run-time by object type).\nStatic methods are mainly used for common utility functions, whereas instance methods are used for object-specific behavior."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is this keyword in Java?",
+    "answer": "‘this’ is a keyword used to reference a variable that refers to the current object of the class. It is mainly used to distinguish instance variables from local variables when both have the same name."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What are the advantages and disadvantages of object cloning?",
+    "answer": "Advantages of Object Cloning\nObject cloning helps create a copy of an existing object without writing extra code for manual copying.\nIt is faster and easier than creating a new object and assigning values one by one.\nCloning is useful when an application needs multiple objects with similar data.\nIt improves performance in some cases because the copied object can be created quickly.\nIt is commonly used in real-time applications like game development, caching, and object management systems.\nDisadvantages of Object Cloning\nObject cloning can become complex when the object contains nested objects or references.\nBy default, Java performs shallow copying, which may cause problems because referenced objects are shared between the original and cloned objects.\nProper cloning requires implementing the Cloneable interface and handling exceptions, which increases complexity.\nCloning may create security or data consistency issues if mutable objects are shared accidentally.\nDebugging cloned objects can sometimes become difficult in large applications.."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is the difference between shallow cloning and deep cloning in Java?",
+    "answer": "In shallow cloning, only the main object is copied, whereas in deep cloning, both the main object and its referenced objects are copied.\nIn shallow cloning, the original and cloned objects share the same reference objects, whereas in deep cloning, separate copies of reference objects are created.\nChanges made to referenced objects in shallow cloning may affect both original and cloned objects, whereas in deep cloning, changes affect only the modified object.\nShallow cloning is faster and easier to implement, whereas deep cloning is slower and more complex because it creates complete independent copies.\nShallow cloning is suitable when objects contain only primitive data or immutable objects, whereas deep cloning is suitable when objects contain mutable reference objects.\nBy default, the clone() method in Java performs shallow cloning, whereas deep cloning must be implemented manually by the developer.."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What do you understand by an instance variable and a local variable?",
+    "answer": "An instance variable is declared inside a class but outside methods, constructors, or blocks, whereas a local variable is declared inside a method, constructor, or block.\nAn instance variable belongs to the object of the class, whereas a local variable belongs only to the method or block in which it is declared.\nAn instance variable can be accessed by all methods of the class, whereas a local variable can be accessed only within the method or block where it is created.\nMemory for an instance variable is allocated when an object is created, whereas memory for a local variable is allocated when the method is executed.\nInstance variables get default values if values are not assigned, whereas local variables do not get default values and must be initialized before use.\nInstance variables are used to store object-level data, whereas local variables are used for temporary calculations or method-specific work.."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What are Access Specifiers and Types of Access Specifier?",
+    "answer": "Access specifiers in Java are keywords used to control the visibility and accessibility of classes, variables, methods, and constructors. They help provide security and control how members can be accessed from different classes and packages.\nThere are four types of Access Specifiers in Java mentioned below: Public, Private, Protected, Default\n1. Private : The private access specifier allows access only within the same class. It cannot be accessed outside the class directly.\n2. Default : If no access specifier is given, Java uses default access. Members can be accessed within the same package but not outside the package.\n3. Protected : The protected access specifier allows access: within the same package and outside the package through inheritance.\n4. Public :The public access specifier allows access from anywhere in the application."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What will be the initial value of an object reference which is defined as an instance variable?",
+    "answer": "The initial value of an object reference which is defined as an instance variable is a NULL value. In Java, instance variables automatically receive default values if they are not explicitly initialized. For object references, the default value is null, which means the variable is not pointing to any object."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is the constructor?",
+    "answer": "A constructor in Java is a special method that is automatically called when an object is created. Its main purpose is to initialize the object and assign initial values to instance variables. The name of constructor is same as of the class. No return type: Constructors do not have a return type , not even void.It is called automatically when an object is created with the new keyword is used. Constructors can be overloaded. We can define multiple constructors with different parameter"
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "How many types of constructors are used in Java.",
+    "answer": "There are four types of constructors in Java◆ Default Constructor: It is the type that does not accept any parameter value. It is used to set initial values for object attributes.◆ Parameterized Constructor: It is the type of constructor that accepts parameters as arguments. These are used to assign values to instance variables during the initialization of objects.◆ Copy Constructor: Unlike other constructors copy constructor is passed with another object which copies the data available from the passed object to the newly created object.◆ Private Constructor: A private constructor in Java is a constructor declared with the private keyword, which cannot be accessed from outside the class, preventing direct object creation."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What happens if we don't provide constructor in class?",
+    "answer": "If you don't provide a constructor in a class in Java, the compiler automatically generates a default constructor with no arguments and no operation no custom code which is a default constructor. It initializes instance variables with their default values."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is the purpose of a default constructor?",
+    "answer": "The purpose of a default constructor in Java is to initialize objects with default values and allow object creation even when no constructor is written by the programmer. The default constructor is automatically provided by the compiler if the class does not contain any constructor.. It initializes instance variables with default values such as: 0 for integers, 0.0 for decimal numbers, false for Boolean, null for object references"
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "Where and how can you use a private constructor?",
+    "answer": "A private constructor is used if you don't want any other class to instantiate the object to avoid subclassing. It is mainly used to restrict object creation, control instantiation and prevent subclassing in some cases. A private constructor can only be accessed inside the same class. It is used in the singleton design pattern to ensure only one object of the class is created.  In utility classes where object creation is not required."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What are the differences between the constructors and methods?",
+    "answer": "◆ A constructor is used to initialize an object, whereas a method is used to perform operations or define behavior.◆A constructor is automatically called when an object is created, whereas a method must be called explicitly.◆A constructor name must be the same as the class name, whereas a method can have any valid name.◆ A constructor does not have any return type, not even void, whereas a method must have a return type or void.◆A constructor is called only once during object creation, whereas a method can be called multiple times.◆Constructors cannot be inherited, whereas methods can be inherited.◆Constructors are mainly used for object initialization, whereas methods are used for implementing business logic and functionality."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What do you mean by data encapsulation?",
+    "answer": "Encapsulation is one of the core principles of Object-Oriented Programming (OOP). It is the process of wrapping the data (variables) and methods that operate on the data into a single unit (class), while restricting direct access to some of the object’s components."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What are the advantages of Encapsulation in Java?",
+    "answer": "◆Encapsulation improves data security by restricting direct access to variables.◆It provides controlled access to data through getter and setter methods.◆It helps achieve data hiding, which protects the internal implementation of the class.◆Encapsulation improves code maintainability because changes inside the class do not affect external code directly.◆It increases flexibility because validation logic can be added inside setter methods before updating data.◆It makes the application more organized and modular.◆Encapsulation reduces dependency between different parts of the program.◆Encapsulation also improves the re-usability and is easy to change with new requirements. Code is made easy to test for unit testing."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "How do you implement Encapsulation?",
+    "answer": "Declare the class variables as private so they cannot be accessed directly from outside the class. ◆ Provide public getter methods to read the values of private variables. ◆ Provide public setter methods to update the values of private variables.."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is the use of Getters and Setters?",
+    "answer": "◆ Getters and setters are methods used to access and update private variables in a class. ◆ Getters are methods used to read or return value of private variables and Setters are methods used to update or assign values to private variables.. They provide controlled access to private data."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is inheritance in Java?",
+    "answer": "Inheritance is an OOP concept that allows a class (called subclass/child class) to acquire properties and behaviors (fields and methods) of another class (called superclass/parent class).\nThe class that gives properties is called the parent class or superclass, and the class that inherits those properties is called the child class or subclass. Example: In the following example, Animal is the base class and Dog, Cat and Cow are derived classes that extend the Animal class."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What are the different types of inheritance in Java",
+    "answer": "Single Inheritance: In single inheritance, one child class inherits from one parent class. When a child or subclass extends only one superclass, it is known to be single inheritance. Single-parent class properties are passed down to the child class.\nMultilevel Inheritance: When a child or subclass extends any other subclass a hierarchy of inheritance is created which is known as multilevel inheritance. In other words, one subclass becomes the parent class of another.\nHierarchical Inheritance: When multiple subclasses derive from the same parent class is known as Hierarchical Inheritance. In other words, a class that has a single parent has many subclasses.\nMultiple Inheritance: When a child class inherits from multiple parent classes is known as Multiple Inheritance. In Java, it only supports multiple inheritance of interfaces, not classes.\nHybrid Inheritance : Hybrid inheritance is a combination of two or more types of inheritance. Java does not support hybrid inheritance using classes directly, but it can be achieved using interfaces."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is multiple inheritance? Is it supported by Java?",
+    "answer": "Multiple inheritance is a type of inheritance in which one child class inherits properties and methods from more than one parent class. For example, if two parent classes contain methods with the same name, the child class will not know which method should be inherited or executed or even which class method should be given precedence.  This is called the Diamond Problem."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "Is there any limitation to using Inheritance?",
+    "answer": "◆ Inheritance creates tight coupling between parent and child classes, so changes in the parent class may affect child classes. ◆ It can make the program more complex and difficult to understand when there are many levels of inheritance. ◆ Java does not support multiple inheritance with classes because it can create ambiguity problems. ◆ Inheritance may reduce flexibility because child classes become dependent on parent class behavior. ◆ Improper use of inheritance can lead to unnecessary code relationships and poor design. ◆ Private members of the parent class cannot be accessed directly in the child class. ◆ Excessive inheritance can make debugging and maintenance difficult in large applications."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is the ‘IS-A ‘ relationship in OOPs Java?",
+    "answer": "The “IS-A” relationship in Java represents inheritance between classes. It means one class is a specialized type of another class. In this relationship, the child class inherits the properties and methods of the parent class. The extends keyword is used to create an IS-A relationship in Java."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is HAS-A relationship in OOP (Aggregation/Composition)?",
+    "answer": "The HAS-A relationship represents composition or aggregation. The HAS-A relationship in Java represents a relationship where one class contains an object of another class. In this relationship, one object becomes a part of another object instead of inheriting from it.\nThe HAS-A relationship is used for code reusability and creating loosely coupled applications. Example : A Car HAS-A Engine. This means the Car class contains an object of the Engine class.\nAggregation: “Has-a” relationship where the contained object can exist independently. A Department has Teachers. Teachers can exist even if the department is removed.\nComposition: “Has-a” relationship where the contained object cannot exist without the container. A House has Rooms. If the house is destroyed, the rooms also do not exist independently."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What do you mean by aggregation?",
+    "answer": "Aggregation is a type of HAS-A relationship in Java where one class contains a reference to another class, but both objects can exist independently. It represents a weak relationship between objects. In aggregation, the contained object is not completely dependent on the parent object for its existence.\nThis kind is the most specialized version of association. It is a unidirectional association means it is a one-way relationship. It contains the reference to another class and is said to have ownership of that class. Example : A Department has Teachers. Even if the department is removed, teachers can still exist independently."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is an association?",
+    "answer": "Association in Java is a relationship between two separate classes where objects of one class can interact with objects of another class. It represents a connection between objects through their references. Association defines how objects are related to each other in a program. It represents Has-A’s relationship.\nBoth objects can exist independently. Association can be one-to-one, one-to-many, or many-to-many."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is the composition of Java and State the difference between Composition and Aggregation?",
+    "answer": "Composition in Java is a strong type of HAS-A relationship where one class contains another class, and the contained object cannot exist independently of the parent object.\nIn composition, the child object is fully dependent on the parent object. If the parent object is destroyed, the contained object is also destroyed.\nExample: A Human has a Heart, but a Heart cannot exist without a Human.\nDifference Between Composition and Aggregation\nComposition represents a strong HAS-A relationship, whereas aggregation represents a weak HAS-A relationship.\nIn composition, contained objects cannot exist independently, whereas in aggregation, contained objects can exist independently.\nIn composition, the parent class fully controls the child object, whereas in aggregation, both objects have independent life cycles.\nComposition represents a strong dependency between objects, whereas aggregation represents a loose dependency.\nExample of composition: A House has Rooms, whereas example of aggregation: A Department has Teachers. Composition provides stronger ownership, whereas aggregation provides weaker ownership between classes."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is Polymorphism?",
+    "answer": "Polymorphism is an OOP concept that allows one object, interface or method to take many forms. In simple words, a single entity (method or object) can behave differently in different situations. to perform different tasks depending on the situation.The word polymorphism means “many forms”. Polymorphism improves code flexibility, reusability, and maintainability.Example: Below example describe the same method sound() behaves differently depending on the object type -> polymorphism."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "How many types of Polymorphism.",
+    "answer": "There are two types of polymorphism Compile-time (Static) Polymorphism, Runtime (Dynamic) Polymorphism"
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is Compile-time (Static) Polymorphism?",
+    "answer": "Compile-time polymorphism, also called static polymorphism, is a type of polymorphism where the method call is decided at compile time. This happens when multiple methods in the same class have the same name but different parameters. and it is achieved using method overloading\nIn method overloading: multiple methods have the same name, but different parameters such as different number, type, or order of arguments. The compiler decides which method should be called based on the arguments passed during compilation."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is Runtime (Dynamic) Polymorphism?",
+    "answer": "Runtime polymorphism, also called dynamic polymorphism, is a type of polymorphism where the method call is decided at runtime instead of compile time. This type of polymorphism is achieved by Method Overriding. In method overriding: the child class provides its own implementation of a method already present in the parent class, and the method that gets executed depends on the object created at runtime."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is method overriding and method overloading?",
+    "answer": "Method Overloading: Method overloading is a feature in Java where multiple methods have the same name but different parameters within the same class.\nThe difference can be in number of parameters, type of parameters, or order of parameters. Method overloading is achieved during compile time, so it is called compile-time polymorphism.Method overriding,: Method overriding is a feature where a child class provides a different implementation of a method already defined in the parent class. The method name, parameters, and return type must be the same.  Method overriding is achieved during runtime, so it is called runtime polymorphism."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "Can we override the static method ?",
+    "answer": "No, static methods cannot be overridden in Java, as static methods are part of the class rather than the object. Method overriding works based on runtime polymorphism and objects, but static methods are resolved at compile time using the class name."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "Can we change the scope of the overridden method in the subclass?",
+    "answer": "Yes, we can change the scope of an overridden method in the subclass, but only to make it wider or the same as the superclass method’s scope. we can only increase the accessibility, not decrease it.  we can make the access modifier more accessible, but cannot make it more restrictive.\nIf the overridden method in the superclass is public, the subclass method must be public (it cannot be protected, default, or private).\nIf the overridden method in the superclass is protected, the subclass method can be protected or public, but not private or default.\nIf the overridden method in the superclass has default (package-private) access, the subclass method can be default, protected, or public, but not private.\nA private method cannot be overridden because it is not visible to the subclass."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is Abstraction?",
+    "answer": "Abstraction in Java is the process of hiding internal implementation details and representing the essential features, functionality to the user. It focuses on what an object does rather than how it does it.Abstraction hides the complex details and improves security by exposing only the required essential features.Abstract classes may have methods without implementation and must be implemented by subclasses. By abstracting functionality, changes in the implementation do not affect the code that depends on the abstraction."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "How many ways to achieve abstraction in Java.",
+    "answer": "Java provides two ways to implement abstraction, which are listed below:Abstract Classes (Partial Abstraction) : An abstract class is a class that is declared using the abstract keyword and can have both abstract methods (without implementation) and normal methods (with implementation). Abstract Class is used when we want to provide both abstract methods and concrete methods. It can contain method implementations, constructors, instance variables, and static members. A class can extend only one abstract class.\nInterface (100% Abstraction) : Interface is used when we want to define a contract that multiple classes can implement. It provides a higher level of abstraction and supports multiple inheritance because a class can implement multiple interfaces.. It is used when we want 100% abstraction."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is Abstract class?",
+    "answer": "An abstract class in Java is a class that is declared using the abstract keyword and cannot be instantiated. It is used as a base class to provide partial abstraction and define a common structure for child classes.\nIt can contain abstract methods (without body), non-abstract methods (with body), constructors and variables.  if a class has at least one abstract method, it must be declared abstract. It is used when we want to provide common functionality to all child classes while forcing them to implement specific methods."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is an Interface?",
+    "answer": "An interface in Java is a blueprint or contract that defines set of rules, methods, properties that class must implement. It specifies what a class should do, but not how it should do it. Interfaces cannot be instantiated directly, which means we cannot create an object of an interface. Instead, classes implement interfaces and provide the actual implementation for the methods declared in the interface."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "Give some features of the Interface.",
+    "answer": "An interface cannot be instantiated, which means we cannot create an object of an interface directly.\nAll methods in an interface are public and abstract by default unless they are default or static methods.\nAll variables declared in an interface are public, static, and final by default.\nA class can implement multiple interfaces, which helps achieve multiple inheritance in Java.\nAn interface can extend one or more interfaces.\nIt provides 100% abstraction by defining what a class should do without specifying how it should do it.\nInterfaces promote loose coupling, flexibility, and code reusability.\nDifferent classes can implement the same interface in different ways based on their requirements."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is a marker interface?",
+    "answer": "A marker interface in Java is an interface that does not contain any methods or variables. It is used only to provide metadata (information) to the JVM or compiler.\nIn simple words, a marker interface is used to “mark” a class so that it gets special behavior. Examples of marker interfaces are Serializable, Cloneable and Remote interfaces.\nExplanation : Here: Serializable is a marker interface. It does not contain any methods. It tells JVM that the Student class objects can be converted into a byte stream."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What are the differences between abstract class and interface?",
+    "answer": "Abstract classes are used when classes share common behavior and state, whereas interfaces are used when unrelated classes need to follow the same contract.\nAn Abstract Class is used when we want to provide a common base class with both abstract and non-abstract methods, whereas an Interface is used to define a contract that implementing classes must follow.\nAn abstract class can have both abstract methods and concrete methods, while an interface mainly contains abstract methods, although it can also have default and static methods in modern Java.\nAn abstract class is declared using the abstract keyword, whereas an interface is declared using the interface keyword.\nA class can extend only one abstract class, whereas a class can implement multiple interfaces.\nAn abstract class can have constructors, whereas an interface cannot have constructors.\nAn abstract class can have instance variables, whereas an interface can only have public static final variables.\nAn abstract class is used for partial abstraction, whereas an interface is used for full abstraction.\nAn abstract class can provide method implementation, whereas an interface mainly defines method signatures (contract).\nIn an abstract class, we use the extends keyword, whereas in an interface, we use the implements keyword.."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is super keyword in java ?",
+    "answer": "The super keyword in Java is a reference variable used to refer to the immediate parent class object. It is mainly used to access parent class variables, methods, and constructors from a child class.\nThe super keyword is commonly used when a child class and parent class have members with the same name. It helps distinguish between the parent class member and the child class member.\nThe super keyword can be used to access a parent class variable, call a parent class method, and invoke a parent class constructor. When used with a constructor, super() must be the first statement inside the child class constructor. Example: If a child class overrides a method from the parent class, super.methodName() can be used to call the parent class version of that method.."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "How to call one constructor from the other constructor ?",
+    "answer": "We can call one constructor from another constructor in Java using this() keyword. This concept is called constructor chaining. It is used to reuse constructor code within the same class and reduce duplication.\nRules : this() must be the first statement in the constructor. It is used only within the same class."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What is bytecode in java ?",
+    "answer": "Bytecode in Java is an intermediate code generated by the Java compiler after compiling the source code.\nIt is not machine code, but a platform-independent code that can be executed by the Java Virtual Machine (JVM)..\nHow Bytecode is Created : We write Java source code (.java file). The Java compiler (javac) converts it into bytecode (.class file). The JVM executes this bytecode on any operating system."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "Difference between this() and super() in java ?",
+    "answer": "this() is used to call another constructor in the same class, whereas super() is used to call the constructor of the parent class.\nthis() is used for constructor chaining within the same class, whereas super() is used for accessing the parent class constructor.\nthis() must be the first statement inside the constructor when used, whereas super() must also be the first statement in the constructor.\nthis() helps in reusing constructors within a class, whereas super() helps in initializing parent class properties.\nthis() refers to the current class object, whereas super() refers to the immediate parent class object.\nthis() is used in overloading constructors, whereas super() is mainly used in inheritance."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "Difference between Character Constant and String Constant in java ?",
+    "answer": "A character constant is enclosed in single quotes, whereas a string constant is enclosed in double quotes.\nA character constant represents a single character, whereas a string constant represents a group of characters.\nA character constant uses the char data type, whereas a string constant uses the String class.\nA character constant can store only one character, whereas a string constant can store zero or more characters.\nA character constant is stored as a primitive data type, whereas a string constant is stored as an object in Java.\nEx :’2’, ‘A’ Ex : “Hello World”"
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "What are constants and how to create constants in java?",
+    "answer": "Constants in Java are fixed values that cannot be changed once they are assigned. They are used when we want to keep a value constant throughout the program.\nFor example: PI value, interest rate, or any fixed configuration value.\nHow to Create Constants in Java? In Java, constants are created using the final keyword. Once a variable is declared as final, its value cannot be modified. We usually write constant names in UPPERCASE.\nEx : final int number =10; final String str=”java-interview –questions”"
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "Can we have multiple classes in single file ?",
+    "answer": "Yes we can have multiple classes in single file but it people rarely do that and not recommended. We can define more than one class in a single .java file. Only one class can be declared as public. The file name must be the same as the public class name. If there is no public class, the file name can be anything."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "Can we have more than one package statement in source file ?",
+    "answer": "No, we cannot have more than one package statement in a single Java source file.\nA Java file can belong to only one package, so only one package declaration is allowed at the top of the file.. We will get compilation error if we have more than one package statement in source file. Java uses packages to organize classes into a structure. If multiple packages were allowed in one file, it would create confusion in class organization and compilation."
+  },
+  {
+    "topic": "Java - OOP Concepts",
+    "question": "Can we define package statement after import statement in java?",
+    "answer": "We can’t define package statement after import statement in java. The package statement must always be the first statement in a Java source file (except comments).\nAfter the package declaration, we can write import statements. We can have comments before the package statement. Java uses the package statement to define the class location in the project structure. So it must be declared first so that the compiler knows where the class belongs before processing imports."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is the Collection Framework in Java?",
+    "answer": "A Collection is a group of objects in Java. The collection framework is a set of interfaces and classes that are used to represent, store, manage, manipulate and processing group of objects in a variety of ways.\nThe collection framework contains main components including classes (ArrayList, Vector, LinkedList, HashSet, HashMap, PriorityQueue, TreeSet) and multiple interfaces (Set, List, Queue, Map, Deque), where every interface is used to store a specific type of data algorithms like sorting and searching."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is the advantages of collection framework ?",
+    "answer": "The Collection Framework provides ready-made data structures like List, Set, and Map, which saves development time.\nIt improves code reusability because we can use built-in classes instead of writing our own logic.\nIt provides better performance by offering optimized implementations of data structures.\nIt makes data manipulation easier, such as adding, removing, searching, and sorting elements.\nIt provides a standard way to handle a group of objects, which makes the code more consistent and easier to understand.\nIt supports different types of collections, so we can choose the best one based on requirements.\nIt reduces programming effort because many utility methods like sorting and searching are already available.\nIt improves maintainability because changes in data handling require minimal code changes."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is the difference between Collection and Collections?",
+    "answer": "Collection is an interface in Java, whereas Collections is a utility class.\nCollection is used to represent a group of objects, whereas Collections provides utility methods to operate on collection objects.\nCollection is part of java.util package and is the root interface of the collection hierarchy, whereas Collections is also in java.util package but is a helper class.\nCollection has methods like add(), remove(), and size(), whereas Collections has static methods like sort(), reverse(), and shuffle().\nWe can create objects using classes that implement Collection, whereas we cannot create objects of Collections because it only contains static methods.."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Explain various interfaces used in the Collection framework.",
+    "answer": "The Java Collection Framework provides several important interfaces to store and manage groups of objects in different ways.\n1. Collection Interface : It is the root interface of the collection hierarchy. It defines common methods like add(), remove(), size(), and clear(). All collection classes such as List, Set, and Queue implement this interface.\n2. List Interface : The List interface is used to store ordered collections of elements. It allows duplicate values and maintains insertion order. Examples: ArrayList, LinkedList, Vector\n3. Set Interface : The Set interface is used to store unique elements only. It does not allow duplicate values. Examples: HashSet, LinkedHashSet, TreeSet\n4. Queue Interface : The Queue interface is used to process elements in FIFO (First In First Out) order. It is mainly used for waiting lines or task scheduling. Examples: PriorityQueue, ArrayDeque\n5. Map Interface (Important Part of Collection Framework) The Map interface stores data in key-value pairs. It does not allow duplicate keys but allows duplicate values. Examples: HashMap, LinkedHashMap, TreeMap"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is the List interface in Java?",
+    "answer": "The List interface in Java is a part of the Collection Framework. It is used to store an ordered collection of elements. In a List, elements are stored in insertion order and we can access elements using index positions.\nIt maintains insertion order of elements. It allows duplicate values. It supports index-based access. It provides many useful methods like get(), set(), add(), and remove(). It is implemented by classes like ArrayList, LinkedList, and Vector. It Supports null elements (implementation dependent) also Supports bidirectional traversal using ListIterator Syntax: public interface List<E> extends Collection<E> { }"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What are the implementations classes of list interface",
+    "answer": "ArrayList: ArrayList is a resizable array implementation of the List interface. it provides fast random access to elements using index but slower insert/delete. It is best used when we need frequent read operations.\nLinkedList: LinkedList is a doubly linked list implementation of the List interface. It provides faster insertion and deletion compared to ArrayList. It is best used when we have frequent add and remove operations.\nVector: Vector is Legacy class that implements the list interface. It is similar to Arraylist but it is synchronized dynamic array, so it is thread-safe but slower. It is less commonly used in modern applications.\nStack: Stack is a subclass of Vector and follows LIFO (Last In First Out) principle. It is used for stack operations like push and pop."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "How can you synchronize an ArrayList in Java?",
+    "answer": "We can synchronize an ArrayList in Java to make it thread-safe, so that only one thread can access it at a time. An ArrayList can be synchronized using two methods mentioned below:\n1. Using Collections.synchronizedList(): Wrap the ArrayList inside a synchronized list. Collections.synchronizedList() converts ArrayList into a synchronized version.\nList<String> list = new ArrayList<>();\nList<String> syncList = Collections.synchronizedList(list);\nsynchronized (syncList) {\nfor (String s : syncList) {\nSystem.out.println(s);\n}\n}\n2. Using CopyOnWriteArrayList: Instead of synchronizing manually, use a thread-safe collection from java.util.concurrent.\nCopyOnWriteArrayList<String> list = new CopyOnWriteArrayList<>();"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Why do we need a synchronized ArrayList when we have Vectors (which are synchronized) in Java?",
+    "answer": "Vector is always synchronized, which makes it slow. ArrayList can be synchronized only when needed, giving better performance and flexibility.\nArrayList is faster than Vector because Vector is synchronized for every method, which adds extra overhead. In many real-time applications, we prefer better performance, so we use ArrayList with manual synchronization when needed. In ArrayList, we can decide when and where to apply synchronization. But in Vector, every operation is synchronized by default, which is not always required."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Why can’t we create a generic array?",
+    "answer": "Generic arrays can't be created because an array carries type information of its elements at runtime because of which during runtime it throw 'ArrayStoreException' if the elements' type is not similar.\nIn Java, generics are implemented using type erasure. This means generic type information is removed at runtime. So, Java cannot guarantee what type of elements will be stored in the array at runtime. If Java allowed generic arrays, it could lead to runtime errors like storing wrong types. Arrays store type information at runtime, whereas generics do not. This creates a conflict between compile-time and runtime type checking."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "How are elements stored in memory for arrays and ArrayLists in Java?",
+    "answer": "Array: In arrays, elements are stored in contiguous memory locations, making access very fast using an index. All elements are stored in a single block of memory, and each element is accessed using an index.\nArrayList: In ArrayList, elements are stored inside a resizable array, which grows automatically; although memory is still contiguous, when the capacity is full, a new larger array is created and old elements are copied to it. It is Slightly slower than arrays due to resizing and boxing/unboxing."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "How do you convert an ArrayList to an Array and an Array to an ArrayList in Java?",
+    "answer": "1. Convert Array to ArrayList: There are multiple methods to convert Array into ArrayList\nProgrammers can convert an Array to ArrayList using asList() method of the Arrays class. It is a static method of the Arrays class that accepts the List object. Syntax: Arrays.asList(item)\n2. Convert ArrayList to Array : We use the toArray() method to convert an ArrayList into an array. Syntax: List_object.toArray(new String[List_object.size()])"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "How does the size of ArrayList grow dynamically? And also state how it is implemented internally?",
+    "answer": "An ArrayList stores elements in an internal array. If there is space, the element is added directly. When the array is full, it automatically creates a larger array (about 1.5× the old size) and Existing elements are copied to the new array, allowing dynamic growth. The old array is removed by garbage collection."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is a Vector in Java?",
+    "answer": "A Vector in Java is a part of the Collection Framework that is used to store a group of objects dynamically, similar to an ArrayList. A Vector in Java is a dynamic array that can grow or shrink automatically when elements are added or removed. It is part of the java.util package.\nVector is very similar to ArrayList, but the key difference is: Vector is synchronized, which means it is thread-safe, while ArrayList is not. It doubles its capacity when it becomes full.Vector<String> vector = new Vector<>(); Output: [Apple, Banana, Apple]"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "How to make Java ArrayList Read-Only?",
+    "answer": "We can make an ArrayList read-only (immutable) so that its elements cannot be modified after creation. An ArrayList can be made ready only using the method provided by Collections using the Collections.unmodifiableList() method.\narray_readonly = Collections.unmodifiableList(ArrayList);\nArrayList<Character> temp = new ArrayList<>();\nList<Character> new_array = Collections.unmodifiableList(temp);\nWe can also create an immutable list directly. Using List.of() method."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Explain the LinkedList class.",
+    "answer": "LinkedList is a class in Java that implements the List and Deque interfaces of the Collection Framework. It stores elements using a doubly linked list data structure. It inherits the AbstractSequentialList.\nIn LinkedList, each element is stored in a separate node, and every node contains:  the data, reference to the next node, and reference to the previous node.\nFeatures of LinkedList  : It maintains insertion order. It allows duplicate elements. It is dynamic in size. It provides faster insertion and deletion compared to ArrayList. It supports both list and queue operations. It can store null values.\nSyntax: LinkedList<class> list_name=new LinkedList<class>();"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is the Stack class in Java and what are the various methods provided by it?",
+    "answer": "A Stack class in Java is a LIFO data structure that store elements in the Last In First Out order. This means the element added last is removed first. It is derived from a Vector class and part of java.util pacage. It is commonly used in undo operations, recursion, expression evaluation, browser history and function call handling.\nThe Stack class in java provides the following methods:\npeek(): returns the top item from the stack without removing it\nempty(): returns true if the stack is empty and false otherwise\npush(): pushes an item onto the top of the stack\npop(): removes and returns the top item from the stack\nsearch(): returns the position of the object from the top of the stack. If the object is not in the stack, it returns -1"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is Set Interface?",
+    "answer": "In Java, the Set interface is a part of the Java Collection Framework that is used to store unique elements, meaning it does not allow duplicate values. The Set interface is present in the java.util package and extends the Collection interface.\nIt can store at most one null value in most implementations like HashSet. It does not support index-based access. It is mainly used when uniqueness of data is important.\nThe set interface provides efficient search, insertion, and deletion operations."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What are the implementation classes of the set interface?",
+    "answer": "HashSet: HashSet stores unique elements and does not maintain insertion order. It uses a hash table internally and provides fast performance for add, remove, and search operations. It does not allows duplicate values, it is unordered and allows one null value.\nEnumSet : A high-performance set designed specifically for enum types, where all elements must belong to the same enum.\nLinkedHashSet: LinkedHashSet stores unique elements and maintains insertion order. It uses a hash table along with a linked list internally. It does not allows duplicate values, maintains insertion order and allows one null value.\nTreeSet: A set that stores unique elements in sorted order, either by natural ordering or a specified comparator. It uses a Red-Black Tree internally. It is slower than hashset and does not allow null values."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is the HashSet class in Java and how does it store elements?",
+    "answer": "HashSet is a class in java that implements the Set interface and used to store unique elements. It is part of the java.util package. HashSet does not allow duplicate values and does not maintain insertion order."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is LinkedHashSet in Java Collections Framework?",
+    "answer": "The LinkedHashSet is an ordered version of Hashset maintained by a doubly-linked List across all the elements. LinkedHashSet is a class in Java that implements the Set interface and stores unique elements while maintaining insertion order. It is part of the java.util package.\nLinkedHashSet combines the features of: HashSet → unique elements,  Linked List → maintains insertion order\nSyntax:  LinkedHashSet<E> hs = new LinkedHashSet<E>();        LinkedHashSet<Integer> hs = new LinkedHashSet<Integer>();"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is a queue interface in Java?",
+    "answer": "The Queue interface in Java is a part of the Collection Framework and is used to store elements in a specific processing order. It generally follows the FIFO (First In First Out) principle, which means the element added first is removed first.\nThe Queue interface is present in the java.util package and extends the Collection interface. Elements cannot be accessed directly by index. A queue can store duplicate elements. It is mainly used for scheduling and processing tasks.\nQueue<Integer> pq = new PriorityQueue<>(); Queue elements: [10, 20, 40, 50, 30]"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What are the implementation classes of the queue interface?",
+    "answer": "LinkedList: LinkedList implements the Queue interface and follows FIFO (First In First Out) order. It allows insertion and deletion from both ends.\nArrayDeque: ArrayDeque is a resizable array implementation of Queue and Deque. It supports insertion and deletion from both ends.\nPriorityQueue: PriorityQueue stores elements based on priority instead of insertion order. By default, elements are arranged in ascending order.\nConcurrentLinkedQueue: A thread-safe, non-blocking queue suitable for concurrent environments.\nBlockingQueue: PriorityBlockingQueue is a thread-safe queue used in multi-threaded applications. It stores elements based on priority."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is a priority queue in Java?",
+    "answer": "PriorityQueue is a class in Java that implements the Queue interface and stores elements based on priority instead of insertion order. It is part of the java.util package.\nBy default, elements are arranged in ascending order, which means the smallest element gets the highest priority. The PriorityQueue is based on the priority heap.\nElements are processed based on priority, it does not maintain insertion order. By default it fallows natural sorting order. It does not allow null values.. duplicate elements are allowed. It uses a heap data structure.\nSyntax: PriorityQueue<Integer> var1 = new PriorityQueue<Integer>();"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is BlockingQueue?",
+    "answer": "BlockingQueue is an interface in Java that is used in multi-threaded programming to store and transfer elements safely between threads.\nIt is part of the java.util.concurrent package. BlockingQueue supports thread-safe operations and automatically handles waiting when the queue is full or empty.\nIt is thread-safe. It is mainly used in producer-consumer problems. If the queue is full, the producer thread waits until space becomes available. If the queue is empty, the consumer thread waits until elements are available. It does not allow null values.\nSyntax:public interface BlockingQueue<E> extends Queue<E>\nParameters: E is the type of elements stored in the Collection"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is a Map interface in Java?",
+    "answer": "The map interface is present in the Java collection and can be used with Java.util package. A map interface is used to store values in the form of a key-value pairs. The map contains all unique keys.  The Map interface is useful when we need fast searching, updating, or retrieval of data using keys. It does not allow duplicate keys but duplicate values are allowed. Also, it provides methods like put(), get(), remove(), containsKey(), containsValue(), etc.  There are multiple types of maps in the map interface as mentioned below:\nSortedMapTreeMap Stores keys in sorted order.HashMap Stores data without maintaining order.LinkedHashMap Maintains insertion order.HashTable Thread-safe implementation of Map.\nWhat is TreeMap? Explain internal working.\nTreeMap is a class in Java that implements the Map interface and stores data in key-value pairs in sorted order based on keys. It is part of the java.util package. TreeMap stores keys in ascending order by default.Internal Working of TreeMap\nTreeMap internally uses a Red-Black Tree data structure. A Red-Black Tree is a self-balancing binary search tree.\nHow it Works:  When a key-value pair is added, TreeMap compares keys using: Comparable or Comparator Based on comparison, elements are placed in sorted order. The Red-Black Tree automatically balances itself after insertion and deletion.\nBecause of balancing, operations like: insertion, deletion, searching take approximately O(log n) time.\nTreeMap<Integer, String> map = new TreeMap<>();\nOutput: {1=Banana, 2=Mango, 3=Apple}"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is EnumSet?",
+    "answer": "EnumSet is a specialized implementation of the Set interface that is used to store enum constants only.. A few features of EnumSet are:\nIt is non-synchronized. Faster than HashSet. All of the elements in an EnumSet must come from a single enumeration type. It does not allow duplicate elements. It maintains the order in which enum constants are declared. It stores only enum values. Null values are not allowed. It doesn't allow null Objects and throws NullPointerException for exceptions. It uses a fail-safe iterator.\nSyntax:  public abstract class EnumSet<E extends Enum<E>> Parameter: E specifies the elements."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is a HashMap in Java?",
+    "answer": "A HashMap is a part of the Java Collections Framework that implements the Map interface. It stores data in key-value pairs, where each key is unique, and each key maps to exactly one value. It is part of the java.util package. HashMap is widely used because it provides fast insertion, deletion, and searching operations.\nHashMap<Integer, String> map = new HashMap<>(); 1 => Apple 2 => Banana 3 => Mango"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is ConcurrentHashMap in Java?",
+    "answer": "ConcurrentHashMap is a class in Java that implements the Map interface and is used for thread-safe operations in multi-threaded applications. It is part of the java.util.concurrent package. Unlike HashMap, ConcurrentHashMap allows multiple threads to read and write data simultaneously without causing data inconsistency."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Can you use any class as a Map key?",
+    "answer": "Yes, any class can be used as a Map key if it follows these rules: The class must override both equals() and hashCode() methods properly. Why hashCode() and equals() Are Important\nhashCode() is used to determine the bucket location. equals() is used to compare keys and check duplicates. If these methods are not overridden properly, the Map may store duplicate keys or fail to retrieve values correctly."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is a cursor in Java Collections",
+    "answer": "A cursor in Java is an object used to traverse or iterate through elements of a collection one by one.\nIt helps in reading and processing collection elements sequentially. Java provides different types of cursors to move through collection objects.\nEnumeration: Enumeration is used mainly with legacy classes like Vector. and Hashtable. It allows only forward traversal and read-only access.\nIterator: Iterator is used with all collection classes. It allows forward traversal and supports element removal.\nListIterator: ListIterator is used only with List implementations like ArrayList and LinkedList. It extends Iterator, can read, update, remove, add, and traverse both forward and backward."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is an Iterator?",
+    "answer": "Iterator is an interface in Java that is used to traverse or iterate through elements of a collection one by one. It is part of the java.util package.. It can get an iterator instance from a Collection using the _iterator()_ method.  It also allows the caller to remove elements from the underlying collection during the iteration."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Differentiate between Array and ArrayList in Java.",
+    "answer": "An Array is a fixed-size data structure, whereas an ArrayList is a dynamic-size collection.\nThe size of an Array cannot be changed after creation, whereas ArrayList grows and shrinks automatically.\nArray can store both primitive data types and objects, whereas ArrayList stores only objects (wrapper classes for primitives).\nArrays are part of core Java language, whereas ArrayList is a class from the Collection Framework.\nArrays provide better performance because they use fixed memory allocation, whereas ArrayList may be slightly slower due to dynamic resizing.\nArrays can be multi-dimensional, whereas ArrayList is mainly single-dimensional.\nArrays use length property to get size, whereas ArrayList uses size() method.\nArrays support both compile-time and runtime type checking, whereas ArrayList mainly supports runtime type checking through generics."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is the difference between Array and Collection in Java?",
+    "answer": "An Array is a fixed-size data structure, whereas a Collection is a dynamic framework that can grow or shrink automatically.\nArrays can store both primitive types and objects, whereas Collections store only objects.\nArrays are part of core Java language, whereas Collections are part of the Java Collection Framework.\nThe size of an Array is fixed after creation, whereas Collection size can change dynamically.\nArrays provide better performance for fixed data, whereas Collections provide more flexibility and utility methods.\nArrays do not have built-in methods for data manipulation, whereas Collections provide methods like add(), remove(), sort(), and search().\nArrays can store homogeneous data, whereas Collections mainly work with objects and support generic type safety.\nArrays are accessed using index positions, whereas Collections provide traversal using Iterator, ListIterator, and enhanced for loop."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Difference between ArrayList and LinkedList.",
+    "answer": "ArrayList uses a dynamic array internally, whereas LinkedList uses a doubly linked list.\nArrayList is faster for accessing elements using index, whereas LinkedList is slower for searching because it traverses nodes sequentially.\nArrayList is slower for insertion and deletion in the middle because elements need to be shifted, whereas LinkedList is faster for insertion and deletion because only links are updated.\nArrayList uses less memory, whereas LinkedList uses more memory because each node stores previous and next references.\nArrayList is better for frequent read operations, whereas LinkedList is better for frequent insertion and deletion operations.\nArrayList allows random access, whereas LinkedList does not provide efficient random access.\nIn ArrayList, memory allocation may increase during resizing, whereas LinkedList allocates memory dynamically for each node."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Differentiate between ArrayList and Vector in Java.",
+    "answer": "ArrayList is not synchronized, whereas Vector is synchronized.\nArrayList is faster because it does not use synchronization, whereas Vector is slower due to synchronization overhead.\nArrayList is preferred in modern applications, whereas Vector is considered a legacy class.\nArrayList increases its size by approximately 50% when full, whereas Vector usually doubles its size when full.\nArrayList is not thread-safe, whereas Vector is thread-safe.\nArrayList was introduced in the Collection Framework, whereas Vector was introduced before the Collection Framework.\nMultiple threads can access ArrayList simultaneously without safety, whereas Vector allows only one thread at a time for synchronized methods."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is the difference between Iterator and ListIterator?",
+    "answer": "Iterator is used to traverse all collection classes, whereas ListIterator is used only with List implementations like ArrayList and LinkedList.\nIterator supports only forward traversal, whereas ListIterator supports both forward and backward traversal.\nIterator can remove elements during traversal, whereas ListIterator can add, remove, and update elements.\nIterator has methods like hasNext() and next(), whereas ListIterator also provides hasPrevious() and previous() methods.\nIterator does not support index-based traversal, whereas ListIterator supports index-based operations using methods like nextIndex() and previousIndex().\nIterator is a universal cursor for collections, whereas ListIterator is a more powerful cursor specifically for lists."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Differentiate between HashMap and HashTable.",
+    "answer": "HashMap is not synchronized, whereas Hashtable is synchronized.\nHashMap is faster because it is not thread-safe, whereas Hashtable is slower due to synchronization overhead.\nHashMap allows one null key and multiple null values, whereas Hashtable does not allow null keys or null values.\nHashMap was introduced in the Collection Framework, whereas Hashtable is a legacy class.\nMultiple threads can access HashMap simultaneously without synchronization, whereas Hashtable allows only one thread at a time for synchronized methods.\nHashMap uses fail-fast iterator, whereas Hashtable uses Enumerator and Iterator.\nHashMap is preferred in modern applications, whereas Hashtable is rarely used today."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is the difference between Iterator and Enumeration?",
+    "answer": "Iterator is used with the Collection Framework classes, whereas Enumeration is mainly used with legacy classes like Vector and Hashtable.\nIterator supports both reading and removing elements, whereas Enumeration supports only reading elements.\nIterator is more modern and widely used, whereas Enumeration is an older legacy interface.\nIterator has methods like hasNext() and next(), whereas Enumeration has methods like hasMoreElements() and nextElement().\nIterator is fail-fast, whereas Enumeration is not fail-fast.\nIterator works with all collection classes, whereas Enumeration works mainly with legacy collection classes."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is the difference between Comparable and Comparator?",
+    "answer": "Comparable is an interface used for natural sorting, whereas Comparator is an interface used for custom sorting.\nComparable is present in the java.lang package, whereas Comparator is present in the java.util package.\nComparable provides the compareTo() method, whereas Comparator provides the compare() method.\nIn Comparable, sorting logic is written inside the class itself, whereas in Comparator, sorting logic is written in a separate class.\nComparable supports only one type of sorting sequence, whereas Comparator supports multiple sorting sequences.\nComparable modifies the original class, whereas Comparator does not require modifying the original class.."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is the difference between Set and Map?",
+    "answer": "Set is used to store only unique elements, whereas Map is used to store data in key-value pairs.\nSet contains only values, whereas Map contains both keys and values.\nIn Set, duplicate elements are not allowed, whereas in Map, duplicate keys are not allowed but duplicate values are allowed.\nSet is a child interface of the Collection interface, whereas Map is not a child interface of the Collection interface.\nSet implementations include HashSet, LinkedHashSet, and TreeSet, whereas Map implementations include HashMap, LinkedHashMap, and TreeMap.\nSet is mainly used when only unique data is needed, whereas Map is used when data needs to be stored and retrieved using keys.."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Explain the FailFast iterator and FailSafe iterator along with examples for each.",
+    "answer": "1. Fail-Fast Iterator : A Fail-Fast iterator throws ConcurrentModificationException if the collection is modified while iterating. It immediately stops iteration when structural modification is detected. Most collection classes like: ArrayList, HashMap, HashSet\nHow It Works : Fail-Fast iterators use an internal variable called modCount. If the collection is modified after iterator creation, the iterator detects the change and throws an exception.\n2. Fail-Safe Iterator : A Fail-Safe iterator does not throw an exception if the collection is modified during iteration. It works on a copy of the collection instead of the original collection. Classes like: ConcurrentHashMap, CopyOnWriteArrayList, use Fail-Safe iterators."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "What is Exception Handling & How many types of exceptions can occur in a Java program?",
+    "answer": "An Exception is an Event that interrupts the normal flow of the program and requires special processing. During the execution of a program, errors and unplanned occurrences can be dealt with by using the Java Exception Handling mechanism. Below are some reasons why Exceptions occur in Java:\nDevice failure, Loss of Network Connection, Code Errors, Opening an Unavailable file, Invalid User Input, Physical Limitations (out of disk memory)\nTypes-of-Exception-in-Java-660 : There are generally two types of exceptions in Java:\nBuilt-in Exceptions: Built-in exceptions in Java are provided by the Java Libraries. These exceptions can be further divided into two subcategories i.e., checked and unchecked Exceptions. Below are some of the built-in exceptions in Java:\nArrayIndexOutOfBoundsExceptions, ClassNotFoundException, FileNotFoundException, IOException, NullPointerException, ArithmeticException, InterruptedException, RuntimeException\nUser-Defined Exceptions: User-defined exceptions are defined by the programmers themselves to handle some specific situations or errors which are not covered by built-in exceptions. To define user-defined exceptions a new class that extends the appropriate exception class must be defined. User-defined Exceptions in Java when built-in exceptions don’t cover specific cases."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "Difference between an Error and an Exception.",
+    "answer": "Recover from exceptions by either using a try-catch block or throwing exceptions back to the caller. Errors are all unchecked types in Java.\nIt includes both checked as well as unchecked types that occur. Errors are mostly caused by the environment in which the program is running.\nThe program is mostly responsible for causing exceptions. Errors occur at runtime (e.g., OutOfMemoryError, StackOverflowError). Compile-time syntax mistakes are not Errors\nAll exceptions occur at runtime but checked exceptions are known to the compiler while unchecked are not. They are defined in java.lang.Error package."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "Explain the hierarchy of Java Exception classes.",
+    "answer": "All exception and error types in Java are subclasses of the class throwable, which is the base class of the hierarchy. This class is then used for exceptional conditions that user programs should catch. NullPointerException is an example of such an exception. Another branch, error is used by the Java run-time system to indicate errors having to do with the JRE. StackOverflowError is an example of one of such error."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "Explain Runtime Exceptions.",
+    "answer": "Runtime Exceptions are exceptions that occur during the execution of a code, as opposed to compile-time exceptions that occur during compilation. Runtime exceptions are unchecked exceptions, as they aren't accounted for by the JVM.\nExamples of runtime exceptions in Java include:\nNullPointerException: This occurs when an application attempts to use a null object reference.\nArrayIndexOutOfBoundsException: This occurs when an application attempts to access an array index that is out of bounds.\nArithmeticException: This occurs when an application attempts to divide by zero.\nIllegalArgumentException: This occurs when a method is passed on an illegal or inappropriate argument.\nUnlike checked exceptions, runtime exceptions do not require a declaration in the throws clause or capture in a try-catch block. However, handling runtime exceptions is advisable in order to provide meaningful error messages and prevent a system crash. Because runtime exceptions provide more specific information about the problem than checked exceptions, they enable developers to detect and correct programming errors more easily and quickly."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "What is NullPointerException?",
+    "answer": "It is a runtime exception thrown when a program tries to use an object reference that is null. It usually indicates that no value has been assigned to a reference variable."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "When is the ArrayStoreException thrown?",
+    "answer": "ArrayStoreException is thrown when an attempt is made to store the wrong type of object in an array of objects."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "What is the difference between Checked Exception and Unchecked Exception?",
+    "answer": "Checked Exception: Checked at compile time. The method must handle them using try-catch or declare them with throws. Represent conditions that are outside the program’s control (like I/O failures).\nExamples: IOException, SQLException, InterruptedException.\nUnchecked Exception: Not checked at compile time, occur during runtime. Usually caused by programming errors such as invalid arguments, logic mistakes, or improper use of APIs.\nExamples: NullPointerException, ArrayIndexOutOfBoundsException, ArithmeticException."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "What is the base class for Error and Exception?",
+    "answer": "Both Error and Exception classes inherit from the common parent class java.lang.Throwable.\nError: Represents serious problems that occur in the JVM and are usually not recoverable (e.g., OutOfMemoryError, StackOverflowError).\nException: Represents conditions that a program might want to catch and handle to maintain normal flow (e.g., IOException, NullPointerException)."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "Is it necessary that each try block must be followed by a catch block?",
+    "answer": "No, It is not necessary to use catch block after try block in Java as we can create another combination with finally block. Finally is the block which runs despite the fact that the exception is thrown or not."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "What is exception propagation?",
+    "answer": "Exception propagation is a process in which the exception is dropped from to the top to the bottom of the stack. If not caught once, the exception again drops down to the previous method, and so on until it gets caught or until it reaches the very bottom of the call stack."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "What will happen if you put System.exit(0) on the try or catch block? Will finally block execute?",
+    "answer": "System.exit(int) has the capability to throw SecurityException. So, if in case of security, the exception is thrown then finally block will be executed otherwise JVM will be closed while calling System. exit(0) because of which finally block will not be executed."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What do you understand by Object Cloning and how do you achieve it in Java?",
+    "answer": "It is the process of creating an exact copy of any object. In order to support this, a java class has to implement the Cloneable interface of java.lang package and override the clone() method provided by the Object class the syntax of which is:\nProtected Object clone() throws CloneNotSupportedException{ return (Object)super.clone();}In case the Cloneable interface is not implemented and just the method is overridden, it results in CloneNotSupportedException in Java."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "How do exceptions affect the program if it doesn't handle them?",
+    "answer": "Exceptions are responsible for abruptly terminating the running of the program while executing and the code written after the exception occurs is not executed."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "What purpose do the keywords final, finally, and finalize fulfill?",
+    "answer": "final: final is a keyword is used with the variable, method, or class so that they can't be overridden.\nfinally: finally is a block of code used with \"try-catch\" in exception handling. Code written in finally block runs despite the fact exception is thrown or not. Try block Always runs even without exceptions\nfinalize: It is a method that is called just before deleting/destructing the objects which are eligible for Garbage collection to perform clean-up activity."
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "What is multitasking?",
+    "answer": "Multitasking in Java refers to a program's capacity to carry out several tasks at once. Threads, which are quick operations contained within a single program, can do this. Executing numerous things at once is known as multitasking."
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "What do you mean by a Multithreaded program?",
+    "answer": "Multithreaded programs in Java contain threads that run concurrently instead of running sequentially. A computer can use its resources more efficiently by combining multiple tasks at once. Any program with multithreading allows more than one user to simultaneously use the program without running multiple copies. A multithreaded program is designed to run multiple processes at the same time which can improve the performance of a program and allows the program to utilize multiple processors and improves the overall throughput."
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "What are the advantages of multithreading?",
+    "answer": "Responsiveness: User Responsiveness increases because multithreading interactive application allows running code even when the section is blocked or executes a lengthy process.\nResource Sharing: The process can perform message passing and shared memory because of multithreading.\nEconomy: We are able to share memory because of which the processes are economical.\nScalability: Multithreading on multiple CPU machines increases parallelism.\nBetter Communication: Thread synchronization functions improves inter-process communication.\nUtilization of multiprocessor architecture\nMinimized system resource use"
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "What are the two ways in which Thread can be created?",
+    "answer": "Multithreading is a Java feature that allows concurrent execution of two or more parts of a program for maximum utilization of the CPU. In general, threads are small, lightweight processes with separate paths of execution. These threads use shared memory, but they act independently, thus if any one thread fails it does not affect the other threads. There are two ways to create a thread:\nBy extending the Thread class: We create a class that extends the java.lang.Thread class. This class overrides the run() method available in the Thread class. A thread begins its life inside run() method.\nBy implementing the Runnable interface, We create a new class that implements java.lang.Runnable interface and override run() method. Then we instantiate a Thread object and call the start() method on this object."
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "What is a thread?",
+    "answer": "Threads in Java are subprocess with lightweight with the smallest unit of processes and also has separate paths of execution. These threads use shared memory but they act independently hence if there is an exception in threads that do not affect the working of other threads despite them sharing the same memory. A thread has its own program counter, execution stack, and local variables, but it shares the same memory space with other threads in the same process. Java provides built-in support for multithreading through the Runnable interface and the Thread class."
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "Differentiate between process and thread?",
+    "answer": "A process and a thread are both units of execution in a computer system, but they are different in several ways:\nA process is a program in execution. A thread is a single sequence of instructions within a process.\nThe process takes more time to terminate. The thread takes less time to terminate.\nThe process takes more time for context switching. The thread takes less time for context switching.\nThe process is less efficient in terms of communication. Thread is more efficient in terms of communication.\nThe process is isolated. Threads share memory.\nThe process has its own Process Control Block, Stack, and Address Space.                    Thread has Parents’ PCB, its own Thread Control Block, and Stack and common Address space.\nThe process does not share data with each other. Threads share data with each other."
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "Describe the life cycle of the thread?",
+    "answer": "A thread in Java at any point in time exists in any one of the following states. A thread lies only in one of the shown states at any instant:\nNew: The thread has been created but has not yet started.\nRunnable: The thread is running, executing its task, or is ready to run if there are no other higher-priority threads.\nBlocked: The thread is temporarily suspended, waiting for a resource or an event.\nWaiting: The thread is waiting for another thread to perform a task or for a specified amount of time to elapse.\nTerminated: The thread has completed its task or been terminated by another thread."
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "Explain suspend() method under the Thread class.",
+    "answer": "The suspend() method pauses a thread’s execution and keeps it blocked until resume() is called. This method is deprecated because it can cause deadlocks. Modern Java recommends using wait()/notify() or java.util.concurrent utilities instead."
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "Explain the main thread under Thread class execution.",
+    "answer": "Java provides built-in support for multithreaded programming. The main thread is considered the parent thread of all the other threads that are created during the program execution. The main thread is automatically created when the program starts running. This thread executes the main method of the program. It is responsible for executing the main logic of the Java program as well as handling the user input operations. The main thread serves as the base thread from which all other child threads are spawned."
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "What is a daemon thread?",
+    "answer": "A daemon thread in Java is a low-priority thread that is used to perform background operations or tasks which are used to perform continuously. such as Garbage collection, Signal dispatches, Action listeners, etc. Daemon threads in Java have lower priority than user threads, which means they can only execute when no user threads are running. Daemon threads in Java are useful features that are required for background tasks that do not require explicit shutdown or finalization. It allows more efficient use of system resource and are used to simplify resources and can simplify long-running tasks."
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "What are the ways in which a thread can enter the waiting state?",
+    "answer": "Thread is a lightweight process that runs concurrently with the other thread inside a single process. Each thread can execute a different task and share the resources within a single process. Thread in Java can enter the waiting state in many different ways:\nSleep() method Call: The sleep () method is used to pause the execution of the thread for a specific amount of time. While the thread is paused it goes into the waiting state.\nWait() method: This method is used to wait a thread until the other thread signals it to wake up. Thread goes into the waiting state until it receives a notification from another thread.\nJoin() method: Join() method can be used to wait for thread to finish the execution. Calling thread goes into the waiting state until the target thread is completed.\nWaiting for I/O operations: If the thread is waiting for Input/Output operation to complete, it goes into the waiting state until the operation is finished.\nSynchronization Issues: If there are any synchronization issues in a multi-threaded application, threads may go into the waiting state until the synchronization issues are resolved."
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "How does multi-threading take place on a computer with a single CPU?",
+    "answer": "On a single CPU, multi-threading works through time-slicing, where the CPU rapidly switches between threads. This creates the illusion of parallel execution. The OS schedules and allocates time slices to each thread. Java ensures correctness using synchronization and locking to avoid race conditions."
+  },
+  {
+    "topic": "Java - Multithreading & Concurrency",
+    "question": "What are the different types of Thread Priorities in Java? And what is the default priority of a thread assigned by JVM?",
+    "answer": "Priorities in threads is a concept where every thread is having a priority which in layman’s language one can say every object is having priority here which is represented by numbers ranging from 1 to 10. There are different types of thread properties in Java mentioned below: MIN_PRIORITY, MAX_PRIORITY, NORM_PRIORITY  By default, the thread is assigned NORM_PRIORITY."
+  },
+  {
+    "topic": "Java - Garbage Collection & Memory",
+    "question": "Why Garbage Collection is necessary in Java?",
+    "answer": "For Java, Garbage collection is necessary to avoid memory leaks which can cause the program to crash and become unstable. There is no way to avoid garbage collection in Java. Unlike C++, Garbage collection in Java helps programmers to focus on the development of the application instead of managing memory resources and worrying about memory leakage. Java Virtual Machine (JVM) automatically manages the memory periodically by running a garbage collector which frees up the unused memory in the application. Garbage collection makes Java memory efficient because it removes unreferenced objects from the heap memory."
+  },
+  {
+    "topic": "Java - Garbage Collection & Memory",
+    "question": "What is the drawback of Garbage Collection?",
+    "answer": "The main drawback to Garbage collection is that it can cause pauses in an application's execution as it works to clear the memory which slows down the performance of the application.\nThe Process of Garbage collection is non-deterministic which makes it difficult to predict when garbage collection occurs which causes unpredictable behavior in applications. For Example, if we write any program then it is hard for programmers to decide if the issue is caused by garbage collection or by any other factors in the program.\nGarbage collection can also increase memory usage if the program creates and discards a lot of short-lived objects."
+  },
+  {
+    "topic": "Java - Garbage Collection & Memory",
+    "question": "Explain the difference between a minor, major, and full garbage collection.",
+    "answer": "The Java Virtual Machine (JVM) removes objects that are no longer in use using a garbage collector which periodically checks and removes these objects. There are different types of garbage collection in the JVM, each with different characteristics and performance implications. The main types of garbage collection are:\nMinor garbage collection: Also known as young generation garbage collection, this type of garbage collection is used to collect and reclaim memory that is used by short-lived objects (objects that are quickly created and discarded).\nMajor garbage collection: Also known as old-generation garbage collection, this type of garbage collection is used to collect and reclaim memory that is used by long-lived objects (objects that survive multiple minor garbage collections and are promoted to the old generation).\nFull garbage collection: During full garbage collection, memories from all generations are collected and reclaimed, including memories of young and old. A full garbage collection normally takes longer to complete than a minor or major garbage collection which causes that app to pause temporarily."
+  },
+  {
+    "topic": "Java - Garbage Collection & Memory",
+    "question": "How will you identify major and minor garbage collections in Java?",
+    "answer": "Major garbage collection works on the survivor space and Minor garbage collection works on the Eden space to perform a mark-and-sweep routine. And we can identify both of them based on the output where the minor collection prints \"GC\", whereas the major collection prints \"Full GC\" for the case where the garbage collection logging is enabled with \"-XX:PrintGCDetails\" or \"verbose:gc\"."
+  },
+  {
+    "topic": "Java - Garbage Collection & Memory",
+    "question": "What is a memory leak, and how does it affect garbage collection?",
+    "answer": "In Java, memory leaks occur when objects are no longer needed but still hold valid references, preventing garbage collection. Common causes include not closing resources, keeping unused references, or creating too many objects. These unused but referenced objects waste memory, slow down performance, and may lead to system failure. Proper resource and reference management is essential to avoid leaks."
+  },
+  {
+    "topic": "Java - JDBC & Regex",
+    "question": "Name some classes present in java.util.regex package.",
+    "answer": "Regular Expressions or Regex in Java is an API used for searching and manipulating of strings in Java. It creates String patterns that can extract the data needed from the strings or can generalize a pattern. There are 3 Classes present in java.util.regex mentioned below:\nPattern Class: Can define patterns\nMatcher Class: Can perform match operations on text using patterns\nPatternSyntaxException Class: Can indicate a syntax error in a regular expression pattern. Also, apart from the 3 classes package consists of a single interface MatchResult Interface which can be used for representing the result of a match operation."
+  },
+  {
+    "topic": "Java - JDBC & Regex",
+    "question": "Write a regular expression to validate a password.",
+    "answer": "A password must start with an alphabet and followed by alphanumeric characters; Its length must be in between 8 to 20.\n^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])[A-Za-z][A-Za-z0-9@#$%^&+=]{7,19}$\nExplanation:\n^ used for starting character of the string.\n(?=.*[0-9]) used for a digit must occur at least once.\n(?=.*[a-z]) used for a lowercase alphabet must occur at least once.\n(?=.*[A-Z]) used for an upper case alphabet that must occur at least once in the substring.\n(?=.*[@#$%^&-+=()] used for a special character that must occur at least once.\n(?=\\S+$) white spaces don’t allow in the entire string.\n.{8, 20} used for at least 8 characters and at most 20 characters.\n$ used for the end of the string."
+  },
+  {
+    "topic": "Java - JDBC & Regex",
+    "question": "What is JDBC?",
+    "answer": "JDBC standard API is used to link Java applications and relational databases. It provides a collection of classes and interfaces that let programmers to use the Java programming language to communicate with the database. The classes and interface of JDBC allow the application to send requests which are made by users to the specified database. There are generally four components of JDBC by which it interacts with the database:\nJDBC API, JDBC Driver manager, JDBC Test Suite, JDBC-ODBC Bridge Drivers, JDBC-768"
+  },
+  {
+    "topic": "Java - JDBC & Regex",
+    "question": "What is JDBC Driver?",
+    "answer": "JDBC Driver is a software component that is used to enable a Java application to interact with the database. JDBC provides the implementation of the JDBC API for a specific database management system, which allows it to connect the database, execute SQL statements and retrieve data. There are four types of JDBC drivers:\nJDBC-ODBC Bridge driver, Native-API driver, Network Protocol driver, Thin driver, JDBC-Driver-660"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What are the steps to connect to the database in Java?",
+    "answer": "There are certain steps to connect the database and Java Program as mentioned below:\nImport the Packages - Load the drivers using the forName() method - Register the drivers using DriverManager - Establish a connection using the Connection class object - Create a statement - Execute the query - Close the connections"
+  },
+  {
+    "topic": "Java - JDBC & Regex",
+    "question": "What are the JDBC API components?",
+    "answer": "JDBC API components provide various methods and interfaces for easy communication with the databases also it provides packages like java Se and java EE which provides the capability of write once run anywhere (WORA)."
+  },
+  {
+    "topic": "Java - JDBC & Regex",
+    "question": "What is JDBC Connection interface?",
+    "answer": "Java database connectivity interface (JDBC) is a software component that allows Java applications to interact with databases. To enhance the connection, JDBC requires drivers for each database."
+  },
+  {
+    "topic": "Java - JDBC & Regex",
+    "question": "What does the JDBC ResultSet interface?",
+    "answer": "JDBC ResultSet interface is used to store the data from the database and use it in our Java Program. We can also use ResultSet to update the data using updateXXX() methods. ResultSet object points the cursor before the first row of the result data. Using the next() method, we can iterate through the ResultSet."
+  },
+  {
+    "topic": "Java - JDBC & Regex",
+    "question": "What is the JDBC Rowset?",
+    "answer": "A JDBC RowSet provides a way to store the data in tabular form. RowSet is an interface in java that can be used within the java.sql package. The connection between the RowSet object and the data source is maintained throughout its life cycle. RowSets are classified into five categories based on implementation mentioned below:\nJdbcRowSet, CachedRowSet, WebRowSet, FilteredRowSet, JoinRowSet"
+  },
+  {
+    "topic": "Java - JDBC & Regex",
+    "question": "What is the role of the JDBC DriverManager class?",
+    "answer": "JDBC DriverManager class acts as an interface for users and Drivers. It is used in many ways as mentioned below:\nIt is used to create a connection between a Java application and the database.\nHelps to keep track of the drivers that are available.\nIt can help to establish a connection between a database and the appropriate drivers.\nIt contains all the methods that can register and deregister the database driver classes.\nDriverManager.registerDriver() method can maintain the list of Driver classes that have registered themselves."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What are the default values assigned to variables and instances in java?",
+    "answer": "There are no default values assigned to the variables in java. We need to initialize the value before using it. Otherwise, it will throw a compilation error of (Variable might not be initialized).\nBut for instance, if we create the object, then the default value will be initialized by the default constructor depending on the data type.\nIf it is a reference, then it will be assigned to null.\nIf it is numeric, then it will assign to 0.\nIf it is a boolean, then it will be assigned to false. Etc."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What do you mean by data encapsulation?",
+    "answer": "Data Encapsulation is an Object-Oriented Programming concept of hiding the data attributes and their behaviours in a single unit. It helps developers to follow modularity while developing software by ensuring that each object is independent of other objects by having its own methods, attributes, and functionalities. It is used for the security of the private properties of an object and hence serves the purpose of data hiding."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Tell us something about JIT Compiler.",
+    "answer": "JIT stands for Just-In-Time and it is used for improving the performance during run time. It does the task of compiling parts of byte code having similar functionality at the same time thereby reducing the amount of compilation time for the code to run.\nThe compiler is nothing but a translator of source code to machine-executable code. But what is special about the JIT compiler? Let us see how it works:\nFirst, the Java source code (.java) conversion to byte code (.class) occurs with the help of the javac compiler.\nThen, the .class files are loaded at run time by JVM and with the help of an interpreter, these are converted to machine understandable code.\nJIT compiler is a part of JVM. When the JIT compiler is enabled, the JVM analyzes the method calls in the .class files and compiles them to get more efficient and native code. It also ensures that the prioritized method calls are optimized.\nOnce the above step is done, the JVM executes the optimized code directly instead of interpreting the code again. This increases the performance and speed of the execution."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Briefly explain the concept of constructor overloading",
+    "answer": "Constructor overloading is the process of creating multiple constructors in the class consisting of the same name with a difference in the constructor parameters. Depending upon the number of parameters and their corresponding types, distinguishing of the different types of constructors is done by the compiler."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Define Copy constructor in java.",
+    "answer": "Copy Constructor is the constructor used when we want to initialize the value to the new object from the old object of the same class."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Comment on method overloading and overriding by citing relevant examples.",
+    "answer": "In Java, method overloading is made possible by introducing different methods in the same class consisting of the same name. Still, all the functions differ in the number or type of parameters. It takes place inside a class and enhances program readability.\nThe only difference in the return type of the method does not promote method overloading. The following example will furnish you with a clear picture of it.\nMethod overriding is the concept in which two methods having the same method signature are present in two different classes in which an inheritance relationship is present. A particular method implementation (already present in the base class) is possible for the derived class by using method overriding."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Explain the use of final keyword in variable, method and class.",
+    "answer": "In Java, the final keyword is used as defining something as constant /final and represents the non-access modifier.\nfinal variable: When a variable is declared as final in Java, the value can’t be modified once it has been assigned. If any value has not been assigned to that variable, then it can be assigned only by the constructor of the class.\nfinal method: A method declared as final cannot be overridden by its children's classes. A constructor cannot be marked as final because whenever a class is inherited, the constructors are not inherited. Hence, marking it final doesn't make sense. Java throws compilation error saying - modifier final not allowed here\nfinal class: No classes can be inherited from the class declared as final. But that final class can extend other classes for its usage."
+  },
+  {
+    "topic": "Java - Exception Handling",
+    "question": "Do final, finally and finalize keywords have the same function?",
+    "answer": "All three keywords have their own utility while programming.\nFinal: If any restriction is required for classes, variables, or methods, the final keyword comes in handy. Inheritance of a final class and overriding of a final method is restricted by the use of the final keyword. The variable value becomes fixed after incorporating the final keyword. Example:\nFinally: It is the block present in a program where all the codes written inside it get executed irrespective of handling of exceptions. Example:\nFinalize: Prior to the garbage collection of an object, the finalize method is called so that the clean-up activity is implemented.\nIs it possible that the ‘finally’ block will not be executed? If yes then list the case.\nYes. It is possible that the ‘finally’ block will not be executed. The cases are-\nSuppose we use System.exit() in the above statement. If there are fatal errors like Stack overflow, Memory access error, etc."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "When can you use super keyword?",
+    "answer": "The super keyword is used to access hidden fields and overridden methods or attributes of the parent class.\nFollowing are the cases when this keyword can be used:\nAccessing data members of parent class when the member names of the class and its child subclasses are same.\nTo call the default and parameterized constructor of the parent class inside the child class.\nAccessing the parent class methods when the child classes have overridden them.\nThe following example demonstrates all 3 cases when a super keyword is used."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Why is the main method static in Java?",
+    "answer": "The main method is always static because static members are those methods that belong to the classes, not to an individual object. So if the main method will not be static then for every object, It is available. And that is not acceptable by JVM. JVM calls the main method based on the class name itself. Not by creating the object.\nBecause there must be only 1 main method in the java program as the execution starts from the main method. So for this reason the main method is static."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Can the static methods be overridden?",
+    "answer": "No! Declaration of static methods having the same signature can be done in the subclass but run time polymorphism can not take place in such cases.\nOverriding or dynamic polymorphism occurs during the runtime, but the static methods are loaded and looked up at the compile time statically. Hence, these methods cant be overridden."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Difference between static methods, static variables, and static classes in java.",
+    "answer": "Static Methods and Static variables are those methods and variables that belong to the class of the java program, not to the object of the class. This gets memory where the class is loaded. And these can directly be called with the help of class names.\nFor example - We have used mathematical functions in the java program like - max(), min(), sqrt(), pow(), etc. And if we notice that, then we will find that we call it directly with the class name. Like - Math.max(), Math.min(), etc. So that is a static method.  And Similarly static variables we have used like (length) for the array to get the length. So that is the static method.\nStatic classes - A class in the java program cannot be static except if it is the inner class. If it is an inner static class, then it exactly works like other static members of the class."
+  },
+  {
+    "topic": "Java - Garbage Collection & Memory",
+    "question": "What is the main objective of garbage collection?",
+    "answer": "The main objective of this process is to free up the memory space occupied by the unnecessary and unreachable objects during the Java program execution by deleting those unreachable objects.\nThis ensures that the memory resource is used efficiently, but it provides no guarantee that there would be sufficient memory for the program execution."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is a ClassLoader?",
+    "answer": "Java Classloader is the program that belongs to JRE (Java Runtime Environment). The task of ClassLoader is to load the required classes and interfaces to the JVM when required.\nExample- To get input from the console, we require the scanner class. And the Scanner class is loaded by the ClassLoader."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What are shallow copy and deep copy in java?",
+    "answer": "To copy the object's data, we have several methods like deep copy and shallow copy.\nShallow copy - The shallow copy only creates a new reference and points to the same object. Example - For Shallow copy, we can do this by -\nRectangle obj2 = obj1;\nNow by doing this what will happen is the new reference is created with the name obj2 and that will point to the same memory location.\nDeep Copy - In a deep copy, we create a new object and copy the old object value to the new object. Example –"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "What is a singleton class in Java? And How to implement a singleton class?",
+    "answer": "Singleton classes are those classes, whose objects are created only once. And with only that object the class members can be accessed.\nUnderstand this with the help of an example-: Consider the water jug in the office and if every employee wants that water then they will not create a new water jug for drinking water. They will use the existing one with their own reference as a glass. So programmatically it should be implemented as –"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "How would you differentiate between a String, StringBuffer, and a StringBuilder?",
+    "answer": "Storage area: In string, the String pool serves as the storage area. For StringBuilder and StringBuffer, heap memory is the storage area.\nMutability: A String is immutable, whereas both the StringBuilder and StringBuffer are mutable.\nEfficiency: It is quite slow to work with a String. However, StringBuilder is the fastest in performing operations. The speed of a StringBuffer is more than a String and less than a StringBuilder. (For example appending a character is fastest in StringBuilder and very slow in String because a new memory is required for the new String with appended character.)\nThread-safe: In the case of a threaded environment, StringBuilder and StringBuffer are used whereas a String is not used. However, StringBuilder is suitable for an environment with a single thread, and a StringBuffer is suitable for multiple threads."
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "Using relevant properties highlight the differences between interfaces and abstract classes.",
+    "answer": "Availability of methods: Only abstract methods are available in interfaces, whereas non-abstract methods can be present along with abstract methods in abstract classes.\nVariable types: Static and final variables can only be declared in the case of interfaces, whereas abstract classes can also have non-static and non-final variables.\nInheritance: Multiple inheritances are facilitated by interfaces, whereas abstract classes do not promote multiple inheritances.\nData member accessibility: By default, the class data members of interfaces are of the public- type. Conversely, the class members for an abstract class can be protected or private also.\nImplementation: With the help of an abstract class, the implementation of an interface is easily possible. However, the converse is not true;"
+  },
+  {
+    "topic": "Java - Collections & Generics",
+    "question": "In Java, static as well as private method overriding is possible. Comment on the statement.",
+    "answer": "The statement in the context is completely False. The static methods have no relevance with the objects, and these methods are of the class level. In the case of a child class, a static method with a method signature exactly like that of the parent class can exist without even throwing any compilation error.\nThe phenomenon mentioned here is popularly known as method hiding, and overriding is certainly not possible. Private method overriding is unimaginable because the visibility of the private method is restricted to the parent class only. As a result, only hiding can be facilitated and not overriding."
+  }
+]

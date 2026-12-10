@@ -1,0 +1,35 @@
+# --- SECRETS & CREDENTIALS (CRITICAL) ---
+.env
+.env.*
+.streamlit/secrets.toml
+*secrets.toml
+*.pem
+*.key
+
+# --- VIRTUAL ENVIRONMENTS ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- PYTHON BYTECODE & CACHE ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+
+# --- IDE & EDITOR FOLDERS ---
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- STREAMLIT & LOGS ---
+*.log
+.streamlit/config.toml
+
+# --- WINDOWS OS FILES ---
+Thumbs.db
+Desktop.ini

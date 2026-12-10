@@ -1,0 +1,177 @@
+[
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Tell me about yourself : QA software testing Experienced",
+    "answer": "Good morning and Thank you for giving me this opportunity.\nMy name is Tushar Potdar, and I'm from Kolhapur, Maharashtra. I have 2+ years of experience as a software test engineer with both manual and automation testing,\nNow I am currently working at Newgen Technomate LLP, where my responsibilities include analyzing business requirements specification, understanding and preparing detailed test scenarios, writing and executing test cases and automation scripts, logging, tracking and reporting defects and participating in Agile ceremonies like daily stand-ups and sprint planning. maintaining test coverage and ensuring the product meets quality standards.\nI have a good understanding of SDLC, STLC, Agile methodology, and different types of testing such as functional, regression, smoke, and system testing . I am also familiar with tools like Jira for defect tracking. I enjoy collaborating with developers, BA’s, and the product team to resolve issues and ensure proper test coverage.\nIn automation testing, I have hands-on experience with Selenium Webdriver, Java, TestNG, Playwright, python, JavaScript, TypeScript and cucumber. I also have experience in API testing using Postman and database testing using SQL.\nApart from this, I hold a master’s degree completed in 2022 from the University of Mumbai, along with an advanced certification in Software Testing, where I strengthened my foundational QA knowledge.\nI am confident in my ability and believe this opportunity help me to utilize and advance my testing skills, take on new challenges, contribute effectively to team and continue growing professionally.\nThat’s all about me. Thank you!"
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Why do you want to join our company?",
+    "answer": "I believe this role matches my skills and career goals this company will provide me with right opportunity to enhance my technical and testing skills, contribute to software quality, grow professionally and build a long term career while being part of innovation and continuous improvement. That's why I am interested in joining your organization.\nI am looking for an opportunity to work with an experienced professionals in a positive work environment where I can take more responsibilities, learn new technologies, gaining exposure to different business domains and project requirements, understand business processes."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "What are your strengths?",
+    "answer": "My strengths are that I am honest, responsible, disciplined person. I am always willing to learn new skills, tools, technologies, and processes, and I try to continuously improve myself. I take responsibility for my work and try to complete my tasks within given timelines while maintaining quality.\nI am also detail-oriented and analytical, which helps me understand requirements clearly, identify defects and perform testing effectively. I can communicate well with team members, which helps in better collaboration and faster defect resolution."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "What are your weaknesses?",
+    "answer": "One of my weaknesses is that sometimes I spend extra time analyzing details, understanding it’s root cause because I want the work to be accurate, high quality and error free. Earlier, this affected my speed, but now I am improving my time management with prioritized task and balance accuracy, quality with deadlines.\nAnother weakness is that when I work on a new domain or unfamiliar business flow, I sometimes try to understand everything on my own before asking questions. However, I have realized that clear communication is important, so now I try to discuss my doubts earlier to avoid confusion and work more effectively with the team."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Why should we hire you?",
+    "answer": "I have strong knowledge of software testing fundamentals and activities including manual testing, automation testing and API testing, database testing, SDLC, and STLC concepts along with practical experience in identifying defects and ensuring software quality through real-time scenarios.\nI am responsible, detail-oriented, ready to learn and I can adapt new environments, tools, technologies, business domains and processes quickly, and start contributing to the team from day one.\nI’m committed to Continuous learning and improvement, and I believe my testing knowledge, practical real world experience, problem-solving skills, and willingness to grow will help me contribute to the team and the organization and deliver quality software products."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Describe a challenging situation you faced in testing.",
+    "answer": "One challenging situation I faced during testing was when I found a defect that was occurring randomly and was difficult to reproduce. It was happening only under certain conditions, and the developers couldn’t reproduce it initially.\nTo find the exact cause, I tested the issue multiple times using different test data, browsers, and user flows while checking logs, screenshots, and application behavior to identify a pattern. Once I understood the conditions under which the issue occurred, I documented the findings with clear steps and supporting evidence and shared with developers.\nWe worked together to fix the issue, and after the fix, I performed retesting and regression testing to make sure the issue was resolved and other functionality was not affected. This experience improved my troubleshooting, communication, and problem-solving skills."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "How do you handle pressure?",
+    "answer": "When I’m under pressure, I stay calm and focus on priorities instead of trying to complete everything at once. First I check/analyze which tasks are most critical/high-priority, especially areas that could affect software quality.\nThen I plan and break the work into smaller tasks and complete them one by one. Along the way, I keep my team updated on my progress, timelines and any blockers challenges clearly.\nBy staying organized, prioritizing work, and communicating clearly helps me handle pressure effectively while delivering quality work on time, even with tight deadlines."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Do you prefer working alone or in a team?",
+    "answer": "I’m comfortable working both independently and in a team, depending on the project requirement. I believe a good balance of independent work and teamwork is important for successful project delivery.\nI can take ownership of my own tasks and complete them independently. At the same time, I enjoy teamwork because good QA depends on close communication and collaboration with developers, BA’s, product owners.\nWorking together helps us share knowledge, resolve issues much faster, improve productivity, and achieve project goals more effectively."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Where do you see yourself in 5 years?",
+    "answer": "In five years, I see myself as a skilled and experienced senior QA professional or QA Lead role with strong expertise in both manual and automation testing. Where I will be working on diverse and challenging projects, design scalable automation frameworks while leading my team and take on more responsibilities."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "How do you manage your work?",
+    "answer": "I manage my work by first understanding the requirements and prioritizing tasks based on deadlines and business impact. I always test the most critical features first so key functionality is validated early.\nNext, I plan and break my work into smaller daily tasks and keep my test cases, test results and bug reports updated to stay organized and easy to track my progress. I maintain proper documentation.\nIf priorities change or an urgent bug comes up, I adjust my plan accordingly and keep my team updated on my progress and any blockers regularly.\nThis keeps me organized and helps me deliver quality of my work."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Answering Why Do You Need This Job? As a Software Test Engineer",
+    "answer": "I'm looking for this role because it's the right next step for my QA career, and I want to take on bigger automation challenges.\nWith my experience, I've built a solid foundation in manual testing and automation using Java, Selenium, and Playwright. Now, I want to work on larger projects where I can take more ownership of test frameworks, expand CI/CD test coverage, and improve release quality.\nYour company's tech stack matches my skills really well, so I'm confident I can contribute from day one while continuing to grow as an automation engineer."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Why are you leaving your current job?",
+    "answer": "My current company has given me a strong foundation in both manual and automation testing. However, I feel I've reached a point where my learning curve has slowed down.\nNow, I'm looking for new challenges where I can work on larger-scale automation frameworks, handle deeper CI/CD integration, and solve more complex testing problems. I want to take more ownership of release quality and continue growing toward a Senior QA role."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "What are your salary expectations?",
+    "answer": "As per current market standards for this role, I’m expecting something in the range of 5 to 6 LPA. However, I'm open and flexible to discussing this further once we go through the interview rounds. Could you share the budgeted range for this position?"
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "How do you prioritize tasks when handling multiple responsibilities?",
+    "answer": "When handling multiple responsibilities, I first understand the priority and impact of each task based on project deadlines and business requirements. I focus on and critical areas first, especially anything that affects core features or upcoming releases.\nI also break larger tasks into smaller activities to complete work in an organized way. If multiple urgent tasks come at the same time, I communicate with my team lead or manager to confirm priorities and avoid confusion. This approach helps me manage my work efficiently while maintaining testing quality and meeting deadlines. I use tools like Jira to track tasks, update progress, and manage priorities effectively."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "How do you handle conflicts in a team?",
+    "answer": "I handle conflicts in a team by staying calm, professional, and focused on finding a solution instead of blaming anyone. I first try to understand the other person’s point of view and listen carefully before responding. I believe clear communication and mutual respect are important for resolving misunderstandings. If there is a technical disagreement, I discuss it based on facts, requirements, and project goals to find the best solution for the team. I also make sure the conflict does not affect teamwork or project progress. My focus is always on maintaining a positive work environment and working together to achieve common goals.\nI facilitated a discussion to understand their perspectives, encouraged compromise, and ensured tasks were distributed based on their strengths. This not only resolved the conflict but also boosted team morale."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "If your team is not meeting its targets, what would you do?",
+    "answer": "If my team is not meeting its targets, I would first try to understand the actual reason behind the delay or issue. I would analyze whether the problem is related to workload, communication gaps, technical challenges, or unclear requirements. After identifying the cause, I would discuss it with the team and work together to find practical solutions.\nAs a Software Test Engineer, I would help by prioritizing critical tasks, improving coordination with developers and team members, and ensuring proper tracking of defects and testing activities. I would also maintain clear communication with the team lead or manager regarding progress and blockers. My focus would be on teamwork, proper planning, and supporting the team to complete the targets efficiently without affecting quality."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Can you describe a situation where you had to take a risk at work?",
+    "answer": "There was a situation where a build was delayed due to repeated testing issues before the release deadline. Since time was limited, I took the responsibility of performing additional testing on critical modules beyond my assigned tasks to help the team complete testing faster. It was a risk because working on multiple modules within a short time increased the chance of missing some issues.\nTo manage this, I followed the test cases carefully, focused on high-priority functionalities, and coordinated closely with the developers for quick clarification and fixes. As a result, we completed the testing on time and successfully supported the release. This experience taught me the importance of taking responsibility, staying focused under pressure, and balancing speed with quality as a Software Test Engineer."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "How would you deal with a team member not contributing effectively?",
+    "answer": "If a team member was not contributing effectively, I would first try to understand the reason behind the situation through a respectful one-on-one conversation. Sometimes the issue may be related to workload, lack of clarity, technical difficulties, or personal challenges. I would listen carefully and try to support them in the best possible way.\nAs a Software Test Engineer, I would help by clarifying tasks, sharing knowledge if needed, and encouraging better communication within the team. I believe setting clear expectations and providing support can improve both confidence and performance. If the issue continued and started affecting project timelines, I would inform the team lead or manager professionally. My focus would always be on maintaining teamwork, productivity, and a positive work environment."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "What motivates you to perform well in your job?",
+    "answer": "I am motivated by the opportunity to learn new things, improve my skills, and contribute to the quality of the product. As a Software Test Engineer, I feel satisfied when I identify important issues before the application reaches users because it helps improve the user experience and product reliability. I also enjoy solving problems, learning new testing tools and technologies, and working as part of a team to achieve project goals.\nDuring my internship, I felt motivated when my testing efforts helped the team identify and fix critical bugs before release. Knowing that my work contributed to delivering a stable and reliable application gave me confidence and encouraged me to perform even better. Continuous learning, teamwork, and contributing to successful project delivery are the main factors that motivate me in my job."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "How would you handle a situation where you are assigned a task with limited resources?",
+    "answer": "If I am assigned a task with limited resources, I would first analyze the situation and understand the available time, tools, and team support. I would then prioritize the most critical testing activities and focus on functionalities that have the highest business impact or risk. As a Software Test Engineer, I would use proper planning and time management to complete the work efficiently without affecting quality.\nI would also communicate clearly with my team lead or manager about any challenges, risks, or limitations so that expectations remain realistic. If needed, I would suggest practical solutions such as focusing on high-priority test cases, reducing repetitive work, or improving coordination with the team. My focus would always be on delivering the best possible results within the given constraints."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "How do you manage deadlines when working on multiple tasks?",
+    "answer": "I manage deadlines by first understanding the priority, complexity, and deadline of each task. I organize my work by focusing on high-priority and critical tasks first while maintaining proper tracking of all assigned activities. As a Software Test Engineer, I divide work into smaller tasks such as test case preparation, test execution, bug reporting, and retesting, which helps me manage time more effectively.\nDuring my internship, I had to handle multiple responsibilities such as testing new features, performing regression testing, and preparing test documentation at the same time. I planned my daily tasks properly, allocated specific time for each activity, and stayed focused on completing one task efficiently before moving to the next. This approach helped me complete all tasks within the deadline while maintaining the quality of testing."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "How do you stay updated with the latest technology trends?",
+    "answer": "I stay updated with the latest technology trends by regularly learning through online courses, technology blogs, YouTube tutorials, and webinars. I also follow updates related to software testing, automation tools, Agile processes, and new testing practices used in the IT industry. I believe continuous learning is very important because technology keeps changing rapidly.\nRecently, I explored topics related to automation testing and modern development practices to improve my technical knowledge. I also learn from practical project work, team discussions, and real-time challenges during testing activities. This habit of continuous learning helps me improve my skills, adapt to new technologies quickly, and perform better as a Software Test Engineer."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Describe a time when you failed and what you learned from it.",
+    "answer": "During my internship, I once missed testing a small validation scenario while testing a web application, and the issue was later identified during review. Although the issue was minor, I understood the importance of following test cases carefully and not rushing work under deadlines. After that, I improved my testing approach by maintaining proper checklists, reviewing requirements more carefully, and performing complete regression testing before marking tasks as completed. This experience taught me the importance of attention to detail, proper planning, and continuous improvement as a Software Test Engineer."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Tell me a bit about your work experience and the kind of projects you've done.",
+    "answer": "I have 2+ years of experience in Software Testing, where I worked on both Manual Testing and Automation Testing. I worked on projects in the E-commerce and Healthcare domains. My responsibilities included test case execution, bug reporting, regression testing, and automation using Selenium WebDriver with Java. I also have experience in Database Testing and API Testing using tools like Postman. Through these projects.\nI worked mainly on an E-commerce project where the application included features like user registration, login, product search, cart management, order placement, and payment flow. I performed functional testing, regression testing, UI validation, and basic API testing for different modules of the application."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "What was your role at your company and what were you working on there?",
+    "answer": "At my company, I worked as a Software Testing Engineer on an E-commerce project. My role involved manual testing, validating application functionality, preparing and executing test cases, reporting defects, and supporting automation testing activities using Selenium WebDriver with Java. I also worked with APIs and basic database validation during testing activities."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "What was your last working day?",
+    "answer": "My last working day was 17 December 2026."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Are you comfortable relocating to Mumbai?",
+    "answer": "Yes, I am comfortable relocating to Mumbai and I do not have any issue with relocation."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Do you have any friends or family in Mumbai?",
+    "answer": "Yes, some of my friends are staying in Mumbai, so relocation will be manageable for me."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Do you currently have any offers in hand?",
+    "answer": "I don't have any offers in hand at the moment, but I am actively participating in the interview process with a few organizations. Some discussions are currently in progress, and I am looking for the right opportunity that aligns with my experience and career goals."
+  },
+  {
+    "topic": "Behavioral Questions (Experienced)",
+    "question": "Why are you looking for a change?",
+    "answer": "I am looking for a change to explore better career growth and work on more advanced and challenging projects across different domains. I want to gain exposure to new technologies, take on greater responsibilities, and further enhance my technical skills. Along with professional growth, I am also looking for financial growth and compensation that aligns with my skills and experience. Overall, I want to take the next step in my career and contribute to a growing organization."
+  },
+  {
+    "topic": "Behavioral Questions (1+ Yr / General)",
+    "question": "Tell me about yourself : QA software testing (1+ Yr Experience)",
+    "answer": "Good morning/good afternoon. First of all, thank you for giving me this opportunity.\nMy name is Tushar Potdar, and I am from Kolhapur, Maharashtra. I have 1+ years of experience in software testing at ____, where I have gained hands-on experience in testing activities and ensuring software quality.\nMy responsibilities include analyzing requirements, creating test scenarios, writing and executing test cases, logging and tracking defects, and participating in Agile ceremonies such as sprint planning and daily stand-ups.\nI have a good understanding of SDLC, STLC, Agile methodology, and different types of testing, including functional, regression, smoke, and system testing. I am also familiar with Jira for defect tracking and collaborate with developers, business analysts, and product teams to resolve issues and ensure proper test coverage.\nI hold a master’s degree from the University of Mumbai, completed in 2022, along with an advanced certification in Software Testing.\nI am looking for an opportunity to take on more responsibilities, learn new technologies, work on real-world projects, and contribute to software quality. I believe this role matches my skills and career goals and will help me grow professionally while building a long-term career.\nThank you!"
+  },
+  {
+    "topic": "Behavioral Questions (1+ Yr / General)",
+    "question": "Why do you want to join our company? (General)",
+    "answer": "I am looking for an opportunity to work with an experienced professionals/team in a positive work environment where I can take more responsibilities, learn new technologies, gaining exposure to different business domains and project requirements, understand business processes and gain hands-on experience with real-world projects.\nI believe this role matches my skills and career goals this company will provide me with right opportunity to enhance my technical and testing skills, contribute to software quality, grow professionally and build a long term career while being part of innovation and continuous improvement. That's why I am interested in joining your organization."
+  },
+  {
+    "topic": "Behavioral Questions (Fresher / Internship)",
+    "question": "Tell me about yourself : QA software testing (Internship / Fresher)",
+    "answer": "Good morning/good afternoon. First of all, thank you for giving me this opportunity.\nMy name is Tushar Potdar, and I'm from Kolhapur, Maharashtra. I have hands-on experience in software testing through my internship, where I worked on real-time testing activities.\nDuring my internship, I was involved in analyzing requirements, creating detailed test scenarios, writing and executing test cases, logging and tracking defects, and participating in Agile ceremonies like sprint planning and daily stand-ups.\nI have a good understanding of SDLC, STLC, Agile methodology, and different types of testing such as functional, regression, smoke, and system testing . I am also familiar with tools like Jira for defect tracking and have knowledge of test case management and reporting. I enjoy collaborating with developers, business analysts, and the product team to resolve issues and ensure proper test coverage.\nI focus on identifying defects/issues early, maintaining test coverage and ensuring the product meets quality standards.\nApart from this, I hold a master’s degree completed in 2022 from the University of Mumbai, along with an advanced certification in Software Testing, where I strengthened my foundational QA knowledge.\nI am confident in my ability and believe this opportunity help me to apply and improve my testing skills to real-time projects, contribute effectively to team and grow professionally.\nThank you!"
+  },
+  {
+    "topic": "Behavioral Questions (Fresher / Internship)",
+    "question": "Tell me about a time when you faced a significant challenge and how you resolved it.",
+    "answer": "During my work, I faced a challenge while testing a web application before its release. During regression testing, I found a critical bug that affected important features of the application. Since the release deadline was very close, I immediately reported the issue with clear test steps, screenshots, and proper details. I coordinated closely with the developers to help them understand and fix the issue quickly. After the fix, I performed retesting and checked related functionalities to ensure everything worked properly. With proper communication and teamwork, we resolved the issue on time and completed the testing successfully. This experience improved my problem-solving skills and ability to work under pressure as a Software Test Engineer."
+  },
+  {
+    "topic": "Behavioral Questions (Fresher / Internship)",
+    "question": "Answering Why Do You Need This Job? As a Software Test Engineer (Fresher)",
+    "answer": "I am looking for this role because it matches my skills, knowledge, and interest in software testing and QA. I am interested in ensuring that applications work properly before they reach users. I enjoy identifying issues, improving application quality, and making sure the software delivers a smooth and reliable user experience.\nAs a fresher, I see this opportunity as a great platform to apply the knowledge I gained during my studies to real-time projects and professional work environments. I am excited to work with experienced team members, learn industry testing processes and modern testing tools, and improve my technical as well as communication skills.\nI want to contribute by identifying bugs, supporting the development team in improving product quality, and helping deliver reliable applications to users. I believe this role will help me grow both technically and professionally while allowing me to add value to the company through my attention to detail, problem-solving skills, teamwork, and willingness to learn. I am looking for a long-term opportunity where I can continuously improve my testing skills and contribute to the success of the organization."
+  }
+]
