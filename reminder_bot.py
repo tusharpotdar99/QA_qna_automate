@@ -13,13 +13,13 @@ CHAT_ID = "6424888235"
 DATA_FILE = "qna_data.json"
 
 # Repetition & Dynamic Delay Settings
-REPEAT_PROBABILITY = 0.4
+REPEAT_PROBABILITY = 0.5
 SHORT_ANSWER_MAX_CHARS = 400
 MEDIUM_ANSWER_MAX_CHARS = 1200
 
-DELAY_SHORT_MINS = 2
-DELAY_MEDIUM_MINS = 7
-DELAY_LONG_MINS = 15
+DELAY_SHORT_MINS = 1
+DELAY_MEDIUM_MINS = 2
+DELAY_LONG_MINS = 5
 
 MAX_TELEGRAM_LEN = 3500
 BASE_URL = f"https://api.telegram.org/bot{BOT_TOKEN}"
@@ -177,27 +177,29 @@ def send_telegram_reminder(item, is_repeat, seen_count, total_count, cycle_num, 
     raw_chunks = split_text_chunks(raw_answer, safe_raw_chunk_size)
     total_parts = len(raw_chunks)
 
+    # send_telegram_reminder
+    # madhe | | spoiler for blur answer
     for idx, chunk in enumerate(raw_chunks, start=1):
         a_esc = escape_markdown_v2(chunk)
         part_footer = footer if idx == total_parts else ""
 
         if total_parts == 1:
             part_label = "💡 *Answer \\(Tap to reveal\\):*\n"
-            msg = f"{header}{part_label}||{a_esc}||{part_footer}"
+            msg = f"{header}{part_label}{a_esc}{part_footer}"
         elif idx == 1:
             part_label = f"💡 *Answer \\(Part 1/{total_parts} \\- Tap to reveal\\):*\n"
-            msg = f"{header}{part_label}||{a_esc}||{part_footer}"
+            msg = f"{header}{part_label}{a_esc}{part_footer}"
         else:
             part_label = f"💡 *Answer \\(Part {idx}/{total_parts} \\- Tap to reveal\\):*\n"
-            msg = f"{part_label}||{a_esc}||{part_footer}"
+            msg = f"{part_label}{a_esc}{part_footer}"
 
         if len(msg) > 4090:
             overflow = len(msg) - 4085
             a_esc = a_esc[:-overflow].rstrip("\\")
             msg = (
-                f"{header}{part_label}||{a_esc}||{part_footer}"
+                f"{header}{part_label}{a_esc}{part_footer}"
                 if idx == 1
-                else f"{part_label}||{a_esc}||{part_footer}"
+                else f"{part_label}{a_esc}{part_footer}"
             )
 
         res = api_post("sendMessage", {
