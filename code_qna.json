@@ -1,0 +1,1707 @@
+[
+  {
+    "Questions": "Java Basics: Reverse a String without using built-in StringBuilder.reverse().",
+    "Answers": "public class ReverseString {\n    public static String reverse(String input) {\n        if (input == null) return null;\n        char[] chars = input.toCharArray();\n        int left = 0, right = chars.length - 1;\n        while (left < right) {\n            char temp = chars[left];\n            chars[left++] = chars[right];\n            chars[right--] = temp;\n        }\n        return new String(chars);\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Check if a String is a Palindrome ignoring case and non-alphanumeric characters.",
+    "Answers": "public class PalindromeCheck {\n    public static boolean isPalindrome(String s) {\n        String clean = s.replaceAll(\"[^a-zA-Z0-9]\", \"\").toLowerCase();\n        int l = 0, r = clean.length() - 1;\n        while (l < r) {\n            if (clean.charAt(l++) != clean.charAt(r--)) return false;\n        }\n        return true;\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Collections: Count frequency of each character in a String using HashMap.",
+    "Answers": "import java.util.*;\n\npublic class CharFrequency {\n    public static Map<Character, Integer> countChars(String str) {\n        Map<Character, Integer> map = new LinkedHashMap<>();\n        for (char c : str.toCharArray()) {\n            map.put(c, map.getOrDefault(c, 0) + 1);\n        }\n        return map;\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Find duplicate elements in an ArrayList using Set.",
+    "Answers": "import java.util.*;\n\npublic class FindDuplicates {\n    public static <T> Set<T> findDuplicates(List<T> list) {\n        Set<T> seen = new HashSet<>();\n        Set<T> duplicates = new LinkedHashSet<>();\n        for (T item : list) {\n            if (!seen.add(item)) {\n                duplicates.add(item);\n            }\n        }\n        return duplicates;\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Arrays: Find the second largest number in an integer array in a single pass.",
+    "Answers": "public class SecondLargest {\n    public static int findSecondLargest(int[] arr) {\n        int first = Integer.MIN_VALUE, second = Integer.MIN_VALUE;\n        for (int num : arr) {\n            if (num > first) {\n                second = first;\n                first = num;\n            } else if (num > second && num != first) {\n                second = num;\n            }\n        }\n        return second;\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Streams (Advanced): Filter even numbers, square them, and collect to a sorted list.",
+    "Answers": "import java.util.*;\nimport java.util.stream.*;\n\npublic class StreamDemo {\n    public static List<Integer> process(List<Integer> nums) {\n        return nums.stream()\n            .filter(n -> n % 2 == 0)\n            .map(n -> n * n)\n            .sorted()\n            .collect(Collectors.toList());\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Exception Handling: Create a custom checked exception for invalid test data.",
+    "Answers": "public class InvalidTestDataException extends Exception {\n    public InvalidTestDataException(String message) {\n        super(message);\n    }\n}\n\n// Usage:\npublic void validateUser(String role) throws InvalidTestDataException {\n    if (role == null || role.isBlank()) {\n        throw new InvalidTestDataException(\"Role cannot be empty\");\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java OOP (Encapsulation): Implement a BankAccount class with private balance and validation.",
+    "Answers": "public class BankAccount {\n    private double balance;\n\n    public BankAccount(double initialBalance) {\n        if (initialBalance >= 0) this.balance = initialBalance;\n    }\n    public void deposit(double amount) {\n        if (amount > 0) balance += amount;\n    }\n    public boolean withdraw(double amount) {\n        if (amount > 0 && amount <= balance) {\n            balance -= amount;\n            return true;\n        }\n        return false;\n    }\n    public double getBalance() { return balance; }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Inheritance & Method Overriding): Create BaseTest and LoginTest demonstrating super() and overriding.",
+    "Answers": "class BaseTest {\n    protected String browser;\n    public BaseTest(String browser) { this.browser = browser; }\n    public void setup() { System.out.println(\"Launching \" + browser); }\n}\n\nclass LoginTest extends BaseTest {\n    public LoginTest(String browser) { super(browser); }\n    @Override\n    public void setup() {\n        super.setup();\n        System.out.println(\"Navigating to Login Page\");\n    }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Polymorphism - Overloading & Overriding): Demonstrate compile-time and runtime polymorphism in a Reporting utility.",
+    "Answers": "class Reporter {\n    // Compile-time Polymorphism (Overloading)\n    public void log(String msg) { System.out.println(\"INFO: \" + msg); }\n    public void log(String level, String msg) { System.out.println(level + \": \" + msg); }\n}\n\nclass HtmlReporter extends Reporter {\n    // Runtime Polymorphism (Overriding)\n    @Override\n    public void log(String msg) { System.out.println(\"<p>\" + msg + \"</p>\"); }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Abstraction & Interface): Define a DriverFactory interface and ChromeDriverManager implementation.",
+    "Answers": "interface DriverManager {\n    void initDriver();\n    void quitDriver();\n}\n\nclass ChromeManager implements DriverManager {\n    @Override\n    public void initDriver() { System.out.println(\"Chrome started\"); }\n    @Override\n    public void quitDriver() { System.out.println(\"Chrome closed\"); }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Python Basics: Find the first non-repeating character in a string.",
+    "Answers": "from collections import Counter\n\ndef first_unique_char(s: str):\n    counts = Counter(s)\n    for ch in s:\n        if counts[ch] == 1:\n            return ch\n    return None",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Data Structures: Merge two dictionaries and sum values for common keys.",
+    "Answers": "def merge_and_sum(d1: dict, d2: dict) -> dict:\n    result = d1.copy()\n    for k, v in d2.items():\n        result[k] = result.get(k, 0) + v\n    return result",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Comprehensions: Flatten a 2D matrix and filter only odd numbers using list comprehension.",
+    "Answers": "def flatten_odds(matrix: list[list[int]]) -> list[int]:\n    return [num for row in matrix for num in row if num % 2 != 0]",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Advanced (Decorators): Write a decorator to measure execution time of any function.",
+    "Answers": "import time\nfrom functools import wraps\n\ndef timer(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = func(*args, **kwargs)\n        elapsed = time.perf_counter() - start\n        print(f\"{func.__name__} took {elapsed:.4f}s\")\n        return result\n    return wrapper",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (Generators): Create a generator that yields Fibonacci numbers up to a limit N.",
+    "Answers": "def fibonacci_gen(limit: int):\n    a, b = 0, 1\n    while a <= limit:\n        yield a\n        a, b = b, a + b",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python OOP (Classes, Inheritance & Dunder Methods): Create a TestCase class with __str__ and subclass ApiTestCase.",
+    "Answers": "class TestCase:\n    def __init__(self, tc_id: str, title: str):\n        self.tc_id = tc_id\n        self.title = title\n\n    def __str__(self):\n        return f\"[{self.tc_id}] {self.title}\"\n\nclass ApiTestCase(TestCase):\n    def __init__(self, tc_id: str, title: str, endpoint: str):\n        super().__init__(tc_id, title)\n        self.endpoint = endpoint",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (Abstract Base Class & Properties): Enforce execute() method across test runners using abc module.",
+    "Answers": "from abc import ABC, abstractmethod\n\nclass BaseRunner(ABC):\n    @abstractmethod\n    def execute(self):\n        pass\n\nclass PytestRunner(BaseRunner):\n    def execute(self):\n        return \"Running tests via Pytest\"",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "JavaScript Basics: Remove duplicate objects from an array based on an 'id' property.",
+    "Answers": "function uniqueById(items) {\n  const seen = new Set();\n  return items.filter(item => {\n    if (seen.has(item.id)) return false;\n    seen.add(item.id);\n    return true;\n  });\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Closures: Create a counter function with private state exposing increment, decrement, and value.",
+    "Answers": "function createCounter(initial = 0) {\n  let count = initial;\n  return {\n    increment: () => ++count,\n    decrement: () => --count,\n    value: () => count\n  };\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Async/Await: Implement a retry helper that retries an async function up to N times.",
+    "Answers": "async function retryAsync(fn, retries = 3, delayMs = 500) {\n  for (let attempt = 1; attempt <= retries; attempt++) {\n    try {\n      return await fn();\n    } catch (err) {\n      if (attempt === retries) throw err;\n      await new Promise(res => setTimeout(res, delayMs));\n    }\n  }\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript OOP (ES6 Classes & Private Fields): Create a PageComponent class with private locator map and inheritance.",
+    "Answers": "class BaseComponent {\n  #timeout;\n  constructor(timeout = 5000) {\n    this.#timeout = timeout;\n  }\n  getTimeout() { return this.#timeout; }\n}\n\nclass ModalComponent extends BaseComponent {\n  constructor(title, timeout) {\n    super(timeout);\n    this.title = title;\n  }\n}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "TypeScript Basics (Interfaces & Union Types): Define a type-safe TestResult model and filter failed tests.",
+    "Answers": "type Status = 'PASS' | 'FAIL' | 'SKIP';\n\ninterface TestResult {\n  id: string;\n  status: Status;\n  durationMs: number;\n  error?: string;\n}\n\nfunction getFailedTests(results: TestResult[]): TestResult[] {\n  return results.filter(r => r.status === 'FAIL');\n}",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Generics: Write a generic API response wrapper and data extractor function.",
+    "Answers": "interface ApiResponse<T> {\n  statusCode: number;\n  data: T;\n  timestamp: string;\n}\n\nfunction extractData<T>(response: ApiResponse<T>): T {\n  if (response.statusCode >= 400) {\n    throw new Error(`HTTP Error: ${response.statusCode}`);\n  }\n  return response.data;\n}",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript OOP (Abstract Classes, Access Modifiers & Implements): Build a typed PageObject architecture.",
+    "Answers": "interface Navigable {\n  navigate(): Promise<void>;\n}\n\nabstract class BasePage implements Navigable {\n  protected readonly url: string;\n  constructor(url: string) { this.url = url; }\n  abstract navigate(): Promise<void>;\n}\n\nclass DashboardPage extends BasePage {\n  constructor() { super('/dashboard'); }\n  async navigate(): Promise<void> {\n    console.log(`Navigating to ${this.url}`);\n  }\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "Selenium Java (Explicit Wait & Dynamic Elements): Wait for a dynamic element to become clickable and click it safely.",
+    "Answers": "import org.openqa.selenium.*;\nimport org.openqa.selenium.support.ui.*;\nimport java.time.Duration;\n\npublic void clickWhenReady(WebDriver driver, By locator) {\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));\n    WebElement el = wait.until(ExpectedConditions.elementToBeClickable(locator));\n    el.click();\n}",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Handling Multiple Windows/Tabs): Switch to a newly opened child window, verify title, and return to parent.",
+    "Answers": "String parentWindow = driver.getWindowHandle();\nfor (String handle : driver.getWindowHandles()) {\n    if (!handle.equals(parentWindow)) {\n        driver.switchTo().window(handle);\n        System.out.println(\"Child Title: \" + driver.getTitle());\n        driver.close();\n    }\n}\ndriver.switchTo().window(parentWindow);",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Web Table Parsing): Extract all rows from a dynamic HTML table and locate a specific cell value.",
+    "Answers": "List<WebElement> rows = driver.findElements(By.xpath(\"//table[@id='users']//tbody/tr\"));\nfor (WebElement row : rows) {\n    List<WebElement> cols = row.findElements(By.tagName(\"td\"));\n    if (cols.get(0).getText().equals(\"Tushar\")) {\n        System.out.println(\"Role: \" + cols.get(1).getText());\n        break;\n    }\n}",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (StaleElementReferenceException): Handle stale element gracefully using a retry loop.",
+    "Answers": "public void safeClick(WebDriver driver, By locator) {\n    int attempts = 0;\n    while (attempts < 3) {\n        try {\n            driver.findElement(locator).click();\n            break;\n        } catch (StaleElementReferenceException e) {\n            attempts++;\n        }\n    }\n}",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (File Upload & Screenshot): Upload a file via input[type='file'] and capture a failure screenshot.",
+    "Answers": "// File upload without AutoIT/Robot\ndriver.findElement(By.id(\"file-upload\")).sendKeys(\"C:\\\\data\\\\resume.pdf\");\n\n// Capture Screenshot\nFile src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);\norg.openqa.selenium.io.FileHandler.copy(src, new File(\"target/failure.png\"));",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Python (Explicit Wait & Dropdown): Select an option by visible text after waiting for element presence.",
+    "Answers": "from selenium.webdriver.common.by import By\nfrom selenium.webdriver.support.ui import WebDriverWait, Select\nfrom selenium.webdriver.support import expected_conditions as EC\n\nwait = WebDriverWait(driver, 10)\ndropdown_el = wait.until(EC.presence_of_element_located((By.ID, \"country\")))\nSelect(dropdown_el).select_by_visible_text(\"India\")",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Frames & Alerts): Switch into an iframe, trigger an alert, accept it, and exit the iframe.",
+    "Answers": "driver.switch_to.frame(\"payment-frame\")\ndriver.find_element(By.ID, \"pay-btn\").click()\nalert = driver.switch_to.alert\nassert \"Confirm\" in alert.text\nalert.accept()\ndriver.switch_to.default_content()",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (ActionChains Hover & Drag-and-Drop): Hover over a menu item and click a revealed submenu link.",
+    "Answers": "from selenium.webdriver.common.action_chains import ActionChains\n\nmenu = driver.find_element(By.ID, \"nav-settings\")\nsubmenu = driver.find_element(By.ID, \"profile-link\")\nActionChains(driver).move_to_element(menu).pause(0.5).click(submenu).perform()",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Pytest Fixture for Driver Setup): Write a reusable Pytest fixture managing browser lifecycle.",
+    "Answers": "import pytest\nfrom selenium import webdriver\n\n@pytest.fixture\ndef driver():\n    options = webdriver.ChromeOptions()\n    options.add_argument(\"--headless=new\")\n    drv = webdriver.Chrome(options=options)\n    drv.implicitly_wait(5)\n    yield drv\n    drv.quit()",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Playwright JS (Locators & Auto-Waiting Login Flow): Automate login using role-based locators and web-first assertions.",
+    "Answers": "import { test, expect } from '@playwright/test';\n\ntest('valid user login', async ({ page }) => {\n  await page.goto('https://example.com/login');\n  await page.getByLabel('Username').fill('tushar');\n  await page.getByLabel('Password').fill('Secret123');\n  await page.getByRole('button', { name: 'Sign in' }).click();\n  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();\n});",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Network Interception & API Mocking): Intercept a GET API call and return a mocked JSON response.",
+    "Answers": "await page.route('**/api/v1/users', async route => {\n  await route.fulfill({\n    status: 200,\n    contentType: 'application/json',\n    body: JSON.stringify([{ id: 1, name: 'Mocked User' }])\n  });\n});\nawait page.goto('https://example.com/users');",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Handling Popups/New Tabs): Wait for a new tab triggered by a link click and verify its URL.",
+    "Answers": "const [newPage] = await Promise.all([\n  context.waitForEvent('page'),\n  page.getByRole('link', { name: 'Open Docs' }).click()\n]);\nawait newPage.waitForLoadState();\nawait expect(newPage).toHaveURL(/.*docs/);\nawait newPage.close();",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (File Upload & Download): Upload a file using setInputFiles and capture a downloaded file.",
+    "Answers": "// Upload\nawait page.locator('input[type=\"file\"]').setInputFiles('fixtures/sample.pdf');\n\n// Download\nconst downloadPromise = page.waitForEvent('download');\nawait page.getByRole('button', { name: 'Export CSV' }).click();\nconst download = await downloadPromise;\nawait download.saveAs('downloads/' + download.suggestedFilename());",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright TS (Typed Page Object Model): Implement a strongly typed LoginPage class in TypeScript.",
+    "Answers": "import { Page, Locator, expect } from '@playwright/test';\n\nexport class LoginPage {\n  readonly page: Page;\n  readonly usernameInput: Locator;\n  readonly passwordInput: Locator;\n  readonly submitBtn: Locator;\n\n  constructor(page: Page) {\n    this.page = page;\n    this.usernameInput = page.locator('#username');\n    this.passwordInput = page.locator('#password');\n    this.submitBtn = page.getByRole('button', { name: 'Login' });\n  }\n\n  async login(user: string, pass: string): Promise<void> {\n    await this.usernameInput.fill(user);\n    await this.passwordInput.fill(pass);\n    await this.submitBtn.click();\n  }\n}",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Custom Test Fixtures): Extend Playwright base test with a custom authenticated LoginPage fixture.",
+    "Answers": "import { test as base } from '@playwright/test';\nimport { LoginPage } from './LoginPage';\n\ntype MyFixtures = { loginPage: LoginPage };\n\nexport const test = base.extend<MyFixtures>({\n  loginPage: async ({ page }, use) => {\n    const lp = new LoginPage(page);\n    await page.goto('/login');\n    await use(lp);\n  },\n});\nexport { expect } from '@playwright/test';",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (API Testing with APIRequestContext): Send a typed POST request and validate JSON response.",
+    "Answers": "import { test, expect } from '@playwright/test';\n\ninterface UserResponse {\n  id: number;\n  name: string;\n}\n\ntest('create user via API', async ({ request }) => {\n  const response = await request.post('/api/users', {\n    data: { name: 'Tushar', role: 'QA Lead' }\n  });\n  expect(response.status()).toBe(201);\n  const body: UserResponse = await response.json();\n  expect(body.name).toBe('Tushar');\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Java Basics: Check if two strings are Anagrams of each other ignoring spaces and case.",
+    "Answers": "import java.util.Arrays;\n\npublic class AnagramCheck {\n    public static boolean areAnagrams(String s1, String s2) {\n        char[] a1 = s1.replaceAll(\"\\\\s+\", \"\").toLowerCase().toCharArray();\n        char[] a2 = s2.replaceAll(\"\\\\s+\", \"\").toLowerCase().toCharArray();\n        if (a1.length != a2.length) return false;\n        Arrays.sort(a1);\n        Arrays.sort(a2);\n        return Arrays.equals(a1, a2);\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Count vowels and consonants in a given string.",
+    "Answers": "public class VowelConsonantCount {\n    public static void count(String str) {\n        int vowels = 0, consonants = 0;\n        String lower = str.toLowerCase();\n        for (char ch : lower.toCharArray()) {\n            if (ch >= 'a' && ch <= 'z') {\n                if (\"aeiou\".indexOf(ch) != -1) vowels++;\n                else consonants++;\n            }\n        }\n        System.out.println(\"Vowels: \" + vowels + \", Consonants: \" + consonants);\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Check whether a given positive integer is a Prime number efficiently.",
+    "Answers": "public class PrimeCheck {\n    public static boolean isPrime(int n) {\n        if (n <= 1) return false;\n        if (n <= 3) return true;\n        if (n % 2 == 0 || n % 3 == 0) return false;\n        for (int i = 5; i * i <= n; i += 6) {\n            if (n % i == 0 || n % (i + 2) == 0) return false;\n        }\n        return true;\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Generate the first N Fibonacci numbers iteratively without recursion overhead.",
+    "Answers": "import java.util.*;\n\npublic class FibonacciSeries {\n    public static List<Long> generate(int n) {\n        List<Long> series = new ArrayList<>();\n        long a = 0, b = 1;\n        for (int i = 0; i < n; i++) {\n            series.add(a);\n            long next = a + b;\n            a = b;\n            b = next;\n        }\n        return series;\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Swap two integer variables without using a third temporary variable.",
+    "Answers": "public class SwapNumbers {\n    public static void swap(int a, int b) {\n        a = a ^ b;\n        b = a ^ b;\n        a = a ^ b;\n        System.out.println(\"a=\" + a + \", b=\" + b);\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Check if a 3-digit number is an Armstrong number (sum of cubes of digits equals the number).",
+    "Answers": "public class ArmstrongCheck {\n    public static boolean isArmstrong(int num) {\n        int original = num, sum = 0;\n        while (num > 0) {\n            int digit = num % 10;\n            sum += digit * digit * digit;\n            num /= 10;\n        }\n        return sum == original;\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Reverse the order of words in a sentence while trimming extra whitespace.",
+    "Answers": "public class ReverseWords {\n    public static String reverseWords(String sentence) {\n        String[] words = sentence.trim().split(\"\\\\s+\");\n        StringBuilder sb = new StringBuilder();\n        for (int i = words.length - 1; i >= 0; i--) {\n            sb.append(words[i]);\n            if (i > 0) sb.append(\" \");\n        }\n        return sb.toString();\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Collections: Find the first non-repeating character in a String using LinkedHashMap.",
+    "Answers": "import java.util.*;\n\npublic class FirstUniqueChar {\n    public static Character find(String s) {\n        Map<Character, Integer> counts = new LinkedHashMap<>();\n        for (char c : s.toCharArray()) {\n            counts.put(c, counts.getOrDefault(c, 0) + 1);\n        }\n        for (Map.Entry<Character, Integer> entry : counts.entrySet()) {\n            if (entry.getValue() == 1) return entry.getKey();\n        }\n        return null;\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Sort a HashMap by its integer values in descending order.",
+    "Answers": "import java.util.*;\nimport java.util.stream.*;\n\npublic class SortMapByValue {\n    public static Map<String, Integer> sortDesc(Map<String, Integer> map) {\n        return map.entrySet().stream()\n            .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())\n            .collect(Collectors.toMap(\n                Map.Entry::getKey,\n                Map.Entry::getValue,\n                (e1, e2) -> e1,\n                LinkedHashMap::new\n            ));\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Remove duplicates from a List while preserving insertion order.",
+    "Answers": "import java.util.*;\n\npublic class DeduplicateList {\n    public static <T> List<T> removeDuplicates(List<T> list) {\n        return new ArrayList<>(new LinkedHashSet<>(list));\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Group a list of words by their string length into a Map<Integer, List<String>>.",
+    "Answers": "import java.util.*;\n\npublic class GroupByLength {\n    public static Map<Integer, List<String>> group(List<String> words) {\n        Map<Integer, List<String>> grouped = new HashMap<>();\n        for (String w : words) {\n            grouped.computeIfAbsent(w.length(), k -> new ArrayList<>()).add(w);\n        }\n        return grouped;\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Check if brackets '()[]{}' in a string are balanced using ArrayDeque as a Stack.",
+    "Answers": "import java.util.*;\n\npublic class ValidBrackets {\n    public static boolean isValid(String s) {\n        Deque<Character> stack = new ArrayDeque<>();\n        for (char c : s.toCharArray()) {\n            if (c == '(') stack.push(')');\n            else if (c == '[') stack.push(']');\n            else if (c == '{') stack.push('}');\n            else if (stack.isEmpty() || stack.pop() != c) return false;\n        }\n        return stack.isEmpty();\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Find common elements (intersection) between two Lists.",
+    "Answers": "import java.util.*;\n\npublic class ListIntersection {\n    public static <T> Set<T> intersect(List<T> list1, List<T> list2) {\n        Set<T> set1 = new HashSet<>(list1);\n        set1.retainAll(list2);\n        return set1;\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Sort custom Employee objects by salary descending, then name ascending using Comparator.",
+    "Answers": "import java.util.*;\n\nrecord Employee(String name, double salary) {}\n\npublic class EmployeeSorter {\n    public static void sortEmployees(List<Employee> list) {\n        list.sort(Comparator.comparingDouble(Employee::salary).reversed()\n            .thenComparing(Employee::name));\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Arrays: Move all zeros in an integer array to the end while maintaining relative order of non-zeros.",
+    "Answers": "public class MoveZeros {\n    public static void moveZeroes(int[] nums) {\n        int insertPos = 0;\n        for (int num : nums) {\n            if (num != 0) nums[insertPos++] = num;\n        }\n        while (insertPos < nums.length) {\n            nums[insertPos++] = 0;\n        }\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Arrays: Find the missing number in an array containing n distinct numbers from 0 to n.",
+    "Answers": "public class MissingNumber {\n    public static int findMissing(int[] nums) {\n        int n = nums.length;\n        int expectedSum = n * (n + 1) / 2;\n        int actualSum = 0;\n        for (int num : nums) actualSum += num;\n        return expectedSum - actualSum;\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Arrays: Two Sum problem — return indices of two numbers that add up to a target value.",
+    "Answers": "import java.util.*;\n\npublic class TwoSum {\n    public static int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            int complement = target - nums[i];\n            if (seen.containsKey(complement)) {\n                return new int[]{seen.get(complement), i};\n            }\n            seen.put(nums[i], i);\n        }\n        return new int[]{};\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Arrays: Rotate an integer array to the right by k steps in-place.",
+    "Answers": "public class RotateArray {\n    public static void rotate(int[] nums, int k) {\n        k %= nums.length;\n        reverse(nums, 0, nums.length - 1);\n        reverse(nums, 0, k - 1);\n        reverse(nums, k, nums.length - 1);\n    }\n    private static void reverse(int[] arr, int l, int r) {\n        while (l < r) {\n            int tmp = arr[l]; arr[l++] = arr[r]; arr[r--] = tmp;\n        }\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Arrays: Merge two sorted integer arrays into a single sorted array.",
+    "Answers": "public class MergeSortedArrays {\n    public static int[] merge(int[] a, int[] b) {\n        int[] res = new int[a.length + b.length];\n        int i = 0, j = 0, k = 0;\n        while (i < a.length && j < b.length) {\n            res[k++] = (a[i] <= b[j]) ? a[i++] : b[j++];\n        }\n        while (i < a.length) res[k++] = a[i++];\n        while (j < b.length) res[k++] = b[j++];\n        return res;\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Arrays: Binary Search implementation on a sorted integer array.",
+    "Answers": "public class BinarySearch {\n    public static int search(int[] arr, int target) {\n        int low = 0, high = arr.length - 1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (arr[mid] == target) return mid;\n            if (arr[mid] < target) low = mid + 1;\n            else high = mid - 1;\n        }\n        return -1;\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Arrays: Find maximum subarray sum using Kadane's Algorithm.",
+    "Answers": "public class MaxSubarray {\n    public static int maxSum(int[] nums) {\n        int maxSoFar = nums[0], current = nums[0];\n        for (int i = 1; i < nums.length; i++) {\n            current = Math.max(nums[i], current + nums[i]);\n            maxSoFar = Math.max(maxSoFar, current);\n        }\n        return maxSoFar;\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Advanced (Streams): Partition a list of integers into even and odd lists using Collectors.partitioningBy.",
+    "Answers": "import java.util.*;\nimport java.util.stream.*;\n\npublic class StreamPartition {\n    public static Map<Boolean, List<Integer>> partitionEvenOdd(List<Integer> nums) {\n        return nums.stream()\n            .collect(Collectors.partitioningBy(n -> n % 2 == 0));\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Advanced (Streams): Group a list of test results by status and count occurrences per status.",
+    "Answers": "import java.util.*;\nimport java.util.stream.*;\n\npublic class StatusCounter {\n    public static Map<String, Long> countByStatus(List<String> statuses) {\n        return statuses.stream()\n            .collect(Collectors.groupingBy(s -> s, Collectors.counting()));\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Advanced (Optional): Safely retrieve nested configuration value without NullPointerException.",
+    "Answers": "import java.util.Optional;\n\npublic class SafeConfig {\n    public static String getTimeout(String envTimeout) {\n        return Optional.ofNullable(envTimeout)\n            .map(String::trim)\n            .filter(s -> !s.isEmpty())\n            .orElse(\"30\");\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Advanced (Multithreading): Implement ThreadLocal WebDriver storage for thread-safe parallel test execution.",
+    "Answers": "import org.openqa.selenium.WebDriver;\n\npublic class DriverContext {\n    private static final ThreadLocal<WebDriver> driverThread = new ThreadLocal<>();\n\n    public static void setDriver(WebDriver driver) { driverThread.set(driver); }\n    public static WebDriver getDriver() { return driverThread.get(); }\n    public static void unload() {\n        if (driverThread.get() != null) {\n            driverThread.get().quit();\n            driverThread.remove();\n        }\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Advanced (CompletableFuture): Run two independent API health checks asynchronously and combine results.",
+    "Answers": "import java.util.concurrent.*;\n\npublic class AsyncHealthCheck {\n    public static String checkAll() throws Exception {\n        CompletableFuture<String> authApi = CompletableFuture.supplyAsync(() -> \"Auth:OK\");\n        CompletableFuture<String> userApi = CompletableFuture.supplyAsync(() -> \"User:OK\");\n        return authApi.thenCombine(userApi, (a, u) -> a + \" | \" + u).get();\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Advanced (File I/O NIO): Read a properties/config file line-by-line and parse key=value pairs into a Map.",
+    "Answers": "import java.nio.file.*;\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class ConfigLoader {\n    public static Map<String, String> load(Path path) throws Exception {\n        try (Stream<String> lines = Files.lines(path)) {\n            return lines.filter(l -> l.contains(\"=\") && !l.startsWith(\"#\"))\n                .map(l -> l.split(\"=\", 2))\n                .collect(Collectors.toMap(a -> a[0].trim(), a -> a[1].trim()));\n        }\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Advanced (Generics): Write a generic pair/tuple utility class with bounded type parameters.",
+    "Answers": "public class NumericPair<T extends Number, U extends Number> {\n    private final T first;\n    private final U second;\n\n    public NumericPair(T first, U second) {\n        this.first = first;\n        this.second = second;\n    }\n    public double sum() {\n        return first.doubleValue() + second.doubleValue();\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java OOP (Singleton Design Pattern): Implement a thread-safe double-checked locking ConfigurationManager.",
+    "Answers": "public class ConfigManager {\n    private static volatile ConfigManager instance;\n    private ConfigManager() {}\n\n    public static ConfigManager getInstance() {\n        if (instance == null) {\n            synchronized (ConfigManager.class) {\n                if (instance == null) {\n                    instance = new ConfigManager();\n                }\n            }\n        }\n        return instance;\n    }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Factory Design Pattern): Create a BrowserFactory returning Chrome or Firefox driver instances.",
+    "Answers": "interface Browser { void launch(); }\nclass ChromeBrowser implements Browser { public void launch() { System.out.println(\"Chrome\"); } }\nclass FirefoxBrowser implements Browser { public void launch() { System.out.println(\"Firefox\"); } }\n\npublic class BrowserFactory {\n    public static Browser create(String type) {\n        return switch (type.toLowerCase()) {\n            case \"chrome\" -> new ChromeBrowser();\n            case \"firefox\" -> new FirefoxBrowser();\n            default -> throw new IllegalArgumentException(\"Unsupported browser: \" + type);\n        };\n    }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Builder Design Pattern): Construct a complex TestUser object with optional fields cleanly.",
+    "Answers": "public class TestUser {\n    private final String username;\n    private final String role;\n    private final boolean active;\n\n    private TestUser(Builder b) {\n        this.username = b.username; this.role = b.role; this.active = b.active;\n    }\n    public static class Builder {\n        private final String username;\n        private String role = \"USER\";\n        private boolean active = true;\n        public Builder(String username) { this.username = username; }\n        public Builder role(String r) { this.role = r; return this; }\n        public Builder active(boolean a) { this.active = a; return this; }\n        public TestUser build() { return new TestUser(this); }\n    }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Abstract Class vs Interface): Demonstrate an abstract PaymentGateway with a template method and an Auditable interface.",
+    "Answers": "interface Auditable { void audit(String txId); }\n\nabstract class PaymentGateway implements Auditable {\n    public final void executePayment(double amount) {\n        validate(amount);\n        process(amount);\n        audit(\"TXN-\" + System.currentTimeMillis());\n    }\n    protected void validate(double amount) { if (amount <= 0) throw new IllegalArgumentException(); }\n    protected abstract void process(double amount);\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Composition over Inheritance): Build a TestEnvironment class composed of DatabaseConfig and ApiConfig.",
+    "Answers": "record DatabaseConfig(String url, String user) {}\nrecord ApiConfig(String baseUrl, int timeoutSec) {}\n\npublic class TestEnvironment {\n    private final DatabaseConfig db;\n    private final ApiConfig api;\n\n    public TestEnvironment(DatabaseConfig db, ApiConfig api) {\n        this.db = db;\n        this.api = api;\n    }\n    public String summary() { return api.baseUrl() + \" -> \" + db.url(); }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Immutable Class): Design a thread-safe immutable ApiCredential class.",
+    "Answers": "public final class ApiCredential {\n    private final String clientId;\n    private final String secretKey;\n\n    public ApiCredential(String clientId, String secretKey) {\n        this.clientId = clientId;\n        this.secretKey = secretKey;\n    }\n    public String getClientId() { return clientId; }\n    public String getSecretKey() { return secretKey; }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (equals & hashCode Contract): Properly override equals and hashCode for a Defect entity based on defectId.",
+    "Answers": "import java.util.Objects;\n\npublic class Defect {\n    private final String defectId;\n    private String summary;\n\n    public Defect(String defectId, String summary) {\n        this.defectId = defectId; this.summary = summary;\n    }\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof Defect d)) return false;\n        return Objects.equals(defectId, d.defectId);\n    }\n    @Override\n    public int hashCode() { return Objects.hash(defectId); }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Python Basics: Check if a string is a palindrome using slicing after removing non-alphanumeric chars.",
+    "Answers": "import re\n\ndef is_palindrome(text: str) -> bool:\n    cleaned = re.sub(r'[^a-zA-Z0-9]', '', text).lower()\n    return cleaned == cleaned[::-1]",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Basics: Find the longest word in a sentence and return both the word and its length.",
+    "Answers": "def longest_word(sentence: str) -> tuple[str, int]:\n    words = sentence.split()\n    if not words:\n        return (\"\", 0)\n    longest = max(words, key=len)\n    return (longest, len(longest))",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Basics: Check if two strings are anagrams using collections.Counter.",
+    "Answers": "from collections import Counter\n\ndef are_anagrams(s1: str, s2: str) -> bool:\n    c1 = Counter(s1.replace(\" \", \"\").lower())\n    c2 = Counter(s2.replace(\" \", \"\").lower())\n    return c1 == c2",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Basics: Implement FizzBuzz returning a list for numbers 1 to N.",
+    "Answers": "def fizz_buzz(n: int) -> list[str]:\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(str(i))\n    return result",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Basics: Find all prime numbers up to N using the Sieve of Eratosthenes.",
+    "Answers": "def sieve_primes(n: int) -> list[int]:\n    if n < 2:\n        return []\n    is_prime = [True] * (n + 1)\n    is_prime[0] = is_prime[1] = False\n    for p in range(2, int(n ** 0.5) + 1):\n        if is_prime[p]:\n            for multiple in range(p * p, n + 1, p):\n                is_prime[multiple] = False\n    return [i for i, prime in enumerate(is_prime) if prime]",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Basics: Reverse words in a sentence without reversing characters inside each word.",
+    "Answers": "def reverse_sentence_words(sentence: str) -> str:\n    return \" \".join(sentence.split()[::-1])",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Basics: Calculate factorial of a non-negative integer iteratively with input validation.",
+    "Answers": "def factorial(n: int) -> int:\n    if n < 0:\n        raise ValueError(\"Factorial is undefined for negative numbers\")\n    res = 1\n    for i in range(2, n + 1):\n        res *= i\n    return res",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Data Structures: Group a list of dictionaries by a specific key using collections.defaultdict.",
+    "Answers": "from collections import defaultdict\n\ndef group_by_key(records: list[dict], key: str) -> dict:\n    grouped = defaultdict(list)\n    for item in records:\n        grouped[item.get(key)].append(item)\n    return dict(grouped)",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Data Structures: Invert a dictionary where values may not be unique (map value -> list of keys).",
+    "Answers": "from collections import defaultdict\n\ndef invert_dict(d: dict) -> dict:\n    inverted = defaultdict(list)\n    for k, v in d.items():\n        inverted[v].append(k)\n    return dict(inverted)",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Data Structures: Find the top K most frequent elements in a list.",
+    "Answers": "from collections import Counter\n\ndef top_k_frequent(items: list, k: int) -> list:\n    return [item for item, _ in Counter(items).most_common(k)]",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Data Structures: Remove duplicate dictionaries from a list while preserving order.",
+    "Answers": "import json\n\ndef unique_dicts(records: list[dict]) -> list[dict]:\n    seen = set()\n    unique = []\n    for r in records:\n        sig = json.dumps(r, sort_keys=True)\n        if sig not in seen:\n            seen.add(sig)\n            unique.append(r)\n    return unique",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Data Structures: Safely extract a nested key path from a JSON/dict object (e.g., 'user.profile.email').",
+    "Answers": "def get_nested(data: dict, path: str, default=None):\n    curr = data\n    for part in path.split(\".\"):\n        if isinstance(curr, dict) and part in curr:\n            curr = curr[part]\n        else:\n            return default\n    return curr",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Data Structures: Chunk a large list into smaller batches of size N.",
+    "Answers": "def chunk_list(items: list, size: int) -> list[list]:\n    return [items[i:i + size] for i in range(0, len(items), size)]",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Data Structures: Validate balanced parentheses/brackets using a list stack.",
+    "Answers": "def is_balanced(expr: str) -> bool:\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in expr:\n        if ch in pairs.values():\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return not stack",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Advanced (Decorators with Arguments): Write a @retry(max_attempts, delay) decorator for flaky operations.",
+    "Answers": "import time\nfrom functools import wraps\n\ndef retry(max_attempts=3, delay=1.0):\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            for attempt in range(1, max_attempts + 1):\n                try:\n                    return func(*args, **kwargs)\n                except Exception as exc:\n                    if attempt == max_attempts:\n                        raise\n                    time.sleep(delay)\n        return wrapper\n    return decorator",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (Context Managers): Create a custom context manager using contextlib to time a code block.",
+    "Answers": "import time\nfrom contextlib import contextmanager\n\n@contextmanager\ndef measure_block(label: str):\n    start = time.perf_counter()\n    try:\n        yield\n    finally:\n        elapsed = time.perf_counter() - start\n        print(f\"{label}: {elapsed:.3f}s\")",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (Asyncio): Execute multiple async API checks concurrently using asyncio.gather.",
+    "Answers": "import asyncio\n\nasync def fetch_status(service: str) -> str:\n    await asyncio.sleep(0.2)\n    return f\"{service}:UP\"\n\nasync def check_services():\n    results = await asyncio.gather(\n        fetch_status(\"Auth\"),\n        fetch_status(\"Orders\"),\n        fetch_status(\"Payments\")\n    )\n    return results",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (Generators): Stream large log files line-by-line yielding only lines containing 'ERROR'.",
+    "Answers": "def stream_errors(filepath: str):\n    with open(filepath, \"r\", encoding=\"utf-8\") as f:\n        for line_num, line in enumerate(f, start=1):\n            if \"ERROR\" in line:\n                yield line_num, line.strip()",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (Functools Caching): Optimize recursive Fibonacci calculation using @lru_cache.",
+    "Answers": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n: int) -> int:\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (Type Hints & Protocols): Define a structural typing Protocol for reportable test objects.",
+    "Answers": "from typing import Protocol\n\nclass Reportable(Protocol):\n    def to_report(self) -> str: ...\n\ndef print_summary(item: Reportable) -> None:\n    print(item.to_report())",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (Regex Parsing): Extract all Jira ticket IDs (e.g., PROJ-123) from commit messages.",
+    "Answers": "import re\n\ndef extract_jira_ids(text: str) -> list[str]:\n    return re.findall(r'\\b[A-Z]{2,10}-\\d+\\b', text)",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python OOP (@property & Setter): Implement a UserAccount class validating email format on assignment.",
+    "Answers": "class UserAccount:\n    def __init__(self, email: str):\n        self.email = email\n\n    @property\n    def email(self) -> str:\n        return self._email\n\n    @email.setter\n    def email(self, value: str):\n        if \"@\" not in value:\n            raise ValueError(\"Invalid email address\")\n        self._email = value.lower()",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (@classmethod & @staticmethod): Build a TestEnvironment class with alternative constructor from dict.",
+    "Answers": "class TestEnvironment:\n    def __init__(self, name: str, base_url: str):\n        self.name = name\n        self.base_url = base_url\n\n    @classmethod\n    def from_dict(cls, cfg: dict):\n        return cls(cfg[\"name\"], cfg[\"base_url\"])\n\n    @staticmethod\n    def is_https(url: str) -> bool:\n        return url.startswith(\"https://\")",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (Dataclasses): Create an immutable, orderable TestMetric dataclass.",
+    "Answers": "from dataclasses import dataclass\n\n@dataclass(frozen=True, order=True)\nclass TestMetric:\n    duration_ms: float\n    test_name: str\n    passed: bool = True",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (Multiple Inheritance & MRO): Demonstrate mixin pattern with LoggingMixin and ApiClient.",
+    "Answers": "class LoggingMixin:\n    def log(self, msg: str):\n        print(f\"[LOG] {msg}\")\n\nclass BaseClient:\n    def send(self):\n        return 200\n\nclass AuditedApiClient(LoggingMixin, BaseClient):\n    def request(self):\n        self.log(\"Sending request\")\n        return self.send()",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (Singleton via __new__): Ensure only one instance of DriverPool is created.",
+    "Answers": "class DriverPool:\n    _instance = None\n\n    def __new__(cls):\n        if cls._instance is None:\n            cls._instance = super().__new__(cls)\n            cls._instance.drivers = []\n        return cls._instance",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (Dunder Methods __len__, __getitem__, __iter__): Build a custom TestSuite container class.",
+    "Answers": "class TestSuite:\n    def __init__(self, tests: list[str]):\n        self._tests = list(tests)\n\n    def __len__(self) -> int:\n        return len(self._tests)\n\n    def __getitem__(self, index: int) -> str:\n        return self._tests[index]\n\n    def __iter__(self):\n        return iter(self._tests)",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (Context Manager Class __enter__ / __exit__): Build a class-based TempSession resource manager.",
+    "Answers": "class TempSession:\n    def __enter__(self):\n        print(\"Session opened\")\n        return self\n\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        print(\"Session closed\")\n        return False",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "JavaScript Basics: Deep clone a plain nested JSON object safely without mutating the original.",
+    "Answers": "function deepClone(obj) {\n  return structuredClone(obj);\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Basics: Group an array of objects by a property key using Array.prototype.reduce.",
+    "Answers": "function groupBy(items, key) {\n  return items.reduce((acc, item) => {\n    const group = item[key];\n    (acc[group] = acc[group] || []).push(item);\n    return acc;\n  }, {});\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Basics: Flatten a nested array of arbitrary depth without using Array.prototype.flat().",
+    "Answers": "function flattenArray(arr) {\n  return arr.reduce(\n    (acc, val) => acc.concat(Array.isArray(val) ? flattenArray(val) : val),\n    []\n  );\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Basics: Count character occurrences in a string and return a frequency object.",
+    "Answers": "function charFrequency(str) {\n  const freq = {};\n  for (const ch of str) {\n    freq[ch] = (freq[ch] || 0) + 1;\n  }\n  return freq;\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Basics: Check if two strings are anagrams in JavaScript.",
+    "Answers": "function areAnagrams(s1, s2) {\n  const normalize = s => s.replace(/\\s+/g, '').toLowerCase().split('').sort().join('');\n  return normalize(s1) === normalize(s2);\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Basics: Convert query string parameters (e.g., '?page=2&sort=asc') into a key-value object.",
+    "Answers": "function parseQueryParams(queryString) {\n  return Object.fromEntries(new URLSearchParams(queryString));\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Basics: Find the intersection of two arrays without duplicate values.",
+    "Answers": "function intersectArrays(arr1, arr2) {\n  const set2 = new Set(arr2);\n  return [...new Set(arr1.filter(item => set2.has(item)))];\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Advanced (Debounce): Implement a debounce function that delays execution until wait ms have elapsed.",
+    "Answers": "function debounce(fn, delayMs) {\n  let timerId;\n  return function (...args) {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => fn.apply(this, args), delayMs);\n  };\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Advanced (Throttle): Implement a throttle function that invokes fn at most once per interval.",
+    "Answers": "function throttle(fn, limitMs) {\n  let inThrottle = false;\n  return function (...args) {\n    if (!inThrottle) {\n      fn.apply(this, args);\n      inThrottle = true;\n      setTimeout(() => (inThrottle = false), limitMs);\n    }\n  };\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Advanced (Memoization): Write a higher-order memoize function caching results by arguments.",
+    "Answers": "function memoize(fn) {\n  const cache = new Map();\n  return function (...args) {\n    const key = JSON.stringify(args);\n    if (cache.has(key)) return cache.get(key);\n    const result = fn.apply(this, args);\n    cache.set(key, result);\n    return result;\n  };\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Advanced (Currying): Implement a curry helper transforming add(1, 2, 3) into add(1)(2)(3).",
+    "Answers": "function curry(fn) {\n  return function curried(...args) {\n    if (args.length >= fn.length) {\n      return fn.apply(this, args);\n    }\n    return (...nextArgs) => curried.apply(this, args.concat(nextArgs));\n  };\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Advanced (Deep Equality): Write a recursive deepEqual function comparing two objects or primitives.",
+    "Answers": "function deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== 'object' || a === null || typeof b !== 'object' || b === null) return false;\n  const keysA = Object.keys(a), keysB = Object.keys(b);\n  if (keysA.length !== keysB.length) return false;\n  return keysA.every(k => Object.hasOwn(b, k) && deepEqual(a[k], b[k]));\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Advanced (Generators): Create a cyclic round-robin generator over an array of test topics.",
+    "Answers": "function* roundRobin(topics) {\n  let index = 0;\n  while (topics.length > 0) {\n    yield topics[index];\n    index = (index + 1) % topics.length;\n  }\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Advanced (Event Emitter): Build a lightweight custom EventEmitter with on, off, and emit.",
+    "Answers": "class EventEmitter {\n  constructor() { this.events = {}; }\n  on(event, listener) {\n    (this.events[event] = this.events[event] || []).push(listener);\n  }\n  emit(event, ...args) {\n    (this.events[event] || []).forEach(fn => fn(...args));\n  }\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Async (Promise.allSettled): Execute multiple API requests and separate fulfilled vs rejected outcomes.",
+    "Answers": "async function runBatchRequests(promises) {\n  const results = await Promise.allSettled(promises);\n  const passed = results.filter(r => r.status === 'fulfilled').map(r => r.value);\n  const failed = results.filter(r => r.status === 'rejected').map(r => r.reason);\n  return { passed, failed };\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript Async (Promise Timeout Wrapper): Race an async operation against a timeout promise.",
+    "Answers": "function withTimeout(promise, ms) {\n  const timeout = new Promise((_, reject) =>\n    setTimeout(() => reject(new Error(`Timed out after ${ms}ms`)), ms)\n  );\n  return Promise.race([promise, timeout]);\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript Async (Sequential Execution): Execute an array of async task functions strictly one after another.",
+    "Answers": "async function runSequential(tasks) {\n  const outputs = [];\n  for (const task of tasks) {\n    outputs.push(await task());\n  }\n  return outputs;\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript Async (Polling Until Condition): Poll an async check function every intervalMs until it returns truthy or times out.",
+    "Answers": "async function pollUntil(checkFn, { intervalMs = 500, timeoutMs = 10000 } = {}) {\n  const deadline = Date.now() + timeoutMs;\n  while (Date.now() < deadline) {\n    const result = await checkFn();\n    if (result) return result;\n    await new Promise(r => setTimeout(r, intervalMs));\n  }\n  throw new Error('Polling timed out');\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript Async (AbortController Fetch): Cancel an in-flight fetch request if it exceeds 3 seconds.",
+    "Answers": "async function fetchWithAbort(url, timeoutMs = 3000) {\n  const controller = new AbortController();\n  const id = setTimeout(() => controller.abort(), timeoutMs);\n  try {\n    const res = await fetch(url, { signal: controller.signal });\n    return await res.json();\n  } finally {\n    clearTimeout(id);\n  }\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript Async (Concurrency Pool): Run async tasks with a maximum concurrency limit (e.g., 3 at a time).",
+    "Answers": "async function runWithConcurrency(tasks, limit = 3) {\n  const results = [];\n  let index = 0;\n  async function worker() {\n    while (index < tasks.length) {\n      const current = index++;\n      results[current] = await tasks[current]();\n    }\n  }\n  await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, worker));\n  return results;\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript Async (Promisify): Convert a Node-style error-first callback function into a Promise-returning function.",
+    "Answers": "function promisify(fn) {\n  return (...args) => new Promise((resolve, reject) => {\n    fn(...args, (err, result) => (err ? reject(err) : resolve(result)));\n  });\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript OOP (Getters, Setters & Static Factory): Create a TestConfig class with validation and static default() factory.",
+    "Answers": "class TestConfig {\n  #retries = 1;\n  constructor(baseUrl) { this.baseUrl = baseUrl; }\n  get retries() { return this.#retries; }\n  set retries(val) {\n    if (val < 0) throw new Error('Retries must be >= 0');\n    this.#retries = val;\n  }\n  static default() { return new TestConfig('http://localhost:3000'); }\n}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "JavaScript OOP (Prototypal Inheritance): Demonstrate constructor function and prototype method sharing.",
+    "Answers": "function Animal(name) {\n  this.name = name;\n}\nAnimal.prototype.speak = function () {\n  return `${this.name} makes a sound`;\n};\nconst dog = new Animal('Rex');\ndog.speak();",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "JavaScript OOP (Mixins): Compose reusable TimestampMixin behavior onto a Report class.",
+    "Answers": "const TimestampMixin = Base => class extends Base {\n  getTimestamp() { return new Date().toISOString(); }\n};\n\nclass BaseReport { constructor(title) { this.title = title; } }\nclass AuditReport extends TimestampMixin(BaseReport) {}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "JavaScript OOP (Polymorphism via Method Overriding): Override execute() across UiStep and ApiStep subclasses.",
+    "Answers": "class TestStep {\n  async execute() { throw new Error('Not implemented'); }\n}\nclass UiStep extends TestStep {\n  async execute() { return 'UI step executed'; }\n}\nclass ApiStep extends TestStep {\n  async execute() { return 'API step executed'; }\n}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "JavaScript OOP (Singleton Pattern): Implement a Logger singleton using a static instance field.",
+    "Answers": "class Logger {\n  static #instance;\n  constructor() {\n    if (Logger.#instance) return Logger.#instance;\n    this.logs = [];\n    Logger.#instance = this;\n  }\n  add(msg) { this.logs.push(msg); }\n}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "JavaScript OOP (Private Methods #): Encapsulate internal token signing inside an AuthService class.",
+    "Answers": "class AuthService {\n  #sign(payload) {\n    return Buffer.from(payload).toString('base64');\n  }\n  createToken(user) {\n    return `Bearer ${this.#sign(user)}`;\n  }\n}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "JavaScript OOP (Object.freeze & Immutability): Create an immutable enum-like Status object in JavaScript.",
+    "Answers": "const TestStatus = Object.freeze({\n  PASS: 'PASS',\n  FAIL: 'FAIL',\n  SKIP: 'SKIP'\n});",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "TypeScript Basics (Discriminated Unions): Model API success and error states with exhaustive type narrowing.",
+    "Answers": "type ApiResult<T> =\n  | { ok: true; data: T }\n  | { ok: false; error: string };\n\nfunction handleResult<T>(res: ApiResult<T>): T {\n  if (res.ok) return res.data;\n  throw new Error(res.error);\n}",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Basics (Type Guards): Write a custom user-defined type guard isStringArray(val: unknown).",
+    "Answers": "function isStringArray(val: unknown): val is string[] {\n  return Array.isArray(val) && val.every(item => typeof item === 'string');\n}",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Basics (Utility Types - Partial, Pick, Omit, Readonly): Create DTO types from a User interface.",
+    "Answers": "interface User {\n  id: number;\n  name: string;\n  email: string;\n  passwordHash: string;\n}\n\ntype PublicUser = Omit<User, 'passwordHash'>;\ntype UserPatch = Partial<Pick<User, 'name' | 'email'>>;\ntype FrozenUser = Readonly<PublicUser>;",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Basics (Record & Enums/Literal Maps): Map environment names to strictly typed endpoint configs.",
+    "Answers": "type Env = 'dev' | 'staging' | 'prod';\n\nconst ENV_URLS: Record<Env, string> = {\n  dev: 'https://dev.example.com',\n  staging: 'https://staging.example.com',\n  prod: 'https://example.com'\n};",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Basics (Function Overloads): Write typed overloads for parseInput accepting string or string[].",
+    "Answers": "function parseInput(input: string): string[];\nfunction parseInput(input: string[]): string[];\nfunction parseInput(input: string | string[]): string[] {\n  return Array.isArray(input) ? input : input.split(',').map(s => s.trim());\n}",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Basics (Tuple Types & Rest Elements): Define a typed [statusCode, headers, body] HTTP response tuple.",
+    "Answers": "type HttpTuple = [status: number, headers: Record<string, string>, body: unknown];\n\nfunction isSuccess([status]: HttpTuple): boolean {\n  return status >= 200 && status < 300;\n}",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Basics (Optional Chaining & Nullish Coalescing): Safely read nested timeout settings with fallback.",
+    "Answers": "interface SuiteSettings {\n  execution?: { timeoutMs?: number };\n}\n\nfunction resolveTimeout(settings?: SuiteSettings): number {\n  return settings?.execution?.timeoutMs ?? 5000;\n}",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Advanced (keyof & Generic Constraints): Write a type-safe pluck<T, K extends keyof T> function.",
+    "Answers": "function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {\n  return items.map(item => item[key]);\n}",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript Advanced (Mapped Types): Create a Nullable<T> mapped type making every property T[P] | null.",
+    "Answers": "type Nullable<T> = {\n  [P in keyof T]: T[P] | null;\n};",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript Advanced (Conditional Types & infer): Extract the resolved value type of a Promise using infer.",
+    "Answers": "type UnwrapPromise<T> = T extends Promise<infer U> ? U : T;\n\ntype ResolvedStr = UnwrapPromise<Promise<string>>; // string",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript Advanced (Template Literal Types): Generate strongly typed event handler names from event keys.",
+    "Answers": "type EventName = 'click' | 'hover' | 'submit';\ntype HandlerName = `on${Capitalize<EventName>}`; // 'onClick' | 'onHover' | 'onSubmit'",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript Advanced (Generic Repository Interface): Define an async CRUD repository interface for test entities.",
+    "Answers": "interface Entity { id: string; }\n\ninterface Repository<T extends Entity> {\n  findById(id: string): Promise<T | null>;\n  save(item: T): Promise<T>;\n  delete(id: string): Promise<boolean>;\n}",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript Advanced (Assertion Functions): Write an assertDefined<T> assertion function narrowing T | undefined to T.",
+    "Answers": "function assertDefined<T>(val: T | undefined | null, msg = 'Value is missing'): asserts val is T {\n  if (val === undefined || val === null) {\n    throw new Error(msg);\n  }\n}",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript Advanced (satisfies Operator): Validate a config object matches a Record type while preserving literal keys.",
+    "Answers": "type RouteMap = Record<string, `/${string}`>;\n\nconst ROUTES = {\n  login: '/login',\n  dashboard: '/dashboard'\n} satisfies RouteMap;",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript OOP (Parameter Properties & Readonly): Define a concise TestStep class using constructor parameter properties.",
+    "Answers": "class TestStep {\n  constructor(\n    public readonly id: number,\n    public readonly description: string,\n    private status: 'PENDING' | 'DONE' = 'PENDING'\n  ) {}\n\n  complete(): void {\n    this.status = 'DONE';\n  }\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "TypeScript OOP (Generic Class): Build a typed Stack<T> data structure class in TypeScript.",
+    "Answers": "class Stack<T> {\n  private items: T[] = [];\n  push(item: T): void { this.items.push(item); }\n  pop(): T | undefined { return this.items.pop(); }\n  peek(): T | undefined { return this.items[this.items.length - 1]; }\n  get size(): number { return this.items.length; }\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "TypeScript OOP (Singleton with Private Constructor): Implement a typed EnvRegistry singleton in TypeScript.",
+    "Answers": "class EnvRegistry {\n  private static instance: EnvRegistry;\n  private vars = new Map<string, string>();\n\n  private constructor() {}\n\n  static getInstance(): EnvRegistry {\n    if (!EnvRegistry.instance) {\n      EnvRegistry.instance = new EnvRegistry();\n    }\n    return EnvRegistry.instance;\n  }\n  set(k: string, v: string): void { this.vars.set(k, v); }\n  get(k: string): string | undefined { return this.vars.get(k); }\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "TypeScript OOP (Multiple Interface Implementation): Implement Serializable and Validatable on a PayloadModel class.",
+    "Answers": "interface Serializable { serialize(): string; }\ninterface Validatable { isValid(): boolean; }\n\nclass UserPayload implements Serializable, Validatable {\n  constructor(private username: string) {}\n  isValid(): boolean { return this.username.trim().length >= 3; }\n  serialize(): string { return JSON.stringify({ username: this.username }); }\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "TypeScript OOP (Protected Hooks & Template Method): Build a BaseApiTest class with overridable setup/teardown hooks.",
+    "Answers": "abstract class BaseApiTest {\n  async run(): Promise<void> {\n    await this.beforeEach();\n    await this.execute();\n    await this.afterEach();\n  }\n  protected async beforeEach(): Promise<void> {}\n  protected async afterEach(): Promise<void> {}\n  protected abstract execute(): Promise<void>;\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "TypeScript OOP (Static Factory & Method Chaining): Build a fluent QueryBuilder class in TypeScript.",
+    "Answers": "class QueryBuilder {\n  private params: string[] = [];\n  static create(): QueryBuilder { return new QueryBuilder(); }\n  where(field: string, value: string): this {\n    this.params.push(`${field}=${encodeURIComponent(value)}`);\n    return this;\n  }\n  build(): string { return this.params.length ? `?${this.params.join('&')}` : ''; }\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "TypeScript OOP (override Keyword): Safely override a base class method using TypeScript's explicit override modifier.",
+    "Answers": "class BaseReporter {\n  format(msg: string): string { return `[INFO] ${msg}`; }\n}\n\nclass JsonReporter extends BaseReporter {\n  override format(msg: string): string {\n    return JSON.stringify({ level: 'INFO', message: msg });\n  }\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "Selenium Java (Select Dropdown): Select an option by visible text and verify all available dropdown options.",
+    "Answers": "import org.openqa.selenium.*;\nimport org.openqa.selenium.support.ui.Select;\nimport java.util.*;\nimport java.util.stream.Collectors;\n\nSelect select = new Select(driver.findElement(By.id(\"sort-dropdown\")));\nselect.selectByVisibleText(\"Price: Low to High\");\nList<String> allOptions = select.getOptions().stream()\n    .map(WebElement::getText)\n    .collect(Collectors.toList());",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Frames & Nested Iframes): Switch to an iframe by WebElement, interact with an input, and return to default content.",
+    "Answers": "WebElement iframe = driver.findElement(By.cssSelector(\"iframe#checkout-frame\"));\ndriver.switchTo().frame(iframe);\ndriver.findElement(By.name(\"cardNumber\")).sendKeys(\"4111111111111111\");\ndriver.switchTo().defaultContent();",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (JavaScript Alerts): Wait for an alert, read its text, send input (for prompt), and accept it.",
+    "Answers": "WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\nAlert alert = wait.until(ExpectedConditions.alertIsPresent());\nSystem.out.println(\"Alert text: \" + alert.getText());\nalert.sendKeys(\"Confirmed by QA\");\nalert.accept();",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Actions Class - Hover & Drag-and-Drop): Hover over a navigation menu and drag a source card to target.",
+    "Answers": "import org.openqa.selenium.interactions.Actions;\n\nActions actions = new Actions(driver);\nWebElement menu = driver.findElement(By.id(\"account-menu\"));\nactions.moveToElement(menu).perform();\n\nWebElement src = driver.findElement(By.id(\"draggable\"));\nWebElement dst = driver.findElement(By.id(\"droppable\"));\nactions.dragAndDrop(src, dst).perform();",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (JavascriptExecutor): Scroll an element into view and perform a JS click when overlaid.",
+    "Answers": "JavascriptExecutor js = (JavascriptExecutor) driver;\nWebElement submitBtn = driver.findElement(By.id(\"submit-order\"));\njs.executeScript(\"arguments[0].scrollIntoView({block: 'center'});\", submitBtn);\njs.executeScript(\"arguments[0].click();\", submitBtn);",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (FluentWait): Configure a custom FluentWait polling every 500ms while ignoring NoSuchElementException.",
+    "Answers": "Wait<WebDriver> fluentWait = new FluentWait<>(driver)\n    .withTimeout(Duration.ofSeconds(20))\n    .pollingEvery(Duration.ofMillis(500))\n    .ignoring(NoSuchElementException.class);\n\nWebElement banner = fluentWait.until(d -> d.findElement(By.id(\"toast-success\")));",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Broken Links Check): Collect all <a> href attributes and verify HTTP status codes via HttpURLConnection.",
+    "Answers": "import java.net.*;\n\nfor (WebElement link : driver.findElements(By.tagName(\"a\"))) {\n    String url = link.getAttribute(\"href\");\n    if (url == null || !url.startsWith(\"http\")) continue;\n    HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();\n    conn.setRequestMethod(\"HEAD\");\n    conn.connect();\n    if (conn.getResponseCode() >= 400) {\n        System.out.println(\"Broken link: \" + url + \" -> \" + conn.getResponseCode());\n    }\n}",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Shadow DOM): Access an input inside an open Shadow Root using getShadowRoot().",
+    "Answers": "WebElement shadowHost = driver.findElement(By.cssSelector(\"custom-search-box\"));\nSearchContext shadowRoot = shadowHost.getShadowRoot();\nWebElement innerInput = shadowRoot.findElement(By.cssSelector(\"input#search\"));\ninnerInput.sendKeys(\"Laptop\");",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (TestNG DataProvider): Parameterize a login test with multiple username/password pairs.",
+    "Answers": "@DataProvider(name = \"loginData\")\npublic Object[][] getLoginData() {\n    return new Object[][] {\n        {\"validUser\", \"ValidPass123\", true},\n        {\"invalidUser\", \"WrongPass\", false}\n    };\n}\n\n@Test(dataProvider = \"loginData\")\npublic void testLogin(String user, String pass, boolean expectedSuccess) {\n    // execute login and assert outcome\n}",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (ChromeOptions & Headless Execution): Configure ChromeOptions for headless CI runs with custom window size and disabled notifications.",
+    "Answers": "import org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.chrome.ChromeDriver;\nimport org.openqa.selenium.chrome.ChromeOptions;\n\nChromeOptions options = new ChromeOptions();\noptions.addArguments(\"--headless=new\");\noptions.addArguments(\"--window-size=1920,1080\");\noptions.addArguments(\"--disable-notifications\");\nWebDriver driver = new ChromeDriver(options);",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Python (Window/Tab Switching): Open a new link, switch to the child tab, verify title, and return.",
+    "Answers": "parent = driver.current_window_handle\ndriver.find_element(By.LINK_TEXT, \"Terms & Conditions\").click()\nWebDriverWait(driver, 10).until(lambda d: len(d.window_handles) > 1)\nfor handle in driver.window_handles:\n    if handle != parent:\n        driver.switch_to.window(handle)\n        assert \"Terms\" in driver.title\n        driver.close()\ndriver.switch_to.window(parent)",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Web Table Extraction): Parse an HTML table into a list of dictionaries keyed by column headers.",
+    "Answers": "headers = [th.text.strip() for th in driver.find_elements(By.CSS_SELECTOR, \"table#orders thead th\")]\nrows_data = []\nfor tr in driver.find_elements(By.CSS_SELECTOR, \"table#orders tbody tr\"):\n    cells = [td.text.strip() for td in tr.find_elements(By.TAG_NAME, \"td\")]\n    rows_data.append(dict(zip(headers, cells)))",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (File Upload & Screenshot): Upload a PDF via send_keys and save a full page screenshot on error.",
+    "Answers": "import os\n\nfile_path = os.path.abspath(\"test_data/resume.pdf\")\ndriver.find_element(By.CSS_SELECTOR, \"input[type='file']\").send_keys(file_path)\ndriver.save_screenshot(\"reports/upload_confirmation.png\")",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (JavaScript Scroll & Highlight): Scroll to page bottom and highlight an element before clicking.",
+    "Answers": "el = driver.find_element(By.ID, \"checkout-btn\")\ndriver.execute_script(\"arguments[0].scrollIntoView({block: 'center'});\", el)\ndriver.execute_script(\"arguments[0].style.border='3px solid red'\", el)\nel.click()",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (StaleElementReferenceException Helper): Write a safe_click helper retrying on stale elements.",
+    "Answers": "from selenium.common.exceptions import StaleElementReferenceException\n\ndef safe_click(driver, locator, retries=3):\n    for attempt in range(retries):\n        try:\n            driver.find_element(*locator).click()\n            return\n        except StaleElementReferenceException:\n            if attempt == retries - 1:\n                raise",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Cookies Management): Add an authentication cookie and refresh the page to bypass UI login.",
+    "Answers": "driver.get(\"https://example.com\")\ndriver.add_cookie({\"name\": \"session_token\", \"value\": \"abc123xyz\", \"path\": \"/\"})\ndriver.refresh()",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Shadow DOM): Locate an element inside an open shadow root in Selenium 4 Python.",
+    "Answers": "host = driver.find_element(By.CSS_SELECTOR, \"user-card\")\nshadow = host.shadow_root\nusername_label = shadow.find_element(By.CSS_SELECTOR, \".username\")\nassert username_label.text == \"Tushar\"",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Page Object Model): Implement a clean Python LoginPage class separating locators and actions.",
+    "Answers": "class LoginPage:\n    USERNAME = (By.ID, \"user-name\")\n    PASSWORD = (By.ID, \"password\")\n    LOGIN_BTN = (By.ID, \"login-button\")\n\n    def __init__(self, driver):\n        self.driver = driver\n\n    def login(self, user: str, pwd: str):\n        self.driver.find_element(*self.USERNAME).send_keys(user)\n        self.driver.find_element(*self.PASSWORD).send_keys(pwd)\n        self.driver.find_element(*self.LOGIN_BTN).click()",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Pytest Parametrize): Run a search test across multiple product keywords using @pytest.mark.parametrize.",
+    "Answers": "import pytest\n\n@pytest.mark.parametrize(\"keyword\", [\"MacBook\", \"iPhone\", \"Canon\"])\ndef test_product_search(driver, keyword):\n    driver.get(\"https://tutorialsninja.com/demo/\")\n    search_box = driver.find_element(By.NAME, \"search\")\n    search_box.clear()\n    search_box.send_keys(keyword)\n    driver.find_element(By.CSS_SELECTOR, \"#search button\").click()\n    assert keyword.lower() in driver.page_source.lower()",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Explicit Wait for Element Invisibility): Wait until a loading spinner disappears before clicking the next button.",
+    "Answers": "from selenium.webdriver.common.by import By\nfrom selenium.webdriver.support.ui import WebDriverWait\nfrom selenium.webdriver.support import expected_conditions as EC\n\nwait = WebDriverWait(driver, 15)\nwait.until(EC.invisibility_of_element_located((By.CSS_SELECTOR, \".loading-spinner\")))\ndriver.find_element(By.ID, \"next-step-btn\").click()",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Playwright JS (StorageState Auth Reuse): Save authenticated browser state once and reuse it in tests.",
+    "Answers": "// auth.setup.js\nimport { test as setup } from '@playwright/test';\n\nsetup('authenticate', async ({ page }) => {\n  await page.goto('https://example.com/login');\n  await page.getByLabel('Email').fill(process.env.USER_EMAIL);\n  await page.getByLabel('Password').fill(process.env.USER_PASS);\n  await page.getByRole('button', { name: 'Log in' }).click();\n  await page.waitForURL('**/dashboard');\n  await page.context().storageState({ path: '.auth/user.json' });\n});",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Dialog / Alert Handling): Register a dialog listener to assert message text and accept a confirm box.",
+    "Answers": "page.once('dialog', async dialog => {\n  expect(dialog.type()).toBe('confirm');\n  expect(dialog.message()).toContain('Are you sure');\n  await dialog.accept();\n});\nawait page.getByRole('button', { name: 'Delete Account' }).click();",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (FrameLocator for Iframes): Fill payment card details inside an iframe using frameLocator().",
+    "Answers": "const paymentFrame = page.frameLocator('#stripe-iframe');\nawait paymentFrame.getByPlaceholder('Card number').fill('4242424242424242');\nawait paymentFrame.getByRole('button', { name: 'Pay Now' }).click();",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Wait for Specific API Response): Trigger a search and wait for the matching 200 JSON API response.",
+    "Answers": "const responsePromise = page.waitForResponse(\n  res => res.url().includes('/api/search') && res.status() === 200\n);\nawait page.getByRole('button', { name: 'Search' }).click();\nconst response = await responsePromise;\nconst data = await response.json();\nexpect(data.items.length).toBeGreaterThan(0);",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Chaining & Filtering Locators): Find a specific table row containing 'Order #1024' and click its 'View' button.",
+    "Answers": "const targetRow = page.getByRole('row').filter({ hasText: 'Order #1024' });\nawait targetRow.getByRole('button', { name: 'View' }).click();",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Soft Assertions): Run multiple UI checks without stopping immediately on the first failure.",
+    "Answers": "await expect.soft(page.getByTestId('header-title')).toHaveText('Profile');\nawait expect.soft(page.getByTestId('user-email')).toContainText('@');\nawait expect.soft(page.getByRole('button', { name: 'Save' })).toBeEnabled();",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Sequential Loop with Dynamic Verification): Upload a file 3 times in a loop and wait for toast to disappear.",
+    "Answers": "for (let i = 1; i <= 3; i++) {\n  await page.locator('input[type=\"file\"]').setInputFiles('resume.pdf');\n  const toast = page.getByText('Resume uploaded successfully');\n  await expect(toast).toBeVisible();\n  await expect(toast).toBeHidden({ timeout: 10000 });\n}",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Drag and Drop & Keyboard Shortcuts): Drag a task card between columns and press Control+S.",
+    "Answers": "await page.locator('#task-1').dragTo(page.locator('#done-column'));\nawait page.keyboard.press('Control+s');",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Visual Regression Screenshot): Compare a component screenshot against a baseline snapshot.",
+    "Answers": "const summaryCard = page.locator('.metrics-summary');\nawait expect(summaryCard).toHaveScreenshot('metrics-summary.png', {\n  maxDiffPixelRatio: 0.02\n});",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright TS (Typed Network Response Interception): Modify an existing API response payload on the fly.",
+    "Answers": "interface Product { id: number; title: string; inStock: boolean; }\n\nawait page.route('**/api/products', async (route) => {\n  const response = await route.fetch();\n  const json: Product[] = await response.json();\n  json[0].inStock = false;\n  await route.fulfill({ response, json });\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Reusable Component Object): Create a typed NavbarComponent composed inside BasePage.",
+    "Answers": "import { Page, Locator } from '@playwright/test';\n\nexport class NavbarComponent {\n  readonly profileMenu: Locator;\n  readonly logoutBtn: Locator;\n\n  constructor(private readonly page: Page) {\n    this.profileMenu = page.getByTestId('profile-menu');\n    this.logoutBtn = page.getByRole('menuitem', { name: 'Logout' });\n  }\n\n  async logout(): Promise<void> {\n    await this.profileMenu.click();\n    await this.logoutBtn.click();\n  }\n}",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Custom Web-First Polling with expect.poll): Poll an API endpoint until job status becomes 'COMPLETED'.",
+    "Answers": "import { expect, test } from '@playwright/test';\n\ntest('wait for async export job', async ({ request }) => {\n  await expect.poll(async () => {\n    const res = await request.get('/api/jobs/42');\n    const body: { status: string } = await res.json();\n    return body.status;\n  }, { intervals: [1000, 2000, 5000], timeout: 30000 }).toBe('COMPLETED');\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Multi-Context Isolation): Simulate two separate users (Admin & Viewer) in isolated browser contexts.",
+    "Answers": "test('admin and viewer isolation', async ({ browser }) => {\n  const adminCtx = await browser.newContext({ storageState: '.auth/admin.json' });\n  const viewerCtx = await browser.newContext({ storageState: '.auth/viewer.json' });\n  const adminPage = await adminCtx.newPage();\n  const viewerPage = await viewerCtx.newPage();\n\n  await adminPage.goto('/settings');\n  await viewerPage.goto('/settings');\n  await adminCtx.close();\n  await viewerCtx.close();\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Data-Driven Loop with Typed Test Cases): Generate parameterized tests from a strongly typed dataset.",
+    "Answers": "interface SearchCase { query: string; minResults: number; }\n\nconst cases: SearchCase[] = [\n  { query: 'Playwright', minResults: 1 },\n  { query: 'TypeScript', minResults: 1 }\n];\n\nfor (const { query, minResults } of cases) {\n  test(`search returns results for ${query}`, async ({ page }) => {\n    await page.goto(`/search?q=${query}`);\n    const count = await page.locator('.result-item').count();\n    expect(count).toBeGreaterThanOrEqual(minResults);\n  });\n}",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Accessibility / ARIA Snapshot Testing): Assert accessible roles and structure of a navigation list.",
+    "Answers": "await expect(page.getByRole('navigation')).toMatchAriaSnapshot(`\n  - navigation:\n    - link \"Home\"\n    - link \"Projects\"\n    - link \"Contact\"\n`);",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Console & Page Error Monitoring): Fail a test automatically if uncaught pageerror events occur.",
+    "Answers": "test('no runtime JS errors on dashboard', async ({ page }) => {\n  const pageErrors: string[] = [];\n  page.on('pageerror', (err) => pageErrors.push(err.message));\n  await page.goto('/dashboard');\n  expect(pageErrors).toEqual([]);\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Geolocation & Permissions Emulation): Emulate Kolhapur coordinates and grant geolocation permission.",
+    "Answers": "test.use({\n  geolocation: { latitude: 16.7050, longitude: 74.2433 },\n  permissions: ['geolocation'],\n});\n\ntest('displays local store branch', async ({ page }) => {\n  await page.goto('/store-locator');\n  await expect(page.getByText('Kolhapur')).toBeVisible();\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Hybrid API Setup + UI Verification): Create a test record via APIRequestContext and verify it in UI.",
+    "Answers": "test('created ticket appears in board UI', async ({ page, request }) => {\n  const createRes = await request.post('/api/tickets', {\n    data: { title: 'Fix Login Timeout', priority: 'P1' }\n  });\n  expect(createRes.ok()).toBeTruthy();\n\n  await page.goto('/board');\n  await expect(page.getByText('Fix Login Timeout')).toBeVisible();\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Java Basics: Convert a Roman numeral string (e.g., 'MCMXCIV') into its integer value.",
+    "Answers": "import java.util.*;\n\npublic class RomanToInt {\n    public static int convert(String s) {\n        Map<Character, Integer> map = Map.of('I',1,'V',5,'X',10,'L',50,'C',100,'D',500,'M',1000);\n        int total = 0;\n        for (int i = 0; i < s.length(); i++) {\n            int curr = map.get(s.charAt(i));\n            int next = (i + 1 < s.length()) ? map.get(s.charAt(i + 1)) : 0;\n            total += (curr < next) ? -curr : curr;\n        }\n        return total;\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Find the longest common prefix string amongst an array of strings.",
+    "Answers": "public class LongestCommonPrefix {\n    public static String find(String[] strs) {\n        if (strs == null || strs.length == 0) return \"\";\n        String prefix = strs[0];\n        for (int i = 1; i < strs.length; i++) {\n            while (!strs[i].startsWith(prefix)) {\n                prefix = prefix.substring(0, prefix.length() - 1);\n                if (prefix.isEmpty()) return \"\";\n            }\n        }\n        return prefix;\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Compress a string using run-length encoding (e.g., 'aaabbc' -> 'a3b2c1').",
+    "Answers": "public class RunLengthEncoding {\n    public static String compress(String s) {\n        if (s == null || s.isEmpty()) return \"\";\n        StringBuilder sb = new StringBuilder();\n        int count = 1;\n        for (int i = 1; i <= s.length(); i++) {\n            if (i < s.length() && s.charAt(i) == s.charAt(i - 1)) {\n                count++;\n            } else {\n                sb.append(s.charAt(i - 1)).append(count);\n                count = 1;\n            }\n        }\n        return sb.toString();\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Check if one string is a rotation of another string (e.g., 'waterbottle' & 'erbottlewat').",
+    "Answers": "public class StringRotation {\n    public static boolean isRotation(String s1, String s2) {\n        if (s1 == null || s2 == null || s1.length() != s2.length()) return false;\n        return (s1 + s1).contains(s2);\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Compute the Greatest Common Divisor (GCD) and Least Common Multiple (LCM) of two integers.",
+    "Answers": "public class GcdLcm {\n    public static int gcd(int a, int b) {\n        while (b != 0) {\n            int temp = b;\n            b = a % b;\n            a = temp;\n        }\n        return Math.abs(a);\n    }\n    public static int lcm(int a, int b) {\n        return (a == 0 || b == 0) ? 0 : Math.abs(a * b) / gcd(a, b);\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Convert a snake_case identifier into camelCase.",
+    "Answers": "public class CaseConverter {\n    public static String toCamelCase(String snake) {\n        String[] parts = snake.toLowerCase().split(\"_\");\n        StringBuilder sb = new StringBuilder(parts[0]);\n        for (int i = 1; i < parts.length; i++) {\n            if (!parts[i].isEmpty()) {\n                sb.append(Character.toUpperCase(parts[i].charAt(0)))\n                  .append(parts[i].substring(1));\n            }\n        }\n        return sb.toString();\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Basics: Check if a given integer is a power of two using bitwise operators.",
+    "Answers": "public class PowerOfTwo {\n    public static boolean isPowerOfTwo(int n) {\n        return n > 0 && (n & (n - 1)) == 0;\n    }\n}",
+    "Category": "Java - Basics"
+  },
+  {
+    "Questions": "Java Collections: Implement an LRU (Least Recently Used) Cache using LinkedHashMap.",
+    "Answers": "import java.util.*;\n\npublic class LruCache<K, V> extends LinkedHashMap<K, V> {\n    private final int capacity;\n    public LruCache(int capacity) {\n        super(capacity, 0.75f, true);\n        this.capacity = capacity;\n    }\n    @Override\n    protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {\n        return size() > capacity;\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Find the Kth largest element in an unsorted list using a Min-Heap PriorityQueue.",
+    "Answers": "import java.util.*;\n\npublic class KthLargest {\n    public static int findKthLargest(List<Integer> nums, int k) {\n        PriorityQueue<Integer> minHeap = new PriorityQueue<>();\n        for (int n : nums) {\n            minHeap.offer(n);\n            if (minHeap.size() > k) minHeap.poll();\n        }\n        return minHeap.peek();\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Group anagrams together from an array of strings into List<List<String>>.",
+    "Answers": "import java.util.*;\n\npublic class GroupAnagrams {\n    public static List<List<String>> group(String[] strs) {\n        Map<String, List<String>> map = new HashMap<>();\n        for (String s : strs) {\n            char[] chars = s.toCharArray();\n            Arrays.sort(chars);\n            String key = new String(chars);\n            map.computeIfAbsent(key, k -> new ArrayList<>()).add(s);\n        }\n        return new ArrayList<>(map.values());\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Safely remove elements matching a condition from a List while iterating without ConcurrentModificationException.",
+    "Answers": "import java.util.*;\n\npublic class SafeRemoval {\n    public static void removeFailed(List<String> statuses) {\n        statuses.removeIf(s -> \"FAIL\".equalsIgnoreCase(s));\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Merge two Maps by summing integer values for duplicate keys using Map.merge().",
+    "Answers": "import java.util.*;\n\npublic class MapMerger {\n    public static Map<String, Integer> mergeCounts(Map<String, Integer> m1, Map<String, Integer> m2) {\n        Map<String, Integer> result = new HashMap<>(m1);\n        m2.forEach((k, v) -> result.merge(k, v, Integer::sum));\n        return result;\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Maintain a sorted unique set of timestamps and retrieve the closest ceiling timestamp using TreeSet.",
+    "Answers": "import java.util.*;\n\npublic class TimestampLookup {\n    public static Long nextAvailable(TreeSet<Long> slots, long target) {\n        return slots.ceiling(target);\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Collections: Find the symmetric difference (elements in either set, but not both) between two Sets.",
+    "Answers": "import java.util.*;\n\npublic class SymmetricDiff {\n    public static <T> Set<T> diff(Set<T> a, Set<T> b) {\n        Set<T> union = new HashSet<>(a);\n        union.addAll(b);\n        Set<T> intersection = new HashSet<>(a);\n        intersection.retainAll(b);\n        union.removeAll(intersection);\n        return union;\n    }\n}",
+    "Category": "Java - Collections"
+  },
+  {
+    "Questions": "Java Arrays: Remove duplicates from a sorted integer array in-place and return the new length.",
+    "Answers": "public class RemoveSortedDuplicates {\n    public static int removeDuplicates(int[] nums) {\n        if (nums.length == 0) return 0;\n        int slow = 0;\n        for (int fast = 1; fast < nums.length; fast++) {\n            if (nums[fast] != nums[slow]) {\n                nums[++slow] = nums[fast];\n            }\n        }\n        return slow + 1;\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Arrays: Find the majority element (appearing more than n/2 times) using Boyer-Moore Voting Algorithm.",
+    "Answers": "public class MajorityElement {\n    public static int findMajority(int[] nums) {\n        int candidate = 0, count = 0;\n        for (int num : nums) {\n            if (count == 0) candidate = num;\n            count += (num == candidate) ? 1 : -1;\n        }\n        return candidate;\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Arrays: Product of Array Except Self without using division in O(n) time.",
+    "Answers": "public class ProductExceptSelf {\n    public static int[] productExceptSelf(int[] nums) {\n        int n = nums.length;\n        int[] res = new int[n];\n        int prefix = 1;\n        for (int i = 0; i < n; i++) {\n            res[i] = prefix;\n            prefix *= nums[i];\n        }\n        int suffix = 1;\n        for (int i = n - 1; i >= 0; i--) {\n            res[i] *= suffix;\n            suffix *= nums[i];\n        }\n        return res;\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Arrays: Best Time to Buy and Sell Stock (single transaction max profit).",
+    "Answers": "public class MaxStockProfit {\n    public static int maxProfit(int[] prices) {\n        int minPrice = Integer.MAX_VALUE, maxProfit = 0;\n        for (int price : prices) {\n            minPrice = Math.min(minPrice, price);\n            maxProfit = Math.max(maxProfit, price - minPrice);\n        }\n        return maxProfit;\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Arrays: Sort an array containing only 0s, 1s, and 2s in a single pass (Dutch National Flag algorithm).",
+    "Answers": "public class SortColors {\n    public static void sort012(int[] nums) {\n        int low = 0, mid = 0, high = nums.length - 1;\n        while (mid <= high) {\n            if (nums[mid] == 0) { swap(nums, low++, mid++); }\n            else if (nums[mid] == 1) { mid++; }\n            else { swap(nums, mid, high--); }\n        }\n    }\n    private static void swap(int[] a, int i, int j) {\n        int t = a[i]; a[i] = a[j]; a[j] = t;\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Arrays: Find the length of the longest contiguous subarray with sum equal to K.",
+    "Answers": "import java.util.*;\n\npublic class SubarraySumK {\n    public static int maxSubArrayLen(int[] nums, int k) {\n        Map<Integer, Integer> prefixIdx = new HashMap<>();\n        int sum = 0, maxLen = 0;\n        for (int i = 0; i < nums.length; i++) {\n            sum += nums[i];\n            if (sum == k) maxLen = i + 1;\n            else if (prefixIdx.containsKey(sum - k)) {\n                maxLen = Math.max(maxLen, i - prefixIdx.get(sum - k));\n            }\n            prefixIdx.putIfAbsent(sum, i);\n        }\n        return maxLen;\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Arrays: Transpose a 2D rectangular matrix of size R x C into C x R.",
+    "Answers": "public class MatrixTranspose {\n    public static int[][] transpose(int[][] matrix) {\n        int rows = matrix.length, cols = matrix[0].length;\n        int[][] result = new int[cols][rows];\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {\n                result[c][r] = matrix[r][c];\n            }\n        }\n        return result;\n    }\n}",
+    "Category": "Java - Arrays"
+  },
+  {
+    "Questions": "Java Advanced (Streams flatMap): Flatten a list of TestSuites each containing multiple TestCases into a single list of failed test names.",
+    "Answers": "import java.util.*;\nimport java.util.stream.*;\n\nrecord CaseResult(String name, boolean passed) {}\nrecord SuiteResult(String suite, List<CaseResult> cases) {}\n\npublic class SuiteFlattener {\n    public static List<String> getFailedNames(List<SuiteResult> suites) {\n        return suites.stream()\n            .flatMap(s -> s.cases().stream())\n            .filter(c -> !c.passed())\n            .map(CaseResult::name)\n            .collect(Collectors.toList());\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Advanced (Reflection): Read a custom @TestOwner annotation value from a test method at runtime.",
+    "Answers": "import java.lang.annotation.*;\nimport java.lang.reflect.Method;\n\n@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.METHOD)\n@interface TestOwner { String value(); }\n\npublic class AnnotationReader {\n    public static String getOwner(Method m) {\n        return m.isAnnotationPresent(TestOwner.class)\n            ? m.getAnnotation(TestOwner.class).value() : \"Unassigned\";\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Advanced (ExecutorService): Run a batch of Callable<Boolean> health checks with a fixed thread pool of 4.",
+    "Answers": "import java.util.*;\nimport java.util.concurrent.*;\n\npublic class ParallelChecker {\n    public static List<Boolean> executeAll(List<Callable<Boolean>> tasks) throws Exception {\n        ExecutorService pool = Executors.newFixedThreadPool(4);\n        try {\n            List<Future<Boolean>> futures = pool.invokeAll(tasks);\n            List<Boolean> results = new ArrayList<>();\n            for (Future<Boolean> f : futures) results.add(f.get());\n            return results;\n        } finally {\n            pool.shutdown();\n        }\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Advanced (Date/Time API): Format the current IST timestamp and calculate duration in milliseconds between two Instants.",
+    "Answers": "import java.time.*;\nimport java.time.format.DateTimeFormatter;\n\npublic class ExecutionTimer {\n    public static String currentIstTimestamp() {\n        return ZonedDateTime.now(ZoneId.of(\"Asia/Kolkata\"))\n            .format(DateTimeFormatter.ofPattern(\"yyyy-MM-dd HH:mm:ss z\"));\n    }\n    public static long elapsedMs(Instant start, Instant end) {\n        return Duration.between(start, end).toMillis();\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Advanced (Regex Matcher): Extract all HTTP status codes (3-digit numbers) from raw server log lines.",
+    "Answers": "import java.util.*;\nimport java.util.regex.*;\n\npublic class LogStatusExtractor {\n    public static List<Integer> extractCodes(String logText) {\n        List<Integer> codes = new ArrayList<>();\n        Matcher m = Pattern.compile(\"\\\\b[1-5]\\\\d{2}\\\\b\").matcher(logText);\n        while (m.find()) codes.add(Integer.parseInt(m.group()));\n        return codes;\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Advanced (Functional Interfaces - Predicate & Function): Build a composable validation pipeline for API payloads.",
+    "Answers": "import java.util.function.Predicate;\n\npublic class PayloadValidator {\n    public static boolean validateToken(String token) {\n        Predicate<String> nonNull = t -> t != null && !t.isBlank();\n        Predicate<String> hasPrefix = t -> t.startsWith(\"Bearer \");\n        Predicate<String> minLen = t -> t.length() > 20;\n        return nonNull.and(hasPrefix).and(minLen).test(token);\n    }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java Advanced (AutoCloseable Custom Resource): Implement an AutoCloseable TestDatabaseSession for try-with-resources.",
+    "Answers": "public class TestDatabaseSession implements AutoCloseable {\n    public TestDatabaseSession() { System.out.println(\"DB Connected\"); }\n    public void executeQuery(String sql) { System.out.println(\"Running: \" + sql); }\n    @Override\n    public void close() { System.out.println(\"DB Connection Closed\"); }\n}",
+    "Category": "Java - Advanced"
+  },
+  {
+    "Questions": "Java OOP (Strategy Design Pattern): Implement interchangeable RetryStrategy algorithms (FixedDelay vs ExponentialBackoff).",
+    "Answers": "interface RetryStrategy { long nextDelayMs(int attempt); }\n\nclass FixedDelayStrategy implements RetryStrategy {\n    public long nextDelayMs(int attempt) { return 1000L; }\n}\n\nclass ExponentialBackoffStrategy implements RetryStrategy {\n    public long nextDelayMs(int attempt) { return (long) Math.pow(2, attempt) * 500L; }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Observer Design Pattern): Notify multiple test listeners (ConsoleListener, HtmlListener) when a test fails.",
+    "Answers": "import java.util.*;\n\ninterface TestListener { void onTestFailure(String testName, String error); }\n\nclass TestRunnerSubject {\n    private final List<TestListener> listeners = new ArrayList<>();\n    public void addListener(TestListener l) { listeners.add(l); }\n    public void notifyFailure(String test, String err) {\n        listeners.forEach(l -> l.onTestFailure(test, err));\n    }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Decorator Design Pattern): Wrap a base WebElement action with automatic logging without subclassing.",
+    "Answers": "interface Clickable { void click(); }\n\nclass LoggingClickableDecorator implements Clickable {\n    private final Clickable wrapped;\n    private final String label;\n    public LoggingClickableDecorator(Clickable wrapped, String label) {\n        this.wrapped = wrapped; this.label = label;\n    }\n    @Override\n    public void click() {\n        System.out.println(\"Clicking element: \" + label);\n        wrapped.click();\n    }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Sealed Classes & Pattern Matching): Restrict a TestOutcome hierarchy to Pass, Fail, and Skip.",
+    "Answers": "sealed interface TestOutcome permits Pass, Fail, Skip {}\nrecord Pass(long durationMs) implements TestOutcome {}\nrecord Fail(String reason) implements TestOutcome {}\nrecord Skip(String note) implements TestOutcome {}\n\npublic class OutcomeFormatter {\n    public static String format(TestOutcome outcome) {\n        return switch (outcome) {\n            case Pass p -> \"PASSED in \" + p.durationMs() + \"ms\";\n            case Fail f -> \"FAILED: \" + f.reason();\n            case Skip s -> \"SKIPPED: \" + s.note();\n        };\n    }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Covariant Return Types): Demonstrate overriding a factory method with a more specific return type.",
+    "Answers": "class Page {}\nclass DashboardPage extends Page { public String header() { return \"Dashboard\"; } }\n\nclass BaseNavigator {\n    public Page open() { return new Page(); }\n}\n\nclass DashboardNavigator extends BaseNavigator {\n    @Override\n    public DashboardPage open() { return new DashboardPage(); }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Enum with Fields & Methods): Define an Environment enum holding base URLs and default timeouts.",
+    "Answers": "public enum Environment {\n    QA(\"https://qa.example.com\", 15),\n    UAT(\"https://uat.example.com\", 20),\n    PROD(\"https://example.com\", 10);\n\n    private final String url;\n    private final int timeoutSec;\n    Environment(String url, int timeoutSec) { this.url = url; this.timeoutSec = timeoutSec; }\n    public String getUrl() { return url; }\n    public int getTimeoutSec() { return timeoutSec; }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Java OOP (Adapter Design Pattern): Adapt a legacy XML reporter interface to a modern JsonReportSink interface.",
+    "Answers": "interface JsonReportSink { void publishJson(String json); }\nclass LegacyXmlLogger { public void writeXml(String xml) { System.out.println(xml); } }\n\nclass XmlToJsonAdapter implements JsonReportSink {\n    private final LegacyXmlLogger legacy;\n    public XmlToJsonAdapter(LegacyXmlLogger legacy) { this.legacy = legacy; }\n    @Override\n    public void publishJson(String json) {\n        legacy.writeXml(\"<payload>\" + json + \"</payload>\");\n    }\n}",
+    "Category": "Java - OOP"
+  },
+  {
+    "Questions": "Python Basics: Find the missing number in a sequence from 1 to N using set difference or sum formula.",
+    "Answers": "def find_missing_number(nums: list[int], n: int) -> int:\n    expected = n * (n + 1) // 2\n    return expected - sum(nums)",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Basics: Rotate a list to the right by k positions cleanly using slicing.",
+    "Answers": "def rotate_list(items: list, k: int) -> list:\n    if not items:\n        return []\n    k %= len(items)\n    return items[-k:] + items[:-k] if k else items[:]",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Basics: Count uppercase, lowercase, digits, and special characters in a password string.",
+    "Answers": "def analyze_password(pwd: str) -> dict[str, int]:\n    stats = {\"upper\": 0, \"lower\": 0, \"digit\": 0, \"special\": 0}\n    for ch in pwd:\n        if ch.isupper(): stats[\"upper\"] += 1\n        elif ch.islower(): stats[\"lower\"] += 1\n        elif ch.isdigit(): stats[\"digit\"] += 1\n        else: stats[\"special\"] += 1\n    return stats",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Basics: Convert camelCase text into snake_case using regular expressions.",
+    "Answers": "import re\n\ndef camel_to_snake(name: str) -> str:\n    s1 = re.sub(r'(.)([A-Z][a-z]+)', r'\\1_\\2', name)\n    return re.sub(r'([a-z0-9])([A-Z])', r'\\1_\\2', s1).lower()",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Basics: Compute the second largest unique integer in a list in O(n) time.",
+    "Answers": "def second_largest(nums: list[int]):\n    first = second = float('-inf')\n    for n in nums:\n        if n > first:\n            first, second = n, first\n        elif first > n > second:\n            second = n\n    return second if second != float('-inf') else None",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Basics: Implement run-length string compression using itertools.groupby.",
+    "Answers": "from itertools import groupby\n\ndef compress_string(s: str) -> str:\n    return \"\".join(f\"{char}{sum(1 for _ in group)}\" for char, group in groupby(s))",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Basics: Check if all elements in a list are unique without sorting.",
+    "Answers": "def all_unique(items: list) -> bool:\n    return len(items) == len(set(items))",
+    "Category": "Python - Basics"
+  },
+  {
+    "Questions": "Python Data Structures: Implement a Least Recently Used (LRU) cache class using collections.OrderedDict.",
+    "Answers": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.cache = OrderedDict()\n        self.capacity = capacity\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Data Structures: Flatten a deeply nested dictionary into dot-separated keys (e.g., {'a.b.c': 1}).",
+    "Answers": "def flatten_dict(d: dict, parent_key: str = \"\", sep: str = \".\") -> dict:\n    items = {}\n    for k, v in d.items():\n        new_key = f\"{parent_key}{sep}{k}\" if parent_key else k\n        if isinstance(v, dict):\n            items.update(flatten_dict(v, new_key, sep))\n        else:\n            items[new_key] = v\n    return items",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Data Structures: Two Sum problem returning index pairs in O(n) using a hash map.",
+    "Answers": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}\n    for idx, val in enumerate(nums):\n        diff = target - val\n        if diff in seen:\n            return [seen[diff], idx]\n        seen[val] = idx\n    return []",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Data Structures: Merge overlapping time intervals (e.g., [[1,3],[2,6],[8,10]] -> [[1,6],[8,10]]).",
+    "Answers": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Data Structures: Maintain a fixed-size sliding window average using collections.deque.",
+    "Answers": "from collections import deque\n\nclass MovingAverage:\n    def __init__(self, size: int):\n        self.window = deque(maxlen=size)\n\n    def next(self, val: float) -> float:\n        self.window.append(val)\n        return sum(self.window) / len(self.window)",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Data Structures: Find differences between two flat dictionaries (added, removed, and modified keys).",
+    "Answers": "def diff_dicts(old: dict, new: dict) -> dict:\n    return {\n        \"added\": {k: new[k] for k in new.keys() - old.keys()},\n        \"removed\": {k: old[k] for k in old.keys() - new.keys()},\n        \"changed\": {k: (old[k], new[k]) for k in old.keys() & new.keys() if old[k] != new[k]}\n    }",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Data Structures: Sort a list of dictionaries by multiple keys ('priority' asc, then 'created_at' desc).",
+    "Answers": "def sort_tickets(tickets: list[dict]) -> list[dict]:\n    return sorted(tickets, key=lambda t: (t[\"priority\"], -t[\"created_at\"]))",
+    "Category": "Python - Data Structures"
+  },
+  {
+    "Questions": "Python Advanced (JSON & Pathlib): Read a JSON dataset, filter records by category, and write updated JSON safely.",
+    "Answers": "import json\nfrom pathlib import Path\n\ndef filter_qna_json(src_path: str, dst_path: str, category: str):\n    data = json.loads(Path(src_path).read_text(encoding=\"utf-8\"))\n    filtered = [row for row in data if row.get(\"category\") == category]\n    Path(dst_path).write_text(json.dumps(filtered, indent=2, ensure_ascii=False), encoding=\"utf-8\")",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (ThreadPoolExecutor): Run I/O-bound HTTP checks in parallel across 5 worker threads.",
+    "Answers": "from concurrent.futures import ThreadPoolExecutor, as_completed\n\ndef check_urls(urls: list[str], check_fn) -> dict[str, bool]:\n    results = {}\n    with ThreadPoolExecutor(max_workers=5) as executor:\n        future_map = {executor.submit(check_fn, u): u for u in urls}\n        for future in as_completed(future_map):\n            url = future_map[future]\n            results[url] = future.result()\n    return results",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (Asyncio Semaphore): Limit concurrent async API requests to N at a time using asyncio.Semaphore.",
+    "Answers": "import asyncio\n\nasync def bounded_fetch(urls: list[str], worker_fn, max_concurrent: int = 3):\n    sem = asyncio.Semaphore(max_concurrent)\n    async def guarded(url):\n        async with sem:\n            return await worker_fn(url)\n    return await asyncio.gather(*(guarded(u) for u in urls))",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (Itertools Batching / Round-Robin): Interleave questions evenly across multiple topic lists.",
+    "Answers": "from itertools import zip_longest\n\ndef round_robin_topics(topic_lists: list[list]) -> list:\n    sentinel = object()\n    interleaved = []\n    for group in zip_longest(*topic_lists, fillvalue=sentinel):\n        for item in group:\n            if item is not sentinel:\n                interleaved.append(item)\n    return interleaved",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (Functools singledispatch): Overload a serialize() function based on argument type (dict, list, set).",
+    "Answers": "from functools import singledispatch\nimport json\n\n@singledispatch\ndef serialize(obj) -> str:\n    return str(obj)\n\n@serialize.register(dict)\n@serialize.register(list)\ndef _(obj) -> str:\n    return json.dumps(obj)\n\n@serialize.register(set)\ndef _(obj) -> str:\n    return json.dumps(sorted(list(obj)))",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (CSV DictReader / DictWriter): Filter rows from a CSV file and export matching rows to a new CSV.",
+    "Answers": "import csv\n\ndef export_passed_tests(in_csv: str, out_csv: str):\n    with open(in_csv, newline=\"\", encoding=\"utf-8\") as f_in:\n        reader = csv.DictReader(f_in)\n        passed = [r for r in reader if r.get(\"Status\") == \"PASS\"]\n        with open(out_csv, \"w\", newline=\"\", encoding=\"utf-8\") as f_out:\n            writer = csv.DictWriter(f_out, fieldnames=reader.fieldnames)\n            writer.writeheader()\n            writer.writerows(passed)",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python Advanced (Subprocess Execution): Run a shell command safely with timeout and capture stdout/stderr.",
+    "Answers": "import subprocess\n\ndef run_command(cmd: list[str], timeout_sec: int = 30) -> tuple[int, str, str]:\n    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_sec)\n    return proc.returncode, proc.stdout.strip(), proc.stderr.strip()",
+    "Category": "Python - Advanced"
+  },
+  {
+    "Questions": "Python OOP (__slots__ Memory Optimization): Use __slots__ on a high-volume LogEvent class to reduce memory footprint.",
+    "Answers": "class LogEvent:\n    __slots__ = (\"timestamp\", \"level\", \"message\")\n\n    def __init__(self, timestamp: str, level: str, message: str):\n        self.timestamp = timestamp\n        self.level = level\n        self.message = message",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (Operator Overloading __add__ & __eq__): Build a TestSummary class supporting '+' aggregation.",
+    "Answers": "class TestSummary:\n    def __init__(self, passed: int = 0, failed: int = 0):\n        self.passed = passed\n        self.failed = failed\n\n    def __add__(self, other: \"TestSummary\") -> \"TestSummary\":\n        return TestSummary(self.passed + other.passed, self.failed + other.failed)\n\n    def __eq__(self, other: object) -> bool:\n        if not isinstance(other, TestSummary):\n            return NotImplemented\n        return (self.passed, self.failed) == (other.passed, other.failed)",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (Custom Descriptor): Create a PositiveInt descriptor enforcing > 0 values on class attributes.",
+    "Answers": "class PositiveInt:\n    def __set_name__(self, owner, name):\n        self.private_name = f\"_{name}\"\n    def __get__(self, obj, objtype=None):\n        return getattr(obj, self.private_name)\n    def __set__(self, obj, value):\n        if not isinstance(value, int) or value <= 0:\n            raise ValueError(\"Must be a positive integer\")\n        setattr(obj, self.private_name, value)\n\nclass RetryPolicy:\n    max_retries = PositiveInt()\n    def __init__(self, max_retries: int): self.max_retries = max_retries",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (__call__ Callable Objects): Build a stateful RateLimiter class whose instances can be called like functions.",
+    "Answers": "import time\n\nclass RateLimiter:\n    def __init__(self, min_interval_sec: float):\n        self.min_interval = min_interval_sec\n        self._last_call = 0.0\n\n    def __call__(self):\n        elapsed = time.monotonic() - self._last_call\n        if elapsed < self.min_interval:\n            time.sleep(self.min_interval - elapsed)\n        self._last_call = time.monotonic()",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (Enum with Custom Behavior): Define a Priority(Enum) with SLA hours lookup method.",
+    "Answers": "from enum import Enum\n\nclass Priority(Enum):\n    P1 = (1, 4)\n    P2 = (2, 24)\n    P3 = (3, 72)\n\n    def __init__(self, rank: int, sla_hours: int):\n        self.rank = rank\n        self.sla_hours = sla_hours",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (Factory Registry Pattern): Register and instantiate browser drivers dynamically via a decorator.",
+    "Answers": "class DriverRegistry:\n    _drivers = {}\n\n    @classmethod\n    def register(cls, name: str):\n        def wrapper(driver_cls):\n            cls._drivers[name.lower()] = driver_cls\n            return driver_cls\n        return wrapper\n\n    @classmethod\n    def create(cls, name: str):\n        return cls._drivers[name.lower()]()",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "Python OOP (Composition & Delegation __getattr__): Wrap an HTTP client and delegate unknown attributes cleanly.",
+    "Answers": "class AuditedClient:\n    def __init__(self, client):\n        self._client = client\n        self.call_count = 0\n\n    def get(self, url: str):\n        self.call_count += 1\n        return self._client.get(url)\n\n    def __getattr__(self, name):\n        return getattr(self._client, name)",
+    "Category": "Python - OOP"
+  },
+  {
+    "Questions": "JavaScript Basics: Find the first non-repeating character in a string using a Map.",
+    "Answers": "function firstUniqueChar(str) {\n  const counts = new Map();\n  for (const ch of str) counts.set(ch, (counts.get(ch) || 0) + 1);\n  for (const [ch, count] of counts) {\n    if (count === 1) return ch;\n  }\n  return null;\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Basics: Chunk an array into subarrays of length N.",
+    "Answers": "function chunkArray(arr, size) {\n  const chunks = [];\n  for (let i = 0; i < arr.length; i += size) {\n    chunks.push(arr.slice(i, i + size));\n  }\n  return chunks;\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Basics: Check if brackets '()[]{}' in an expression are balanced using a stack array.",
+    "Answers": "function isBalancedBrackets(str) {\n  const map = { ')': '(', ']': '[', '}': '{' };\n  const stack = [];\n  for (const ch of str) {\n    if ('([{'.includes(ch)) stack.push(ch);\n    else if (map[ch] && stack.pop() !== map[ch]) return false;\n  }\n  return stack.length === 0;\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Basics: Safely access a nested property by dot-path string (e.g., 'data.user.role') with a default fallback.",
+    "Answers": "function getByPath(obj, path, defaultVal = undefined) {\n  return path.split('.').reduce((acc, key) => acc?.[key], obj) ?? defaultVal;\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Basics: Pick only specified keys from an object into a new object.",
+    "Answers": "function pick(obj, keys) {\n  return keys.reduce((acc, k) => {\n    if (k in obj) acc[k] = obj[k];\n    return acc;\n  }, {});\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Basics: Split an array into two arrays [matching, nonMatching] based on a predicate function.",
+    "Answers": "function partition(arr, predicate) {\n  return arr.reduce(\n    ([pass, fail], item) => (predicate(item) ? [[...pass, item], fail] : [pass, [...fail, item]]),\n    [[], []]\n  );\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Basics: Shuffle an array uniformly in-place using the Fisher-Yates algorithm.",
+    "Answers": "function shuffleArray(arr) {\n  for (let i = arr.length - 1; i > 0; i--) {\n    const j = Math.floor(Math.random() * (i + 1));\n    [arr[i], arr[j]] = [arr[j], arr[i]];\n  }\n  return arr;\n}",
+    "Category": "JavaScript - Basics"
+  },
+  {
+    "Questions": "JavaScript Advanced (Proxy Validation): Wrap a config object in a Proxy that throws an error if unknown properties are read or negative numbers are set.",
+    "Answers": "function createStrictConfig(target) {\n  return new Proxy(target, {\n    get(obj, prop) {\n      if (!(prop in obj)) throw new ReferenceError(`Unknown setting: ${String(prop)}`);\n      return obj[prop];\n    },\n    set(obj, prop, val) {\n      if (typeof val === 'number' && val < 0) throw new RangeError('Negative values disallowed');\n      obj[prop] = val;\n      return true;\n    }\n  });\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Advanced (WeakMap Private Metadata): Store per-object execution metadata without causing memory leaks.",
+    "Answers": "const metaStore = new WeakMap();\n\nfunction attachMeta(obj, meta) {\n  metaStore.set(obj, { ...meta, createdAt: Date.now() });\n}\nfunction readMeta(obj) {\n  return metaStore.get(obj);\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Advanced (Function Composition - pipe): Compose multiple unary transformation functions left-to-right.",
+    "Answers": "const pipe = (...fns) => initialVal => fns.reduce((acc, fn) => fn(acc), initialVal);\n\n// Example:\nconst normalizeSlug = pipe(s => s.trim(), s => s.toLowerCase(), s => s.replace(/\\s+/g, '-'));",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Advanced (Custom Iterable via Symbol.iterator): Make a Range(start, end) object usable in for...of loops.",
+    "Answers": "function createRange(start, end) {\n  return {\n    *[Symbol.iterator]() {\n      for (let i = start; i <= end; i++) yield i;\n    }\n  };\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Advanced (Once Wrapper): Ensure an initialization function executes at most once and caches its return value.",
+    "Answers": "function once(fn) {\n  let called = false, result;\n  return function (...args) {\n    if (!called) {\n      called = true;\n      result = fn.apply(this, args);\n    }\n    return result;\n  };\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Advanced (LRU Cache with Map): Implement an O(1) LRUCache using JavaScript Map insertion order.",
+    "Answers": "class LRUCache {\n  constructor(capacity) {\n    this.capacity = capacity;\n    this.map = new Map();\n  }\n  get(key) {\n    if (!this.map.has(key)) return -1;\n    const val = this.map.get(key);\n    this.map.delete(key);\n    this.map.set(key, val);\n    return val;\n  }\n  put(key, val) {\n    this.map.delete(key);\n    this.map.set(key, val);\n    if (this.map.size > this.capacity) {\n      this.map.delete(this.map.keys().next().value);\n    }\n  }\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Advanced (Deep Freeze): Recursively freeze an object and all nested objects so it is completely immutable.",
+    "Answers": "function deepFreeze(obj) {\n  Object.keys(obj).forEach(key => {\n    if (typeof obj[key] === 'object' && obj[key] !== null) deepFreeze(obj[key]);\n  });\n  return Object.freeze(obj);\n}",
+    "Category": "JavaScript - Advanced"
+  },
+  {
+    "Questions": "JavaScript Async (Exponential Backoff Retry): Retry an async operation with doubling delays and optional jitter.",
+    "Answers": "async function retryExponential(fn, maxRetries = 4, baseMs = 200) {\n  for (let i = 0; i < maxRetries; i++) {\n    try {\n      return await fn();\n    } catch (err) {\n      if (i === maxRetries - 1) throw err;\n      const wait = baseMs * (2 ** i) + Math.random() * 100;\n      await new Promise(r => setTimeout(r, wait));\n    }\n  }\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript Async (Async Generator Pagination): Stream paginated API pages lazily using async function* and for await...of.",
+    "Answers": "async function* fetchAllPages(fetchPageFn) {\n  let page = 1;\n  while (true) {\n    const { items, hasMore } = await fetchPageFn(page++);\n    for (const item of items) yield item;\n    if (!hasMore) break;\n  }\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript Async (Promise.any Fallback): Query multiple mirror endpoints and resolve with the fastest successful response.",
+    "Answers": "async function fetchFastestMirror(urls) {\n  const requests = urls.map(url =>\n    fetch(url).then(res => {\n      if (!res.ok) throw new Error(`HTTP ${res.status}`);\n      return res.json();\n    })\n  );\n  return Promise.any(requests);\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript Async (Async Queue / Mutex): Serialize access to a shared resource so async calls never overlap.",
+    "Answers": "class AsyncMutex {\n  #queue = Promise.resolve();\n  runExclusive(fn) {\n    const next = this.#queue.then(() => fn());\n    this.#queue = next.catch(() => {});\n    return next;\n  }\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript Async (Deferred Promise Helper): Create an externally resolvable/rejectable promise object.",
+    "Answers": "function createDeferred() {\n  let resolve, reject;\n  const promise = new Promise((res, rej) => {\n    resolve = res;\n    reject = rej;\n  });\n  return { promise, resolve, reject };\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript Async (Batch Delay / Throttled Map): Process items in batches of N with a pause between batches.",
+    "Answers": "async function processInBatches(items, batchSize, delayMs, handler) {\n  const results = [];\n  for (let i = 0; i < items.length; i += batchSize) {\n    const batch = items.slice(i, i + batchSize);\n    results.push(...(await Promise.all(batch.map(handler))));\n    if (i + batchSize < items.length) await new Promise(r => setTimeout(r, delayMs));\n  }\n  return results;\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript Async (Cancellable Delay): Implement a sleep(ms, signal) helper that aborts immediately if AbortSignal triggers.",
+    "Answers": "function sleep(ms, signal) {\n  return new Promise((resolve, reject) => {\n    if (signal?.aborted) return reject(new DOMException('Aborted', 'AbortError'));\n    const id = setTimeout(resolve, ms);\n    signal?.addEventListener('abort', () => {\n      clearTimeout(id);\n      reject(new DOMException('Aborted', 'AbortError'));\n    }, { once: true });\n  });\n}",
+    "Category": "JavaScript - Async"
+  },
+  {
+    "Questions": "JavaScript OOP (Abstract Base Class Guard): Prevent direct instantiation of an abstract BasePage class using new.target.",
+    "Answers": "class BasePage {\n  constructor(page) {\n    if (new.target === BasePage) {\n      throw new TypeError('Cannot instantiate abstract BasePage directly');\n    }\n    this.page = page;\n  }\n}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "JavaScript OOP (Static Initialization Blocks): Initialize static lookup tables once when a class is evaluated.",
+    "Answers": "class HttpStatus {\n  static #messages = new Map();\n  static {\n    this.#messages.set(200, 'OK');\n    this.#messages.set(404, 'Not Found');\n    this.#messages.set(500, 'Internal Server Error');\n  }\n  static describe(code) { return this.#messages.get(code) || 'Unknown'; }\n}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "JavaScript OOP (Command Pattern): Encapsulate undoable UI/state actions as Command objects with execute() and undo().",
+    "Answers": "class AddTagCommand {\n  constructor(targetList, tag) { this.targetList = targetList; this.tag = tag; }\n  execute() { this.targetList.push(this.tag); }\n  undo() {\n    const idx = this.targetList.lastIndexOf(this.tag);\n    if (idx !== -1) this.targetList.splice(idx, 1);\n  }\n}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "JavaScript OOP (Private Brand Check with #field in obj): Safely verify whether an arbitrary object is a genuine instance.",
+    "Answers": "class SecureToken {\n  #secret;\n  constructor(secret) { this.#secret = secret; }\n  static isSecureToken(obj) {\n    return #secret in obj;\n  }\n}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "JavaScript OOP (Builder Pattern in JS): Build a fluent TestUserBuilder class returning `this` from setter methods.",
+    "Answers": "class TestUserBuilder {\n  #user = { role: 'viewer', active: true };\n  withName(name) { this.#user.name = name; return this; }\n  withRole(role) { this.#user.role = role; return this; }\n  inactive() { this.#user.active = false; return this; }\n  build() { return { ...this.#user }; }\n}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "JavaScript OOP (Observer / Pub-Sub Class): Create a TestBus class supporting subscribe() returning an unsubscribe function.",
+    "Answers": "class TestBus {\n  #subscribers = new Set();\n  subscribe(fn) {\n    this.#subscribers.add(fn);\n    return () => this.#subscribers.delete(fn);\n  }\n  publish(event) {\n    this.#subscribers.forEach(fn => fn(event));\n  }\n}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "JavaScript OOP (Custom Error Subclass): Create an AssertionFailureError extending built-in Error with expected/actual fields.",
+    "Answers": "class AssertionFailureError extends Error {\n  constructor(message, expected, actual) {\n    super(message);\n    this.name = 'AssertionFailureError';\n    this.expected = expected;\n    this.actual = actual;\n  }\n}",
+    "Category": "JavaScript - OOP"
+  },
+  {
+    "Questions": "TypeScript Basics (Exhaustive Switch with never): Ensure all union variants of BrowserType are handled at compile time.",
+    "Answers": "type BrowserType = 'chromium' | 'firefox' | 'webkit';\n\nfunction getDefaultPort(browser: BrowserType): number {\n  switch (browser) {\n    case 'chromium': return 9222;\n    case 'firefox': return 9223;\n    case 'webkit': return 9224;\n    default: {\n      const _exhaustive: never = browser;\n      return _exhaustive;\n    }\n  }\n}",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Basics (Index Signatures & Mapped Records): Define a flexible headers dictionary alongside required Auth header.",
+    "Answers": "interface AuthHeaders {\n  Authorization: `Bearer ${string}`;\n  [headerName: string]: string;\n}",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Basics (ReadonlyArray & as const): Lock a tuple of supported environments as immutable literal types.",
+    "Answers": "const ENVIRONMENTS = ['local', 'qa', 'staging', 'prod'] as const;\ntype EnvironmentName = (typeof ENVIRONMENTS)[number]; // 'local' | 'qa' | 'staging' | 'prod'",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Basics (Intersection Types): Combine Timestamps and Auditable interfaces into a single entity type.",
+    "Answers": "interface Timestamps { createdAt: string; updatedAt: string; }\ninterface Auditable { createdBy: string; }\n\ntype AuditRecord = Timestamps & Auditable & { id: string };",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Basics (unknown vs any Safe Parsing): Safely parse JSON text returning unknown and validate shape.",
+    "Answers": "function safeJsonParse(raw: string): unknown {\n  return JSON.parse(raw);\n}",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Basics (Extract & Exclude Utility Types): Derive non-passing statuses from a union type.",
+    "Answers": "type TestState = 'PASS' | 'FAIL' | 'FLAKY' | 'SKIP';\ntype NonPassState = Exclude<TestState, 'PASS'>; // 'FAIL' | 'FLAKY' | 'SKIP'\ntype ActionableFailure = Extract<TestState, 'FAIL' | 'FLAKY'>; // 'FAIL' | 'FLAKY'",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Basics (ReturnType & Parameters Utility Types): Infer input and output types of an existing helper function.",
+    "Answers": "function createSession(userId: string, ttlSec: number) {\n  return { token: `${userId}-${ttlSec}`, expiresIn: ttlSec };\n}\n\ntype SessionArgs = Parameters<typeof createSession>; // [userId: string, ttlSec: number]\ntype SessionObj = ReturnType<typeof createSession>;",
+    "Category": "TypeScript - Basics"
+  },
+  {
+    "Questions": "TypeScript Advanced (DeepReadonly Recursive Type): Recursively mark all nested object properties as readonly.",
+    "Answers": "type DeepReadonly<T> = {\n  readonly [K in keyof T]: T[K] extends object ? DeepReadonly<T[K]> : T[K];\n};",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript Advanced (Branded / Nominal Types): Prevent mixing UserId and OrderId strings accidentally.",
+    "Answers": "type Brand<K, T> = K & { __brand: T };\ntype UserId = Brand<string, 'UserId'>;\ntype OrderId = Brand<string, 'OrderId'>;\n\nfunction fetchUserOrders(userId: UserId) { /* ... */ }",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript Advanced (Key Remapping in Mapped Types): Auto-generate getter method signatures from a state interface.",
+    "Answers": "type Getters<T> = {\n  [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K];\n};\n\ninterface Config { host: string; port: number; }\ntype ConfigGetters = Getters<Config>; // { getHost: () => string; getPort: () => number }",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript Advanced (Variadic Tuple Types): Write a strongly typed concatTuples<T, U> function.",
+    "Answers": "function concatTuples<T extends unknown[], U extends unknown[]>(a: [...T], b: [...U]): [...T, ...U] {\n  return [...a, ...b];\n}",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript Advanced (Generic Event Map Emitter): Enforce exact payload types per event name in an EventBus.",
+    "Answers": "type EventMap = { testStart: { name: string }; testEnd: { name: string; passed: boolean } };\n\nclass TypedBus<Events extends Record<string, unknown>> {\n  private handlers: { [K in keyof Events]?: Array<(payload: Events[K]) => void> } = {};\n  on<K extends keyof Events>(event: K, fn: (payload: Events[K]) => void) {\n    (this.handlers[event] ??= []).push(fn);\n  }\n  emit<K extends keyof Events>(event: K, payload: Events[K]) {\n    this.handlers[event]?.forEach(fn => fn(payload));\n  }\n}",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript Advanced (Distributive Conditional Types): Filter union members assignable to a target type.",
+    "Answers": "type OnlyStrings<T> = T extends string ? T : never;\ntype Result = OnlyStrings<'a' | 1 | 'b' | true>; // 'a' | 'b'",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript Advanced (NoInfer Utility Type): Prevent TypeScript from inferring generic T from a fallback default parameter.",
+    "Answers": "function getOrDefault<T>(items: T[], index: number, fallback: NoInfer<T>): T {\n  return items[index] ?? fallback;\n}",
+    "Category": "TypeScript - Advanced"
+  },
+  {
+    "Questions": "TypeScript OOP (Abstract Generic Service): Build a typed BaseApiService<TReq, TRes> enforcing request validation.",
+    "Answers": "abstract class BaseApiService<TReq, TRes> {\n  async send(payload: TReq): Promise<TRes> {\n    this.validate(payload);\n    return this.dispatch(payload);\n  }\n  protected abstract validate(payload: TReq): void;\n  protected abstract dispatch(payload: TReq): Promise<TRes>;\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "TypeScript OOP (Mixin Factory Function): Create a generic Timestamped<TBase> class mixin in TypeScript.",
+    "Answers": "type Constructor<T = {}> = new (...args: any[]) => T;\n\nfunction Timestamped<TBase extends Constructor>(Base: TBase) {\n  return class extends Base {\n    createdAt = new Date().toISOString();\n  };\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "TypeScript OOP (Method Decorator): Create a @LogExecution method decorator logging method name and arguments.",
+    "Answers": "function LogExecution(target: any, propertyKey: string, descriptor: PropertyDescriptor) {\n  const original = descriptor.value;\n  descriptor.value = function (...args: unknown[]) {\n    console.log(`Calling ${propertyKey}`, args);\n    return original.apply(this, args);\n  };\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "TypeScript OOP (State Pattern): Model a Ticket lifecycle (OpenState -> InProgressState -> ClosedState) via OOP polymorphism.",
+    "Answers": "interface TicketState { next(ticket: TicketContext): void; label(): string; }\n\nclass ClosedState implements TicketState {\n  next() { /* terminal state */ }\n  label() { return 'CLOSED'; }\n}\nclass OpenState implements TicketState {\n  next(ctx: TicketContext) { ctx.setState(new ClosedState()); }\n  label() { return 'OPEN'; }\n}\nclass TicketContext {\n  constructor(private state: TicketState = new OpenState()) {}\n  setState(s: TicketState) { this.state = s; }\n  advance() { this.state.next(this); }\n  status() { return this.state.label(); }\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "TypeScript OOP (Readonly Tuple & Private Getters): Encapsulate 2D grid coordinates in a Point class.",
+    "Answers": "class Point {\n  constructor(private readonly x: number, private readonly y: number) {}\n  get coords(): readonly [number, number] { return [this.x, this.y]; }\n  distanceTo(other: Point): number {\n    return Math.hypot(this.x - other.x, this.y - other.y);\n  }\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "TypeScript OOP (Generic Repository Implementation): Implement an InMemoryRepo<T> satisfying a typed Repository interface.",
+    "Answers": "interface Identifiable { id: string; }\n\nclass InMemoryRepo<T extends Identifiable> {\n  private store = new Map<string, T>();\n  save(item: T): void { this.store.set(item.id, item); }\n  find(id: string): T | undefined { return this.store.get(id); }\n  all(): T[] { return [...this.store.values()]; }\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "TypeScript OOP (Disposable Resource with Symbol.dispose): Implement explicit resource cleanup with `using` in TS 5.2+.",
+    "Answers": "class TempBrowserSession implements Disposable {\n  constructor(public readonly sessionId: string) {}\n  [Symbol.dispose](): void {\n    console.log(`Disposed session ${this.sessionId}`);\n  }\n}",
+    "Category": "TypeScript - OOP"
+  },
+  {
+    "Questions": "Selenium Java (Relative Locators - Selenium 4): Locate an input field located directly below a specific label element.",
+    "Answers": "import static org.openqa.selenium.support.locators.RelativeLocator.with;\nimport org.openqa.selenium.*;\n\nWebElement emailLabel = driver.findElement(By.xpath(\"//label[text()='Email']\"));\nWebElement emailInput = driver.findElement(with(By.tagName(\"input\")).below(emailLabel));\nemailInput.sendKeys(\"tushar@example.com\");",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Dynamic Auto-Suggest Dropdown): Type a partial keyword and click the matching suggestion from a dynamic list.",
+    "Answers": "driver.findElement(By.id(\"city-input\")).sendKeys(\"Kolha\");\nWebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\nList<WebElement> options = wait.until(\n    ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector(\".autocomplete-item\"))\n);\nfor (WebElement opt : options) {\n    if (opt.getText().contains(\"Kolhapur\")) {\n        opt.click();\n        break;\n    }\n}",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Keyboard Shortcuts with Keys.chord): Select all text inside an input and replace it cleanly.",
+    "Answers": "WebElement input = driver.findElement(By.id(\"profile-headline\"));\ninput.sendKeys(Keys.chord(Keys.CONTROL, \"a\"));\ninput.sendKeys(Keys.BACK_SPACE);\ninput.sendKeys(\"QA Automation Engineer | Java, Selenium, Playwright\");",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Cookie Injection): Add a session cookie to bypass login and reload the authenticated page.",
+    "Answers": "driver.get(\"https://example.com\");\nCookie authCookie = new Cookie.Builder(\"auth_token\", \"xyz987\")\n    .domain(\"example.com\")\n    .path(\"/\")\n    .isSecure(true)\n    .build();\ndriver.manage().addCookie(authCookie);\ndriver.navigate().refresh();",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (CSS Pseudo-Element Property): Read the 'content' or 'background-color' of a ::before pseudo-element via JS.",
+    "Answers": "JavascriptExecutor js = (JavascriptExecutor) driver;\nString content = (String) js.executeScript(\n    \"return window.getComputedStyle(document.querySelector('.required-label'), '::after').getPropertyValue('content');\"\n);",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Page Factory @FindBy): Implement a LoginPage using PageFactory and @FindBy annotations.",
+    "Answers": "import org.openqa.selenium.*;\nimport org.openqa.selenium.support.*;\n\npublic class LoginPage {\n    @FindBy(id = \"username\") private WebElement userField;\n    @FindBy(id = \"password\") private WebElement passField;\n    @FindBy(css = \"button[type='submit']\") private WebElement loginBtn;\n\n    public LoginPage(WebDriver driver) {\n        PageFactory.initElements(driver, this);\n    }\n    public void login(String u, String p) {\n        userField.sendKeys(u); passField.sendKeys(p); loginBtn.click();\n    }\n}",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Wait for Page ReadyState Complete): Wait until document.readyState equals 'complete' using ExpectedCondition.",
+    "Answers": "new WebDriverWait(driver, Duration.ofSeconds(15)).until(\n    d -> ((JavascriptExecutor) d).executeScript(\"return document.readyState\").equals(\"complete\")\n);",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Verify File Download on Disk): Poll a local downloads directory until a target file finishes downloading.",
+    "Answers": "import java.io.File;\n\npublic static boolean waitForDownload(File dir, String fileName, int timeoutSec) throws InterruptedException {\n    File target = new File(dir, fileName);\n    for (int i = 0; i < timeoutSec * 2; i++) {\n        if (target.exists() && target.length() > 0) return true;\n        Thread.sleep(500);\n    }\n    return false;\n}",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (Capture Browser Console Logs): Retrieve SEVERE JavaScript console errors using Selenium LogEntries.",
+    "Answers": "import org.openqa.selenium.logging.*;\n\nLogEntries logs = driver.manage().logs().get(LogType.BROWSER);\nfor (LogEntry entry : logs) {\n    if (entry.getLevel().getName().equals(\"SEVERE\")) {\n        System.err.println(\"JS Error: \" + entry.getMessage());\n    }\n}",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Java (TestNG IRetryAnalyzer): Automatically retry flaky UI tests up to 2 times on failure.",
+    "Answers": "import org.testng.*;\n\npublic class FlakyRetry implements IRetryAnalyzer {\n    private int count = 0;\n    private static final int MAX_RETRY = 2;\n    @Override\n    public boolean retry(ITestResult result) {\n        return count++ < MAX_RETRY;\n    }\n}",
+    "Category": "Selenium - Java"
+  },
+  {
+    "Questions": "Selenium Python (Relative Locators - Selenium 4): Locate a button to the right of a specific text label.",
+    "Answers": "from selenium.webdriver.common.by import By\nfrom selenium.webdriver.support.relative_locator import locate_with\n\nlabel = driver.find_element(By.XPATH, \"//span[text()='API Key']\")\ncopy_btn = driver.find_element(locate_with(By.TAG_NAME, \"button\").to_right_of(label))\ncopy_btn.click()",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Dynamic Auto-Complete Selection): Type search text and click a matching option from dynamic dropdown items.",
+    "Answers": "driver.find_element(By.ID, \"skill-search\").send_keys(\"Playw\")\nitems = WebDriverWait(driver, 10).until(\n    EC.visibility_of_all_elements_located((By.CSS_SELECTOR, \"ul.suggestions li\"))\n)\nfor item in items:\n    if \"Playwright\" in item.text:\n        item.click()\n        break",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Infinite Scroll Until Target Element): Scroll down incrementally until an element appears or page height stops growing.",
+    "Answers": "last_height = driver.execute_script(\"return document.body.scrollHeight\")\nwhile True:\n    driver.execute_script(\"window.scrollTo(0, document.body.scrollHeight);\")\n    time.sleep(1)\n    new_height = driver.execute_script(\"return document.body.scrollHeight\")\n    if new_height == last_height:\n        break\n    last_height = new_height",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Custom Expected Condition): Write a custom wait condition waiting until an element has a non-empty value attribute.",
+    "Answers": "class element_value_non_empty:\n    def __init__(self, locator):\n        self.locator = locator\n    def __call__(self, driver):\n        val = driver.find_element(*self.locator).get_attribute(\"value\")\n        return val if val and val.strip() else False\n\nvalue = WebDriverWait(driver, 10).until(element_value_non_empty((By.ID, \"order-id\")))",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Drag and Drop): Drag a source element onto a target container using ActionChains.",
+    "Answers": "from selenium.webdriver.common.action_chains import ActionChains\n\nsource = driver.find_element(By.ID, \"item-card\")\ntarget = driver.find_element(By.ID, \"archive-zone\")\nActionChains(driver).drag_and_drop(source, target).perform()",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Pytest Failure Screenshot Hook): Automatically capture a screenshot in conftest.py whenever a test fails.",
+    "Answers": "import pytest\n\n@pytest.hookimpl(hookwrapper=True)\ndef pytest_runtest_makereport(item, call):\n    outcome = yield\n    rep = outcome.get_result()\n    if rep.when == \"call\" and rep.failed:\n        drv = item.funcargs.get(\"driver\")\n        if drv:\n            drv.save_screenshot(f\"screenshots/{item.name}.png\")",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Broken Images Verification): Check all <img> tags to ensure naturalWidth > 0 via JavaScript.",
+    "Answers": "images = driver.find_elements(By.TAG_NAME, \"img\")\nbroken = [\n    img.get_attribute(\"src\") for img in images\n    if driver.execute_script(\"return arguments[0].naturalWidth === 0;\", img)\n]\nassert not broken, f\"Broken images found: {broken}\"",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Element-Level Screenshot): Capture a PNG screenshot of a specific chart or widget WebElement.",
+    "Answers": "chart_widget = driver.find_element(By.ID, \"coverage-chart\")\nchart_widget.screenshot(\"reports/coverage_chart.png\")",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Network Offline / Throttling via CDP): Simulate offline network mode in Chrome using execute_cdp_cmd.",
+    "Answers": "driver.execute_cdp_cmd(\"Network.enable\", {})\ndriver.execute_cdp_cmd(\"Network.emulateNetworkConditions\", {\n    \"offline\": True,\n    \"latency\": 0,\n    \"downloadThroughput\": 0,\n    \"uploadThroughput\": 0\n})",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Selenium Python (Select Multiple Options in Multi-Select): Select multiple items and verify all selected options.",
+    "Answers": "from selenium.webdriver.support.ui import Select\n\nmulti = Select(driver.find_element(By.ID, \"skills-select\"))\nif multi.is_multiple:\n    multi.select_by_visible_text(\"Python\")\n    multi.select_by_visible_text(\"Playwright\")\n    selected = [o.text for o in multi.all_selected_options]",
+    "Category": "Selenium - Python"
+  },
+  {
+    "Questions": "Playwright JS (Abort Heavy Assets): Block images, fonts, and stylesheets via page.route to speed up E2E runs.",
+    "Answers": "await page.route('**/*.{png,jpg,jpeg,svg,woff2}', route => route.abort());\nawait page.goto('https://example.com/dashboard');",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Clock API - Time Manipulation): Fast-forward browser timers by 5 minutes to test session expiry.",
+    "Answers": "await page.clock.install({ time: new Date('2026-12-12T10:00:00Z') });\nawait page.goto('https://example.com/session');\nawait page.clock.fastForward('05:00');\nawait expect(page.getByText('Session Expired')).toBeVisible();",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Evaluate Browser LocalStorage): Set and read localStorage keys directly inside the browser context.",
+    "Answers": "await page.goto('https://example.com');\nawait page.evaluate(() => localStorage.setItem('theme', 'dark'));\nconst theme = await page.evaluate(() => localStorage.getItem('theme'));\nexpect(theme).toBe('dark');",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (WebSocket Interception): Listen to WebSocket messages sent and received on a live dashboard.",
+    "Answers": "page.on('websocket', ws => {\n  ws.on('framereceived', frame => console.log('WS Received:', frame.payload));\n  ws.on('framesent', frame => console.log('WS Sent:', frame.payload));\n});\nawait page.goto('https://example.com/live-feed');",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Custom expect.toPass Retry Block): Retry a multi-step assertion block until eventual consistency succeeds.",
+    "Answers": "await expect(async () => {\n  await page.getByRole('button', { name: 'Refresh Status' }).click();\n  await expect(page.getByTestId('build-state')).toHaveText('SUCCESS');\n}).toPass({ intervals: [1000, 2000, 5000], timeout: 20000 });",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Mobile Viewport & Touch Emulation): Configure a test block to emulate an iPhone 14 viewport.",
+    "Answers": "import { test, devices } from '@playwright/test';\n\ntest.use({ ...devices['iPhone 14'] });\n\ntest('mobile hamburger menu opens', async ({ page }) => {\n  await page.goto('https://example.com');\n  await page.getByRole('button', { name: 'Menu' }).tap();\n  await expect(page.getByRole('navigation')).toBeVisible();\n});",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Shadow DOM Piercing): Locate and fill an input inside a custom web component's Shadow DOM automatically.",
+    "Answers": "// Playwright CSS/role locators pierce open shadow roots natively\nawait page.locator('custom-login-card').getByLabel('Email').fill('qa@example.com');",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Extract Table Column Texts): Read all cell values from the second column of a table with allTextContents().",
+    "Answers": "const statuses = await page.locator('table#jobs tbody tr td:nth-child(2)').allTextContents();\nexpect(statuses.every(s => s.trim() === 'PASSED')).toBeTruthy();",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright JS (Programmatic Trace Recording): Start and export a Playwright trace ZIP around a critical checkout step.",
+    "Answers": "await context.tracing.start({ screenshots: true, snapshots: true });\nawait page.getByRole('button', { name: 'Place Order' }).click();\nawait expect(page.getByText('Order Confirmed')).toBeVisible();\nawait context.tracing.stop({ path: 'traces/checkout-trace.zip' });",
+    "Category": "Playwright - JavaScript"
+  },
+  {
+    "Questions": "Playwright TS (Worker-Scoped Fixture): Create a worker-scoped fixture that provisions a shared test account once per worker.",
+    "Answers": "import { test as base } from '@playwright/test';\n\ntype WorkerFixtures = { workerAccount: { username: string; token: string } };\n\nexport const test = base.extend<{}, WorkerFixtures>({\n  workerAccount: [async ({ browser }, use) => {\n    const account = { username: `qa_worker_${Date.now()}`, token: 'tok_123' };\n    await use(account);\n  }, { scope: 'worker' }]\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Custom Matcher with expect.extend): Add a typed toHaveValidIsoDate() custom assertion to Playwright expect.",
+    "Answers": "import { expect as baseExpect } from '@playwright/test';\n\nexport const expect = baseExpect.extend({\n  toHaveValidIsoDate(received: string) {\n    const pass = !Number.isNaN(Date.parse(received));\n    return {\n      pass,\n      message: () => `expected ${received} ${pass ? 'not ' : ''}to be a valid ISO date`\n    };\n  }\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (HAR Replay for Deterministic Offline Tests): Record or replay network traffic from a .har archive.",
+    "Answers": "test('renders portfolio from HAR snapshot', async ({ page }) => {\n  await page.routeFromHAR('hars/portfolio-api.har', {\n    url: '**/api/**',\n    update: false\n  });\n  await page.goto('/portfolio');\n  await expect(page.getByRole('heading', { name: 'Projects' })).toBeVisible();\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Attach Debug Artifacts to HTML Report): Attach JSON API diagnostics to testInfo on failure.",
+    "Answers": "test('attach diagnostics on check', async ({ page }, testInfo) => {\n  await page.goto('/status');\n  const diagnostics = JSON.stringify({ url: page.url(), title: await page.title() }, null, 2);\n  await testInfo.attach('page-diagnostics.json', {\n    body: diagnostics,\n    contentType: 'application/json'\n  });\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Typed Locator Wrapper / BasePage): Create a BasePage with typed helper methods for safe filling and navigation.",
+    "Answers": "import { Page, Locator } from '@playwright/test';\n\nexport abstract class BasePage {\n  constructor(protected readonly page: Page) {}\n\n  protected async clearAndFill(locator: Locator, text: string): Promise<void> {\n    await locator.clear();\n    await locator.fill(text);\n  }\n}",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (GraphQL Operation Interception): Route POST /graphql selectively by inspecting operationName in postDataJSON().",
+    "Answers": "await page.route('**/graphql', async (route) => {\n  const payload = route.request().postDataJSON() as { operationName?: string };\n  if (payload?.operationName === 'GetUserProfile') {\n    await route.fulfill({ json: { data: { user: { name: 'Tushar' } } } });\n  } else {\n    await route.continue();\n  }\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Auto-Test Fixture for Console Error Guard): Automatically fail every test using an auto fixture if console.error fires.",
+    "Answers": "import { test as base, expect } from '@playwright/test';\n\nexport const test = base.extend<{ failOnConsoleError: void }>({\n  failOnConsoleError: [async ({ page }, use) => {\n    const errors: string[] = [];\n    page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });\n    await use();\n    expect(errors, 'Unexpected console.error logs').toEqual([]);\n  }, { auto: true }]\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Clipboard Read/Write Verification): Grant clipboard permissions, trigger a copy button, and assert copied text.",
+    "Answers": "test('copy invite link copies URL to clipboard', async ({ page, context }) => {\n  await context.grantPermissions(['clipboard-read', 'clipboard-write']);\n  await page.goto('/invite');\n  await page.getByRole('button', { name: 'Copy Link' }).click();\n  const copied = await page.evaluate(() => navigator.clipboard.readText());\n  expect(copied).toContain('https://');\n});",
+    "Category": "Playwright - TypeScript"
+  },
+  {
+    "Questions": "Playwright TS (Serial Mode Dependent E2E Flow): Configure test.describe.serial for ordered create-read-delete lifecycle tests.",
+    "Answers": "test.describe.serial('Project CRUD lifecycle', () => {\n  let projectId: string;\n\n  test('1. create project', async ({ request }) => {\n    const res = await request.post('/api/projects', { data: { name: 'QA Suite' } });\n    projectId = (await res.json()).id;\n  });\n\n  test('2. delete project', async ({ request }) => {\n    const res = await request.delete(`/api/projects/${projectId}`);\n    expect(res.ok()).toBeTruthy();\n  });\n});",
+    "Category": "Playwright - TypeScript"
+  }
+]
